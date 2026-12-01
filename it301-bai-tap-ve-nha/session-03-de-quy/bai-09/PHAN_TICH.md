@@ -1,7 +1,4 @@
 # Phân tích và thiết kế: tra cứu giao dịch theo mã
-
-Bản tham khảo có hỗ trợ AI.
-
 ## 1. Input / Output
 
 Cả ba hàm nhận danh sách chuỗi mã và một chuỗi cần tìm. Khi so sánh, mã được bỏ khoảng trắng hai đầu và đổi sang chữ hoa. Hai hàm đệ quy nhận thêm vị trí nguyên không âm, mặc định bằng 0.

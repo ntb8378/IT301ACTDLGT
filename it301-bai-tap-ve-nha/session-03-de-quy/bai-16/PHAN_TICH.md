@@ -1,7 +1,5 @@
 # Phân tích và thiết kế: số cách chọn hộp quà
 
-Bản tham khảo có hỗ trợ AI.
-
 ## 1. Input / Output
 
 Hai hàm đếm nhận hai số nguyên n và k, trả về số nguyên không âm. Chọn 0 ô hoặc chọn hết trả 1. k ngoài 0..n trả 0, kể cả khi n âm khiến không có k hợp lệ. Ví dụ (5, 2) trả 10 và (300, 150) trả số nguyên chính xác có 89 chữ số.
