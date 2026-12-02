@@ -35,16 +35,30 @@ def parse_rate(text):
 
 def balance_after(principal, rate_bp, months):
     """Số dư sau months tháng, lãi nhập gốc mỗi tháng. Đệ quy, không vòng lặp."""
-    raise NotImplementedError
+    if months <= 0:
+        return principal
+    interest = principal * rate_bp // 120000
+    return balance_after(principal + interest, rate_bp, months - 1)
 
 
 def months_to_reach(principal, rate_bp, target, months=0):
     """Số tháng ít nhất để số dư >= target (0 nếu đã đạt). Đệ quy, không vòng lặp.
     Lãi một tháng bằng 0 (không bao giờ tăng) báo ValueError("Số dư không tăng, không bao giờ đạt mục tiêu");
     cần hơn MAX_MONTHS tháng báo ValueError("Cần hơn 600 tháng để đạt mục tiêu")."""
-    raise NotImplementedError
+    # Kiểm tra đạt trước giới hạn để chấp nhận đúng tháng 600.
+    if principal >= target:
+        return months
+    interest = principal * rate_bp // 120000
+    if interest <= 0:
+        raise ValueError("Số dư không tăng, không bao giờ đạt mục tiêu")
+    if months >= MAX_MONTHS:
+        raise ValueError("Cần hơn 600 tháng để đạt mục tiêu")
+    return months_to_reach(principal + interest, rate_bp, target, months + 1)
 
 
 def yearly_table(principal, rate_bp, years):
     """List số dư cuối mỗi năm trong years năm (năm 1 trước). Đệ quy, không vòng lặp."""
-    raise NotImplementedError
+    if years <= 0:
+        return []
+    end_balance = balance_after(principal, rate_bp, 12)
+    return [end_balance] + yearly_table(end_balance, rate_bp, years - 1)
