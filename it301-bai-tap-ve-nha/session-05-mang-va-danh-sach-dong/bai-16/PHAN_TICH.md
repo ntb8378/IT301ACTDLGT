@@ -1,7 +1,4 @@
 # Phân tích xoay vòng lượt ưu tiên
-
-Bản tham khảo có hỗ trợ AI.
-
 ## 1. Input / Output
 
 | Hàm | Đầu vào | Kết quả thường | Các bẫy |

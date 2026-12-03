@@ -1,7 +1,4 @@
 # Phân tích hàng chờ đơn ở bếp trung tâm
-
-Bản tham khảo có hỗ trợ AI.
-
 ## 1. Input / Output
 
 | Thao tác | Đầu vào | Kết quả |
