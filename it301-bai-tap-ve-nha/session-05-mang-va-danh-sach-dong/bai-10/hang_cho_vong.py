@@ -1,3 +1,4 @@
+# Ban tham khao co ho tro AI.
 """Hàng chờ đơn GrabFood tại bếp trung tâm, cố định số chỗ."""
 
 
@@ -9,29 +10,44 @@ class KitchenQueue:
             raise ValueError("Sức chứa phải là số nguyên dương")
         self._data = [None] * capacity        # vùng lưu trữ cố định, không thêm bớt ô
 
+        self._head = 0
+        self._count = 0
+
     def size(self):
         """Số đơn đang chờ."""
-        raise NotImplementedError
+        return self._count
 
     def is_full(self):
         """True nếu đã đủ capacity đơn."""
-        raise NotImplementedError
+        return self._count == len(self._data)
 
     def enqueue(self, code):
         """Thêm đơn vào cuối hàng; trả True, hoặc False nếu hàng đã đầy."""
-        raise NotImplementedError
+        if self.is_full():
+            return False
+        tail = (self._head + self._count) % len(self._data)
+        self._data[tail] = code
+        self._count += 1
+        return True
 
     def dequeue(self):
         """Lấy và xóa đơn đứng đầu; hàng rỗng trả None. O(1), không dịch phần tử."""
-        raise NotImplementedError
+        if self._count == 0:
+            return None
+        code = self._data[self._head]
+        self._data[self._head] = None
+        self._head = (self._head + 1) % len(self._data)
+        self._count -= 1
+        return code
 
     def peek(self):
         """Đơn đứng đầu mà không xóa; rỗng trả None."""
-        raise NotImplementedError
+        return self._data[self._head] if self._count else None
 
     def to_list(self):
         """List các đơn từ đầu hàng tới cuối hàng."""
-        raise NotImplementedError
+        capacity = len(self._data)
+        return [self._data[(self._head + i) % capacity] for i in range(self._count)]
 
 
 if __name__ == "__main__":
