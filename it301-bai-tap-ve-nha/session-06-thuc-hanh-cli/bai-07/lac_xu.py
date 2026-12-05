@@ -1,3 +1,4 @@
+
 """Nghiệp vụ lọc người chơi minigame "Lắc xu" của Shopee.
 
 Mỗi lượt tham gia ghi mã người dùng là số nguyên từ 0 đến MAX_ID (người dùng có thể lắc nhiều lần).
@@ -21,24 +22,56 @@ def make_big_turns(n):
 
 def add_turn(turns, text):
     """Ghi một lượt; mã là số nguyên 0..MAX_ID (gõ đủ 6 chữ số hoặc ít hơn), sai báo ValueError("Mã người dùng phải là số từ 0 đến 999999")."""
-    raise NotImplementedError
+    user = parse_user(text)
+    turns.append(user)
+    return user
 
 
 def unique_v1(turns):
     """Giải pháp 1. List mã người chơi, mỗi người một lần, theo thứ tự lượt đầu tiên của họ; không làm đổi turns."""
-    raise NotImplementedError
+    players = []
+    for user in turns:
+        if user not in players:
+            players.append(user)
+    return players
 
 
 def unique_v2(turns):
     """Giải pháp 2: cùng kết quả với giải pháp 1, cách làm khác, nhanh hơn rõ rệt; 300.000 lượt trong 1 giây. Không dùng dict, set."""
-    raise NotImplementedError
+    if not turns:
+        return []
+    # Mã người dùng là chỉ số của ô đánh dấu.
+    seen = [False] * (MAX_ID + 1)
+    players = []
+    for user in turns:
+        if not seen[user]:
+            seen[user] = True
+            players.append(user)
+    return players
 
 
 def count_turns(turns, user):
     """Số lượt của một mã."""
-    raise NotImplementedError
+    return turns.count(user)
 
 
 def benchmark(sizes, number=1):
     """Với từng n trong sizes, trên make_big_turns(n): đo bằng timeit một lần mỗi giải pháp (ms). Trả về list bộ (n, ms 1, ms 2)."""
-    raise NotImplementedError
+    rows = []
+    for n in sizes:
+        turns = make_big_turns(n)
+        first = timeit.timeit(lambda: unique_v1(turns), number=number)
+        second = timeit.timeit(lambda: unique_v2(turns), number=number)
+        rows.append((n, first * 1000 / number, second * 1000 / number))
+    return rows
+
+
+def parse_user(text):
+    text = text.strip()
+    error = "Mã người dùng phải là số từ 0 đến 999999"
+    if not text.isdecimal() or len(text) > 6:
+        raise ValueError(error)
+    user = int(text)
+    if user > MAX_ID:
+        raise ValueError(error)
+    return user
