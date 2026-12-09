@@ -1,7 +1,9 @@
+# Bản tham khảo có hỗ trợ AI.
 """Mục "Sản phẩm đã xem gần đây" trên ứng dụng Tiki, dùng deque có giới hạn."""
 
 
 from collections import deque
+from itertools import islice
 
 
 class RecentlyViewed:
@@ -14,19 +16,29 @@ class RecentlyViewed:
 
     def view(self, product):
         """Ghi nhận khách vừa xem product (mã đã bỏ khoảng trắng hai đầu và đổi sang chữ in hoa)."""
-        raise NotImplementedError
+        code = product.strip().upper()
+        if not code:
+            return
+        try:
+            self._items.remove(code)
+        except ValueError:
+            pass
+        self._items.appendleft(code)
 
     def items(self):
         """List mã sản phẩm, mới nhất trước."""
-        raise NotImplementedError
+        return list(self._items)
 
     def set_limit(self, limit):
         """Đổi giới hạn; giới hạn nhỏ hơn thì chỉ giữ các sản phẩm mới nhất."""
-        raise NotImplementedError
+        if type(limit) is not int or limit < 1:
+            raise ValueError("Giới hạn phải là số nguyên dương")
+        # Keep the newest entries before constructing the bounded deque.
+        self._items = deque(islice(self._items, limit), maxlen=limit)
 
     def clear(self):
         """Xóa toàn bộ lịch sử xem."""
-        raise NotImplementedError
+        self._items.clear()
 
 
 if __name__ == "__main__":
