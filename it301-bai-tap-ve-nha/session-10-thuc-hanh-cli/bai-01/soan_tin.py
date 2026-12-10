@@ -1,3 +1,4 @@
+# Bản tham khảo có hỗ trợ AI.
 """Nghiệp vụ soạn tin nhắn có hoàn tác, làm lại trên ứng dụng Zalo.
 
 Tin nhắn nháp là list các từ. Mỗi thao tác ("gõ", từ) hoặc ("xóa", từ) được đẩy vào ngăn xếp hoàn tác;
@@ -13,23 +14,27 @@ class ArrayStack:
 
     def push(self, value):
         """Đặt value lên đỉnh."""
-        raise NotImplementedError
+        self._items.append(value)
 
     def pop(self):
         """Lấy và trả về phần tử ở đỉnh; rỗng báo IndexError("ngăn xếp rỗng")."""
-        raise NotImplementedError
+        if self.is_empty():
+            raise IndexError("ngăn xếp rỗng")
+        return self._items.pop()
 
     def peek(self):
         """Trả về phần tử ở đỉnh, không lấy ra; rỗng báo IndexError("ngăn xếp rỗng")."""
-        raise NotImplementedError
+        if self.is_empty():
+            raise IndexError("ngăn xếp rỗng")
+        return self._items[-1]
 
     def is_empty(self):
         """True nếu ngăn xếp không có phần tử."""
-        raise NotImplementedError
+        return not self._items
 
     def size(self):
         """Số phần tử."""
-        raise NotImplementedError
+        return len(self._items)
 
 
 class Draft:
@@ -48,21 +53,50 @@ class Draft:
 def type_word(draft, text):
     """Gõ thêm một từ vào cuối: bỏ khoảng trắng hai đầu, 1 đến 20 ký tự, không chứa khoảng trắng; sai báo
     ValueError("Mỗi lần gõ một từ, 1 đến 20 ký tự"). Ghi ("gõ", từ) vào ngăn xếp hoàn tác, xóa sạch ngăn xếp làm lại. Trả về từ."""
-    raise NotImplementedError
+    word = text.strip()
+    if not 1 <= len(word) <= 20 or any(ch.isspace() for ch in word):
+        raise ValueError("Mỗi lần gõ một từ, 1 đến 20 ký tự")
+    draft.words.append(word)
+    draft.undo_stack.push(("gõ", word))
+    draft.redo_stack = ArrayStack()
+    return word
 
 
 def delete_word(draft):
     """Xóa từ cuối; tin nhắn trống báo ValueError("Tin nhắn đang trống"). Ghi ("xóa", từ), xóa sạch ngăn xếp làm lại. Trả về từ."""
-    raise NotImplementedError
+    if not draft.words:
+        raise ValueError("Tin nhắn đang trống")
+    word = draft.words.pop()
+    draft.undo_stack.push(("xóa", word))
+    draft.redo_stack = ArrayStack()
+    return word
 
 
 def undo(draft):
     """Hoàn tác thao tác gần nhất (gõ thì bỏ từ cuối, xóa thì thêm lại từ), chuyển thao tác sang ngăn xếp làm lại.
     Không còn báo ValueError("Không có thao tác để hoàn tác"). Trả về thao tác."""
-    raise NotImplementedError
+    if draft.undo_stack.is_empty():
+        raise ValueError("Không có thao tác để hoàn tác")
+    action = draft.undo_stack.pop()
+    kind, word = action
+    if kind == "gõ":
+        draft.words.pop()
+    else:
+        draft.words.append(word)
+    draft.redo_stack.push(action)
+    return action
 
 
 def redo(draft):
     """Làm lại thao tác vừa hoàn tác, chuyển nó về ngăn xếp hoàn tác. Không còn báo ValueError("Không có thao tác để làm lại").
     Trả về thao tác."""
-    raise NotImplementedError
+    if draft.redo_stack.is_empty():
+        raise ValueError("Không có thao tác để làm lại")
+    action = draft.redo_stack.pop()
+    kind, word = action
+    if kind == "gõ":
+        draft.words.append(word)
+    else:
+        draft.words.pop()
+    draft.undo_stack.push(action)
+    return action

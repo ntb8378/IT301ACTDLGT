@@ -1,3 +1,4 @@
+# Bản tham khảo có hỗ trợ AI.
 """Chương trình menu dòng lệnh công thức khuyến mãi Haravan. Chạy: python main.py"""
 from cong_thuc import Shop, money, eval_v1, eval_v2, set_formula, promo_prices, benchmark
 
@@ -17,7 +18,48 @@ def show_menu():
 
 def main():
     """Vòng lặp menu: đọc lựa chọn 1-5; lỗi dữ liệu in "Lỗi: <thông báo>"."""
-    raise NotImplementedError
+    shop = Shop()
+    while True:
+        show_menu()
+        try:
+            choice = input("Chọn chức năng (1-5): ").strip()
+            if choice == "1":
+                print(f"Công thức: {shop.formula}")
+                for code, name, price, discounted in promo_prices(shop):
+                    print(f"{code} | {name} | {money(price)} -> {money(discounted)}")
+            elif choice == "2":
+                formula = set_formula(shop, input("Công thức: "))
+                print(f"Đã áp dụng: {formula}")
+            elif choice == "3":
+                print("1. Giải pháp 1")
+                print("2. Giải pháp 2")
+                method = input("Chọn giải pháp: ").strip()
+                if method not in ("1", "2"):
+                    print("Lựa chọn không hợp lệ.")
+                    continue
+                formula = input("Công thức: ")
+                price_text = input("Giá gốc: ").strip()
+                try:
+                    if not price_text.isdecimal():
+                        raise ValueError
+                    price = int(price_text)
+                except ValueError:
+                    raise ValueError("Giá gốc phải là số nguyên không âm") from None
+                evaluate = eval_v1 if method == "1" else eval_v2
+                print(f"Kết quả: {money(evaluate(formula, price))}")
+            elif choice == "4":
+                print("n | giải pháp 1 (ms) | giải pháp 2 (ms)")
+                for n, slow, fast in benchmark(SIZES):
+                    print(f"{n} | {slow:.3f} | {fast:.3f}")
+            elif choice == "5":
+                print("Đã lưu công thức. Tạm biệt!")
+                return
+            else:
+                print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 5.")
+        except ValueError as error:
+            print(f"Lỗi: {error}")
+        except EOFError:
+            return
 
 
 if __name__ == "__main__":

@@ -1,3 +1,4 @@
+# Bản tham khảo có hỗ trợ AI.
 """Nghiệp vụ màn hình bếp của nhà hàng Jollibee: chỉ hiện N đơn gần nhất.
 
 Màn hình giữ đơn trong deque(maxlen=SCREEN_SIZE): thêm đơn mới khi đã đủ thì đơn cũ nhất tự rời màn hình.
@@ -20,7 +21,15 @@ class Board:
 def add_order(board, text):
     """Thêm đơn mới (món 1 đến 40 ký tự, bỏ khoảng trắng hai đầu; sai báo ValueError("Tên món phải có từ 1 đến 40 ký tự")).
     Mã "JB" + 3 chữ số. Trả về (đơn mới, đơn bị đẩy khỏi màn hình hoặc None)."""
-    raise NotImplementedError
+    name = text.strip()
+    if not 1 <= len(name) <= 40:
+        raise ValueError("Tên món phải có từ 1 đến 40 ký tự")
+    # Keep the oldest order before maxlen evicts it.
+    evicted = board.orders[0] if len(board.orders) == board.orders.maxlen else None
+    board.issued += 1
+    order = (f"JB{board.issued:03d}", name)
+    board.orders.append(order)
+    return order, evicted
 
 
 def make_board():
@@ -34,7 +43,12 @@ def make_board():
 def finish(board, text):
     """Bếp làm xong đơn có mã text (viết hoa, bỏ khoảng trắng): bỏ khỏi màn hình, trả về đơn.
     Không có trên màn hình báo ValueError("Đơn <mã> không có trên màn hình")."""
-    raise NotImplementedError
+    code = text.strip().upper()
+    for order in board.orders:
+        if order[0] == code:
+            board.orders.remove(order)
+            return order
+    raise ValueError(f"Đơn {code} không có trên màn hình")
 
 
 def keep_last_del(n, m):
@@ -58,9 +72,18 @@ def keep_last_slice(n, m):
 
 def keep_last_deque(n, m):
     """Giữ n phần tử gần nhất bằng deque(maxlen=n): thêm m số. Trả về deque."""
-    raise NotImplementedError
+    items = deque(maxlen=n)
+    for k in range(m):
+        items.append(k)
+    return items
 
 
 def bench_window(sizes, m=20000):
     """Với từng n: đo (ms) ba hàm keep_last_* với cùng n, m. Trả về list bộ (n, ms del, ms cắt lát, ms deque)."""
-    raise NotImplementedError
+    rows = []
+    for n in sizes:
+        times = []
+        for keep in (keep_last_del, keep_last_slice, keep_last_deque):
+            times.append(timeit.timeit(lambda: keep(n, m), number=1) * 1000)
+        rows.append((n, *times))
+    return rows

@@ -1,3 +1,4 @@
+# Bản tham khảo có hỗ trợ AI.
 """Chương trình menu dòng lệnh soạn tin nhắn Zalo. Chạy: python main.py"""
 from soan_tin import Draft, type_word, delete_word, undo, redo
 
@@ -16,7 +17,34 @@ def show_menu():
 
 def main():
     """Vòng lặp menu: đọc lựa chọn 1-6; lỗi dữ liệu in "Lỗi: <thông báo>"."""
-    raise NotImplementedError
+    draft = Draft()
+    for word in ("Chào", "anh", "Hùng"):
+        type_word(draft, word)
+    while True:
+        show_menu()
+        try:
+            choice = input("Chọn chức năng (1-6): ").strip()
+            if choice == "1":
+                print(f"Tin nhắn: {draft.text()}")
+            elif choice == "2":
+                type_word(draft, input("Từ: "))
+                print(f"Tin nhắn: {draft.text()}")
+            elif choice == "3":
+                word = delete_word(draft)
+                print(f'Đã xóa "{word}". Tin nhắn: {draft.text()}')
+            elif choice in ("4", "5"):
+                kind, word = undo(draft) if choice == "4" else redo(draft)
+                label = "hoàn tác" if choice == "4" else "làm lại"
+                print(f'Đã {label} ({kind} "{word}"). Tin nhắn: {draft.text()}')
+            elif choice == "6":
+                print("Đã lưu bản nháp. Tạm biệt!")
+                return
+            else:
+                print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 6.")
+        except ValueError as error:
+            print(f"Lỗi: {error}")
+        except EOFError:
+            return
 
 
 if __name__ == "__main__":

@@ -1,3 +1,4 @@
+# Bản tham khảo có hỗ trợ AI.
 """Nghiệp vụ công thức giá khuyến mãi dạng hậu tố trên Haravan.
 
 Công thức viết dạng hậu tố (toán tử đứng sau hai toán hạng, không cần ngoặc), các phần cách nhau bằng khoảng trắng:
@@ -46,12 +47,38 @@ def apply(op, a, b):
 def eval_v1(text, price):
     """Giải pháp 1. Giá trị công thức với gia = price. Lỗi: ValueError(INVALID) khi phần lạ, thiếu toán hạng, thừa toán hạng;
     ValueError(DIV_ZERO) khi chia cho 0 (xét theo thứ tự tính từ trái sang phải). Không làm đổi gì ngoài biến cục bộ."""
-    raise NotImplementedError
+    tokens = to_tokens(text, price)
+    while len(tokens) > 1:
+        for index, token in enumerate(tokens):
+            if isinstance(token, str):
+                if index < 2:
+                    raise ValueError(INVALID)
+                result = apply(token, tokens[index - 2], tokens[index - 1])
+                tokens[index - 2:index + 1] = [result]
+                break
+        else:
+            raise ValueError(INVALID)
+    if isinstance(tokens[0], str):
+        raise ValueError(INVALID)
+    return tokens[0]
 
 
 def eval_v2(text, price):
     """Giải pháp 2: cùng kết quả, cùng lỗi, cách làm khác, nhanh hơn rõ rệt; công thức 200.001 phần trong 1 giây."""
-    raise NotImplementedError
+    stack = []
+    for token in to_tokens(text, price):
+        if isinstance(token, int):
+            stack.append(token)
+        else:
+            if len(stack) < 2:
+                raise ValueError(INVALID)
+            # The right operand was pushed last.
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(apply(token, a, b))
+    if len(stack) != 1:
+        raise ValueError(INVALID)
+    return stack[0]
 
 
 class Shop:
@@ -70,14 +97,26 @@ def money(value):
 def set_formula(shop, text):
     """Đổi công thức (bỏ khoảng trắng thừa): phải tính được (eval_v2) cho mọi sản phẩm và không ra giá âm, không thì báo lỗi của
     eval_v2 hoặc ValueError("Giá sau khuyến mãi của <mã> bị âm") (sản phẩm đầu tiên bị âm) và giữ công thức cũ. Trả về công thức."""
-    raise NotImplementedError
+    formula = " ".join(text.split())
+    for code, _, price in shop.products:
+        if eval_v2(formula, price) < 0:
+            raise ValueError(f"Giá sau khuyến mãi của {code} bị âm")
+    shop.formula = formula
+    return formula
 
 
 def promo_prices(shop):
     """List (mã, tên, giá gốc, giá khuyến mãi) theo công thức hiện tại."""
-    raise NotImplementedError
+    return [(code, name, price, eval_v2(shop.formula, price))
+            for code, name, price in shop.products]
 
 
 def benchmark(sizes):
     """Với từng n: công thức "gia" + n lần " 1 +"; đo (ms) eval_v1 và eval_v2 với giá 100. Trả về list bộ (n, ms 1, ms 2)."""
-    raise NotImplementedError
+    rows = []
+    for n in sizes:
+        formula = "gia" + " 1 +" * n
+        slow = timeit.timeit(lambda: eval_v1(formula, 100), number=1) * 1000
+        fast = timeit.timeit(lambda: eval_v2(formula, 100), number=1) * 1000
+        rows.append((n, slow, fast))
+    return rows
