@@ -1,0 +1,72 @@
+[
+ {
+  "n": 1,
+  "t": "Bài 1: Hệ thống thẻ thành viên tích điểm của WinMart",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 5431
+ },
+ {
+  "n": 2,
+  "t": "Bài 2: Hệ thống thống kê món bán trong ca của Phúc Long",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 4791
+ },
+ {
+  "n": 3,
+  "t": "Bài 3: Hệ thống gom đơn thuốc theo khách của Nhà thuốc An Khang",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 5375
+ },
+ {
+  "n": 4,
+  "t": "Bài 4: Hệ thống quét vé vào phòng chiếu của Lotte Cinema",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 4785
+ },
+ {
+  "n": 5,
+  "t": "Bài 5: Hệ thống kiểm tra tài khoản cảnh báo lừa đảo của VietinBank",
+  "l": "Khá",
+  "h2": 5,
+  "len": 5528
+ },
+ {
+  "n": 6,
+  "t": "Bài 6: Hệ thống gộp giỏ hàng trùng sản phẩm của Hasaki",
+  "l": "Khá",
+  "h2": 5,
+  "len": 5279
+ },
+ {
+  "n": 7,
+  "t": "Bài 7: Hệ thống tìm vé xe khách còn chỗ theo tuyến của Vexere",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 5208
+ },
+ {
+  "n": 8,
+  "t": "Bài 8: Hệ thống sổ tồn kho theo mã SKU của Coolmate",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 5296
+ },
+ {
+  "n": 9,
+  "t": "Bài 9: Tối ưu báo cáo khách hàng giao dịch nhiều lần của VPBank",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 5959
+ },
+ {
+  "n": 10,
+  "t": "Bài 10: Tối ưu phát hiện hồ sơ bồi thường nộp trùng của Bảo Việt",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 6000
+ }
+]

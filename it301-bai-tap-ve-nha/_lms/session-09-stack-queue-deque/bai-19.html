@@ -42,13 +42,11 @@
 <ul>
 <li>Tìm hiểu cách <code>collections.deque</code> được cài trong CPython (danh sách liên kết các khối, mã nguồn <code>Modules/_collectionsmodule.c</code> hoặc bài viết giải thích) và ý nghĩa tham số <code>maxlen</code>. Tìm hiểu <code>queue.Queue</code>: khác <code>deque</code> ở mục đích gì (hàng đợi giữa các luồng), khi đầy thì xử lý thế nào.</li>
 <li>Tạo <code>nghien_cuu.py</code>: đo bằng <code>timeit</code> thời gian giữ k tin gần nhất trong 200.000 tin bằng list (thêm cuối, <code>del data[0]</code> khi quá k) và bằng <code>deque(maxlen=k)</code>, với k = 100, 10.000, 100.000; minh họa <code>queue.Queue(maxsize=2)</code> khi đầy. Giải thích kết quả theo Big-O; trợ lý của Tiki nên dùng cấu trúc nào?</li>
-<li>Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.</li>
 </ul>
 <h2><strong>5. Quy định nộp bài</strong></h2>
 <ol>
 <li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session09_Ex19</code>.</li>
 <li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-09-stack-queue-deque/bai-19">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-09-stack-queue-deque/bai-19</a> rồi chép các tệp vào kho: <code>tro_ly_chat.py</code>, <code>test_tro_ly_chat.py</code>, <code>PHAN_TICH.md</code>.</li>
 <li>Viết mã trong <code>tro_ly_chat.py</code>, điền phần phân tích và phần nghiên cứu mở rộng vào <code>PHAN_TICH.md</code>. Tạo thêm <code>nghien_cuu.py</code> cho phần nghiên cứu.</li>
-<li>Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).</li>
 <li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
 </ol>

@@ -80,12 +80,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu vì sao không nên dùng `eval` cho dữ liệu người dùng nhập (tài liệu Python về `eval`, `ast.literal_eval`; các bài viết về lỗ hổng chèn mã, code injection).
 - Tạo `nghien_cuu.py`: minh họa một chuỗi mà `eval` chạy như mã còn `calculate` của bạn từ chối (chọn lệnh vô hại, ví dụ in thư mục hiện tại); so sánh kết quả `eval("1000 / 3")` với `calculate`; thử `ast.literal_eval("2 * 3")`; đo thời gian `calculate` và `eval` trên một công thức 1.000 phép bằng `timeit`. Kết luận: bạn trả lời nhóm bảo mật thế nào khi có người đề xuất "dùng eval cho nhanh"?
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session09_Ex17`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-09-stack-queue-deque/bai-17 rồi chép các tệp vào kho: `may_tinh_gia.py`, `test_may_tinh_gia.py`, `PHAN_TICH.md`.
 3. Viết mã trong `may_tinh_gia.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

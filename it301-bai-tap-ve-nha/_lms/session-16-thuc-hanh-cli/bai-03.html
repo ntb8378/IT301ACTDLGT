@@ -1,0 +1,36 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Khách xem lịch suất chiếu Galaxy Cinema theo giờ và theo ghế trống" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-16-thuc-hanh-cli/bai-03/minh_hoa.png" /></p>
+<p><em>Khách xem lịch suất chiếu Galaxy Cinema theo giờ và theo ghế trống</em></p>
+<p>Ở quầy vé <strong>Galaxy Cinema</strong>, màn hình lịch chiếu cho khách chọn xem các suất <strong>theo giờ chiếu</strong> (sớm trước) hoặc <strong>theo ghế trống</strong> (nhiều ghế trước, để nhóm đông tìm suất dễ). Sau mỗi lần bán vé, số ghế trống đổi và lịch được xếp lại; phần lớn thời gian lịch <strong>chỉ lệch một, hai suất</strong>.</p>
+<p>Nhóm kỹ thuật chọn <strong>Bubble sort có cờ dừng sớm</strong> (Session 15) và in số lượt đã chạy để theo dõi: lịch đã xếp phải dừng sau 1 lượt. Lịch gốc theo thứ tự nhập suất không được thay đổi khi xem.</p>
+<p>Bạn xây dựng module <strong>"Galaxy Showtimes CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Dữ liệu mẫu <code>make_shows()</code> có 5 suất <code>[mã, tên phim, giờ, số ghế trống]</code>. Mã suất không phân biệt hoa thường.</p>
+<p><strong>Chức năng 1 — Xem suất chiếu</strong>, menu phụ: <code>1. Theo giờ chiếu</code> (giờ tăng dần), <code>2. Theo ghế trống</code> (giảm dần); cùng khóa thì theo mã. Suất 0 ghế in <code>Hết vé</code>. Cuối danh sách in <code>(xếp xong sau &lt;k&gt; lượt)</code>. <strong>Chức năng 2 — Thêm suất</strong> (giờ <code>HH:MM</code> từ 08:00 đến 23:59; ghế 0 đến 200). <strong>Chức năng 3 — Đặt vé</strong> (1 đến 10 vé). <strong>Chức năng 4 — Thoát.</strong></p>
+<p>Thông báo lỗi (in sau <code>Lỗi:</code>): <code>Giờ chiếu phải có dạng HH:MM từ 08:00 đến 23:59</code>, <code>Mã suất trống hoặc đã có: &lt;mã&gt;</code>, <code>Tên phim không được để trống</code>, <code>Số ghế phải là số nguyên từ 0 đến 200</code>, <code>Số vé phải từ 1 đến 10</code>, <code>Suất &lt;mã&gt; chỉ còn &lt;k&gt; ghế</code>, <code>Không có suất &lt;mã&gt;</code>. Menu phụ sai: <code>Lựa chọn không hợp lệ, vui lòng nhập 1 hoặc 2.</code></p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== GALAXY CINEMA - LỊCH SUẤT CHIẾU =====&#10;1. Xem suất chiếu&#10;2. Thêm suất chiếu&#10;3. Đặt vé&#10;4. Thoát&#10;Chọn chức năng (1-4): 1&#10;1. Theo giờ chiếu&#10;2. Theo ghế trống&#10;Xếp theo (1-2): 1&#10;S2 | 09:15 | Lật Mặt 8 | 120 ghế trống&#10;S4 | 10:45 | Hoạt hình Tí Hon | Hết vé&#10;S3 | 14:00 | Mắt Biếc 2 | 5 ghế trống&#10;S1 | 19:30 | Mắt Biếc 2 | 42 ghế trống&#10;S5 | 21:50 | Lật Mặt 8 | 42 ghế trống&#10;(xếp xong sau 3 lượt)&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 1&#10;1. Theo giờ chiếu&#10;2. Theo ghế trống&#10;Xếp theo (1-2): 2&#10;S2 | 09:15 | Lật Mặt 8 | 120 ghế trống&#10;S1 | 19:30 | Mắt Biếc 2 | 42 ghế trống&#10;S5 | 21:50 | Lật Mặt 8 | 42 ghế trống&#10;S3 | 14:00 | Mắt Biếc 2 | 5 ghế trống&#10;S4 | 10:45 | Hoạt hình Tí Hon | Hết vé&#10;(xếp xong sau 3 lượt)&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 1&#10;1. Theo giờ chiếu&#10;2. Theo ghế trống&#10;Xếp theo (1-2): 3&#10;Lựa chọn không hợp lệ, vui lòng nhập 1 hoặc 2.&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 2&#10;Mã suất: s6&#10;Tên phim: Thám tử Kiên&#10;Giờ chiếu (HH:MM): 16:20&#10;Số ghế trống: 80&#10;Đã thêm suất S6&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Cùng khóa.</strong> <code>S1</code> và <code>S5</code> cùng 42 ghế trống: <code>S1</code> trước.</p>
+<p><strong>Bẫy 2 — Dừng sớm.</strong> Lịch đã xếp chỉ chạy 1 lượt; lệch một cặp kề nhau chạy 2 lượt.</p>
+<p><strong>Bẫy 3 — Giờ sai.</strong> <code>07:59</code>, <code>24:00</code>, <code>9:15</code>, <code>09:60</code>, <code>09-15</code>, chữ.</p>
+<p><strong>Bẫy 4 — Đặt quá số ghế.</strong> Suất hết vé, đặt 0 hoặc 11 vé, mã không có; lỗi không đổi số ghế.</p>
+<p><strong>Bẫy 5 — Không sửa lịch gốc.</strong> Xem theo hai cách liên tiếp, lịch gốc vẫn theo thứ tự nhập; không dùng <code>sort()</code>, <code>sorted()</code>.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Hàm "suất a đứng trước suất b" cho mỗi cách xếp; giải thuật Bubble sort có cờ từng bước và lưu đồ.</li>
+<li>Chạy tay xếp theo giờ trên 5 suất mẫu: list và cờ sau mỗi lượt; vì sao lượt cuối không đổi chỗ mà vẫn phải chạy.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>suat_chieu.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 4 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session16_TH03</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-03">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-03</a> rồi chép các tệp vào kho: <code>suat_chieu.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

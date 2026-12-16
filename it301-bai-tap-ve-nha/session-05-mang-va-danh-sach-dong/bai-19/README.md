@@ -75,12 +75,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu hai cách lưu bảng hai chiều trong Python: list lồng nhau và **một list phẳng** với chỉ số `hàng * cols + cột` (cách các mảng hai chiều được lưu liền nhau trong bộ nhớ).
 - Tạo `nghien_cuu.py`: với bãi 200 × 50, so sánh bộ nhớ (`sys.getsizeof` của list ngoài cộng các list hàng, so với list phẳng) và thời gian đọc một ô 1 triệu lần bằng `timeit`. Giải thích kết quả; cách nào bạn chọn cho trạm sạc, vì sao?
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session05_Ex19`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-05-mang-va-danh-sach-dong/bai-19 rồi chép các tệp vào kho: `bai_xe.py`, `test_bai_xe.py`, `PHAN_TICH.md`.
 3. Viết mã trong `bai_xe.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

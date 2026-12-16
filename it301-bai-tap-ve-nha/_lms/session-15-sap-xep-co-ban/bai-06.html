@@ -1,0 +1,60 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Dải Giá tốt hiện đúng món rẻ nhất nhưng làm xáo trộn trang shop, và làm sập trang của shop nhỏ." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-06/minh_hoa.png" /></p>
+<p><em>Dải Giá tốt hiện đúng món rẻ nhất nhưng làm xáo trộn trang shop, và làm sập trang của shop nhỏ.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm trang shop của Lazada.</p>
+<p>Trên trang của mỗi shop có dải <strong>"Giá tốt"</strong>: hiện k món rẻ nhất của shop, từ rẻ đến đắt. Một shop lớn có hàng nghìn món, nhưng dải chỉ hiện vài món (k thường là 3 đến 6). Vì vậy nhóm không xếp cả list mà chỉ chạy <strong>k lượt</strong> Selection sort (Lesson 01): sau lượt thứ <code>i</code>, phần tử ở vị trí <code>i</code> là giá nhỏ thứ <code>i + 1</code>, nên sau k lượt, k vị trí đầu là k giá thấp nhất theo thứ tự tăng dần.</p>
+<p>Hàm <code>cheapest_k(prices, k)</code> theo đặc tả:</p>
+<ul>
+<li>Trả về <strong>list mới</strong> gồm k giá thấp nhất, tăng dần.</li>
+<li><strong>Không sửa</strong> <code>prices</code>: list này vẫn được trang shop dùng để hiện các món theo thứ tự đăng bán.</li>
+<li><code>k</code> do bộ phận marketing cấu hình cho từng shop: <code>k &lt;= 0</code> nghĩa là <strong>tắt</strong> dải Giá tốt, trả về <code>[]</code>; <code>k</code> lớn hơn số món của shop thì trả về <strong>mọi</strong> giá, tăng dần.</li>
+</ul>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): một shop 9 món; lấy 3 món rẻ nhất; in lại list gốc; tắt dải với <code>k = 0</code>; một cấu hình nhập nhầm <code>k = -2</code>; một shop chỉ có 4 món nhưng cấu hình xin 10 món.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Dải Giá tốt (3 món): [75, 99, 99]&#10;Trang gốc vẫn theo thứ tự đăng bán: [259, 99, 149, 389, 129, 99, 459, 75, 199]&#10;Tắt dải Giá tốt (k = 0): []&#10;k = -2 do lỗi cấu hình: []&#10;Shop chỉ có 4 món, xin 10: [60, 80, 95, 120]&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Chủ shop và bộ phận marketing phản ánh:</p>
+<ul>
+<li>Sau khi dải "Giá tốt" hiện ra, các món trên trang shop không còn theo thứ tự đăng bán nữa.</li>
+<li>Shop đã tắt dải Giá tốt bằng một cấu hình lỗi (<code>k = -2</code>) mà dải vẫn hiện, lại hiện gần hết các món.</li>
+<li>Shop nhỏ có ít món hơn cấu hình thì trang báo lỗi và không mở được.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 01, 04):</p>
+<ul>
+<li>Selection sort sau <code>i</code> lượt đã đặt đúng <code>i</code> phần tử nhỏ nhất ở đầu list; chạy k lượt tốn (n − 1) + (n − 2) + … + (n − k) phép so sánh, ít hơn nhiều so với xếp cả list khi k nhỏ.</li>
+<li>Xếp tại chỗ sửa chính list được truyền vào; muốn giữ list gốc phải chép trước.</li>
+<li><code>prices[:k]</code> với k âm <strong>không</strong> trả về list rỗng: lát cắt <code>[:-2]</code> bỏ hai phần tử cuối.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>gia_tot.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>def cheapest_k(prices, k):&#10;    # Trả về k giá thấp nhất, tăng dần, cho dải &quot;Giá tốt&quot;.&#10;    # Chỉ chạy k lượt Selection sort (không cần xếp hết list): sau k lượt, k giá thấp nhất ở đầu.&#10;    for i in range(k):&#10;        min_index = i&#10;        for j in range(i + 1, len(prices)):&#10;            if prices[j] &lt; prices[min_index]:&#10;                min_index = j&#10;        prices[i], prices[min_index] = prices[min_index], prices[i]&#10;    return prices[:k]&#10;&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    prices = [259, 99, 149, 389, 129, 99, 459, 75, 199]&#10;    print(&quot;Dải Giá tốt (3 món):&quot;, cheapest_k(prices, 3))&#10;    print(&quot;Trang gốc vẫn theo thứ tự đăng bán:&quot;, prices)&#10;    print(&quot;Tắt dải Giá tốt (k = 0):&quot;, cheapest_k(prices, 0))&#10;    print(&quot;k = -2 do lỗi cấu hình:&quot;, cheapest_k(prices, -2))&#10;    print(&quot;Shop chỉ có 4 món, xin 10:&quot;, cheapest_k([120, 80, 95, 60], 10))&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Dải Giá tốt (3 món): [75, 99, 99]&#10;Trang gốc vẫn theo thứ tự đăng bán: [75, 99, 99, 389, 129, 149, 459, 259, 199]&#10;Tắt dải Giá tốt (k = 0): []&#10;k = -2 do lỗi cấu hình: [75, 99, 99, 389, 129, 149, 459]&#10;Traceback (most recent call last):&#10;  ...&#10;    prices[i], prices[min_index] = prices[min_index], prices[i]&#10;IndexError: list index out of range&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: list gốc của trang đã bị đổi; <code>k = 0</code> cho <code>[]</code> đúng nhưng <code>k = -2</code> lại trả về 7 giá; shop chỉ có 4 món làm chương trình dừng với <code>IndexError</code>.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay mã hiện tại với <code>k = 3</code> trên list 9 giá: ghi list sau mỗi lượt. Vì sao kết quả <code>[75, 99, 99]</code> đúng mà trang shop vẫn bị lỗi?</li>
+<li>Dòng nào làm list gốc bị đổi? Sửa thế nào để không đổi mà vẫn dùng đúng giải thuật?</li>
+<li>Với <code>k = -2</code>, vòng <code>for</code> chạy mấy lượt? <code>prices[:-2]</code> trả về gì? Vì sao <code>k = 0</code> lại tình cờ đúng?</li>
+<li>Với list 4 món và <code>k = 10</code>, lỗi xảy ra ở lượt nào, dòng nào? Vì sao?</li>
+<li>Sau khi sửa, chạy k lượt trên n món tốn bao nhiêu phép so sánh? Tính cho n = 2.000, k = 5 và so với xếp cả list.</li>
+<li>Khi nào nên chạy k lượt thay vì xếp cả list rồi cắt k phần tử đầu? Có khi nào hai cách tốn như nhau không?</li>
+<li>Bộ nhớ phụ của hàm sau khi sửa là bao nhiêu theo n? Có cách nào giữ list gốc mà không chép cả list không (chỉ cần nêu ý, không cần cài)?</li>
+<li>Ghi năm bộ dữ liệu thử: list rỗng; <code>k = 0</code>; <code>k</code> âm; <code>k</code> lớn hơn số món; giá trùng nhau. Kèm kết quả mong đợi, tự chạy và ghi kết quả thật.</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>cheapest_k</code> trong <code>gia_tot.py</code> đúng đặc tả, vẫn chỉ chạy tối đa k lượt Selection sort. Không đổi tên hàm, tham số; không dùng <code>sort()</code>, <code>sorted()</code>.</li>
+<li>Không sửa đoạn chạy thử.</li>
+<li>Chạy <code>python gia_tot.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex06</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-06">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-06</a> rồi chép các tệp vào kho: <code>gia_tot.py</code>, <code>test_gia_tot.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>gia_tot.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

@@ -1,0 +1,48 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Người bán cần biết món mình đăng rẻ hay đắt so với thị trường; hệ thống phải tìm giá thấp thứ k thật nhanh." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-13/minh_hoa.png" /></p>
+<p><em>Người bán cần biết món mình đăng rẻ hay đắt so với thị trường; hệ thống phải tìm giá thấp thứ k thật nhanh.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm định giá của Lazada.</p>
+<p>Khi người bán đăng một món mới, trang đăng bán hiện <strong>giá tham chiếu</strong>: giá thấp thứ k của các món cùng danh mục, để người bán biết món của mình đang rẻ hay đắt so với thị trường. Bộ phận định giá thường dùng k = 3 (bỏ qua hai giá thấp nhất vì đó hay là giá xả kho). Một danh mục có tới vài nghìn món, và trang đăng bán được mở hàng trăm lần mỗi phút. Giá tham chiếu sai làm người bán đặt giá quá thấp và chịu lỗ, hoặc quá cao và không bán được hàng; giá tham chiếu chậm làm trang đăng bán bị treo.</p>
+<p>Ví dụ với danh mục có 9 món giá <code>[259, 99, 149, 389, 129, 99, 459, 75, 199]</code> (nghìn đồng): giá thấp thứ 1 là 75, thứ 2 là 99, thứ 3 cũng là 99 (giá trùng vẫn tính là hai món), thứ 9 là 459.</p>
+<p>Nhóm cần <strong>hai giải pháp khác nhau</strong> cho việc tìm giá thấp thứ k, đo, so sánh, rồi chọn một giải pháp cho trang đăng bán. Không dùng <code>sort()</code>, <code>sorted()</code>, <code>min()</code>, <code>max()</code>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>kth_cheapest_v1(prices, k)</code> và <code>kth_cheapest_v2(prices, k)</code></strong>: trả về giá thấp thứ k (k đếm từ 1, <code>1 &lt;= k &lt;= len(prices)</code>). Hai hàm cho <strong>cùng kết quả</strong> trên mọi đầu vào nhưng <strong>khác nhau về cách làm</strong>; cả hai <strong>không sửa</strong> <code>prices</code>.</p>
+<p><strong>2.2. <code>reference_line(prices, k)</code></strong>: dòng hiển thị, dùng giải pháp bạn chọn. Kiểm tra theo thứ tự:</p>
+<pre><code>Không có sản phẩm&#10;k phải từ 1 đến 9&#10;Giá thấp thứ 3: 99 nghìn&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Giá trùng.</strong> Hai món cùng 99 nghìn là hai món: k = 2 và k = 3 đều cho 99.</p>
+<p><strong>Bẫy 2 — k ngoài khoảng.</strong> <code>k = 0</code>, k âm, k lớn hơn số món: in <code>k phải từ 1 đến &lt;số món&gt;</code>, không báo lỗi Python.</p>
+<p><strong>Bẫy 3 — Danh mục rỗng.</strong> In <code>Không có sản phẩm</code> (kiểm tra trước k).</p>
+<p><strong>Bẫy 4 — Không sửa dữ liệu.</strong> Sau khi gọi bất kỳ hàm nào, list giá của danh mục giữ nguyên thứ tự.</p>
+<p><strong>Bẫy 5 — Danh mục lớn.</strong> 5.000 món, <code>reference_line(prices, 3)</code> gọi 100 lần liên tiếp phải xong trong <strong>2 giây</strong>. Một trong hai giải pháp tự nhiên sẽ không đạt; đo để biết là giải pháp nào.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python gia_tham_chieu.py</code> phải in ra đúng (mỗi dòng đầu in thêm kết quả của hai giải pháp để đối chiếu):</p>
+<pre><code>Giá thấp thứ 1: 75 nghìn | 75 75&#10;Giá thấp thứ 2: 99 nghìn | 99 99&#10;Giá thấp thứ 3: 99 nghìn | 99 99&#10;Giá thấp thứ 9: 459 nghìn | 459 459&#10;k phải từ 1 đến 9&#10;k phải từ 1 đến 9&#10;Không có sản phẩm&#10;List gốc: [259, 99, 149, 389, 129, 99, 459, 75, 199]&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba phần sau:</p>
+<p><strong>(1) Đề xuất và phân tích nhiều giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output của ba hàm: kiểu dữ liệu đầu vào, giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Đề xuất <strong>ít nhất hai giải pháp</strong> khác nhau, chỉ dùng kiến thức đã học. Với mỗi giải pháp: mô tả ý tưởng trong 2–3 câu, minh họa trên ví dụ ở mục 1, viết giải thuật từng bước (B1, B2, …).</li>
+<li>Đếm số phép so sánh của hai giải pháp bằng công thức theo n và k, rồi kiểm chứng bằng một biến đếm với n = 1.000, 2.000, 4.000 và k = 3 (dữ liệu ngẫu nhiên, hạt giống cố định). Đo thêm thời gian bằng <code>timeit</code>; ghi phiên bản Python và máy đo.</li>
+<li>So sánh các giải pháp theo bảng 5 tiêu chí: thời gian (Big-O), bộ nhớ phụ (Big-O), kết quả đo, độ dễ đọc và dễ bảo trì, mức phù hợp với bối cảnh (k nhỏ, gọi rất nhiều lần).</li>
+<li>Chọn giải pháp cho <code>reference_line</code> và nêu lý do dựa trên bảng so sánh. Khi nào lựa chọn của bạn sẽ không còn tốt (gợi ý: k gần bằng n, hoặc cần nhiều giá trị k cho cùng danh mục)?</li>
+</ul>
+<p><strong>(2) Chạy tay</strong></p>
+<ul>
+<li>Với mỗi giải pháp, chạy tay ví dụ ở mục 1 với k = 3: ghi list làm việc sau mỗi lượt và số phép so sánh tới khi có kết quả.</li>
+</ul>
+<p><strong>(3) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm trong <code>gia_tham_chieu.py</code>. Không đổi tên hàm, tham số, thông báo.</li>
+<li>Hai hàm <code>_v1</code>, <code>_v2</code> cho cùng kết quả nhưng khác nhau về cách làm; <code>reference_line</code> dùng giải pháp đã chọn.</li>
+<li>Không dùng <code>sort()</code>, <code>sorted()</code>, <code>min()</code>, <code>max()</code>.</li>
+<li>Xử lý đủ 5 bẫy; <code>python gia_tham_chieu.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 8 test có sẵn (các test về giải pháp chạy trên cả hai hàm <code>_v1</code>, <code>_v2</code>).</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích nêu ý tưởng và độ phức tạp ở đầu mỗi hàm.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex13</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-13">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-13</a> rồi chép các tệp vào kho: <code>gia_tham_chieu.py</code>, <code>test_gia_tham_chieu.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>gia_tham_chieu.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

@@ -1,0 +1,36 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Nhân viên soát vé Lotte Cinema quét mã vé ở cửa phòng chiếu" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-14-thuc-hanh-cli/bai-04/minh_hoa.png" /></p>
+<p><em>Nhân viên soát vé Lotte Cinema quét mã vé ở cửa phòng chiếu</em></p>
+<p>Ở cửa phòng chiếu <strong>Lotte Cinema</strong>, nhân viên quét <strong>mã vé</strong> của khách. Có ba tình huống phải chặn: vé đã quét rồi (khách chụp màn hình vé gửi người khác), vé của suất chiếu khác, và vé đã được hoàn tiền. Quản lý rạp cũng cần biết bao nhiêu khách đã vào và vé nào chưa vào trước giờ chiếu.</p>
+<p>Bản thử nghiệm lưu vé đã quét trong một list và kiểm tra bằng <code>in</code>: đúng với phòng nhỏ, nhưng màn hình sự kiện ở sân vận động (hàng chục nghìn vé) bị nghẽn ở cổng. Đội kỹ thuật yêu cầu: vé của suất chiếu là <strong>dict</strong> mã vé -&gt; ghế (thứ tự bán), vé đã quét là <strong>set</strong> (Session 13).</p>
+<p>Bạn xây dựng module <strong>"Lotte Cinema Ticket Gate CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Suất chiếu mẫu <code>make_show()</code> có sẵn: 8 vé <code>LT1001</code> đến <code>LT1008</code>. Mã vé không phân biệt hoa thường, bỏ khoảng trắng hai đầu.</p>
+<p><strong>Chức năng 1 — Quét vé.</strong> <strong>Chức năng 2 — Hoàn vé</strong> (chỉ vé chưa quét; ghế được mở bán lại, vé không còn thuộc suất chiếu). <strong>Chức năng 3 — Thống kê</strong> (menu phụ): <code>1</code> dòng <code>Đã vào k/n khách</code>; <code>2</code> vé chưa vào theo thứ tự bán. <strong>Chức năng 4 — Thoát</strong> (in số khách đã vào).</p>
+<p>Thông báo lỗi: <code>Vé không thuộc suất chiếu này: &lt;MÃ&gt;</code>, <code>Vé &lt;MÃ&gt; đã quét, ghế &lt;ghế&gt;</code>, <code>Vé đã quét, không hoàn được</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== LOTTE CINEMA - SOÁT VÉ =====&#10;1. Quét vé&#10;2. Hoàn vé&#10;3. Thống kê suất chiếu&#10;4. Thoát&#10;Chọn chức năng (1-4): 1&#10;Mã vé: LT1001&#10;Mời vào, ghế F07.&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 1&#10;Mã vé: lt1001&#10;Lỗi: Vé LT1001 đã quét, ghế F07&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 1&#10;Mã vé: LT2001&#10;Lỗi: Vé không thuộc suất chiếu này: LT2001&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 1&#10;Mã vé: lt1003&#10;Mời vào, ghế G01.&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Quét hai lần.</strong> Lần hai báo lỗi kèm ghế, không đổi số khách đã vào.</p>
+<p><strong>Bẫy 2 — Vé lạ, vé đã hoàn.</strong> Vé suất khác và vé vừa hoàn đều báo không thuộc suất chiếu.</p>
+<p><strong>Bẫy 3 — Hoàn vé đã quét.</strong> Bị từ chối, vé vẫn tính là đã vào.</p>
+<p><strong>Bẫy 4 — Thống kê.</strong> Sau khi hoàn vé, tổng số vé giảm; danh sách chưa vào giữ thứ tự bán; tất cả đã vào thì in <code>không có</code>.</p>
+<p><strong>Bẫy 5 — Sự kiện lớn.</strong> Suất 100.000 vé, quét 50.000 vé trong 2 giây; <code>scan</code> không duyệt danh sách vé.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Vì sao vé đã quét là set mà vé của suất chiếu là dict; Big-O của <code>scan</code>, <code>refund</code>, <code>not_arrived</code>.</li>
+<li>Bảng <code>scanned</code> và số vé sau từng thao tác của màn hình mẫu.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>quet_ve.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 5 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session14_TH04</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-04">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-04</a> rồi chép các tệp vào kho: <code>quet_ve.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

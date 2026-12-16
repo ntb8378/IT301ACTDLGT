@@ -92,12 +92,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu mô-đun `tracemalloc` (đo bộ nhớ đỉnh khi chạy một hàm) và so với `sys.getsizeof` ở Lesson 04: mỗi công cụ đo được gì.
 - Tạo `nghien_cuu.py`: với 200.000 sản phẩm, đo bộ nhớ đỉnh của `inventory_summary` và của một cách viết khác dùng list trung gian (ví dụ tạo list giá hợp lệ rồi gọi `min`, `max`, `sum`). Thử thêm biểu thức sinh (generator expression) `sum(p["price"] for p in ...)`. Lập bảng số đo và giải thích bằng Big-O bộ nhớ phụ.
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session01_Ex18`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-01-tong-quan-do-phuc-tap/bai-18 rồi chép các tệp vào kho: `ton_kho.py`, `kiem_tra.py`, `PHAN_TICH.md`.
 3. Viết mã trong `ton_kho.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần đo bộ nhớ.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

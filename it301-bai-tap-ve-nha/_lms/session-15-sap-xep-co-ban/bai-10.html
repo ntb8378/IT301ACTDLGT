@@ -1,0 +1,53 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Đơn Hỏa tốc mới đến phải lên đầu danh sách lấy hàng ngay, dù danh sách đã có hàng nghìn đơn." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-10/minh_hoa.png" /></p>
+<p><em>Đơn Hỏa tốc mới đến phải lên đầu danh sách lấy hàng ngay, dù danh sách đã có hàng nghìn đơn.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm vận hành kho của Lazada.</p>
+<p>Ở kho phân loại, nhân viên lấy hàng theo một <strong>danh sách thứ tự</strong> in ra màn hình. Mỗi đơn có mã (ví dụ <code>LZ1003</code>), <strong>mức ưu tiên</strong> (<code>Hỏa tốc</code>, <code>Nhanh</code>, <code>Tiêu chuẩn</code>) và <strong>giờ đặt</strong> dạng <code>HH:MM</code>. Đơn đến liên tục cả ngày; phần lớn thời gian danh sách <strong>đã gần đúng thứ tự</strong>, chỉ vài đơn mới (thường là đơn Hỏa tốc) được thêm vào cuối. Dữ liệu đến từ nhiều cửa hàng nên có đơn ghi mức ưu tiên viết thường, thừa khoảng trắng, hoặc giờ sai dạng.</p>
+<p>Một đơn Hỏa tốc được lấy hàng chậm 15 phút là trễ cam kết giao trong 2 giờ, và Lazada phải hoàn phí vận chuyển cho khách; vì vậy danh sách phải đúng thứ tự ngay khi có đơn mới, kể cả lúc cao điểm.</p>
+<p>Quy tắc thứ tự lấy hàng:</p>
+<ol>
+<li>Mức ưu tiên: Hỏa tốc trước Nhanh, Nhanh trước Tiêu chuẩn.</li>
+<li>Cùng mức: đặt <strong>sớm hơn</strong> lấy trước.</li>
+<li>Cùng mức, cùng giờ: <strong>mã nhỏ hơn</strong> (so sánh chuỗi) lấy trước.</li>
+</ol>
+<p>Bạn <strong>tự chọn</strong> một trong ba thuật toán đã học (Selection, Bubble, Insertion sort) để xếp, và phải giải thích lựa chọn dựa trên loại dữ liệu (Lesson 04). Không dùng <code>sort()</code>, <code>sorted()</code>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>priority_rank(label)</code></strong>: hạng 0, 1, 2 của <code>Hỏa tốc</code>, <code>Nhanh</code>, <code>Tiêu chuẩn</code>; không phân biệt chữ hoa thường, bỏ khoảng trắng hai đầu; nhãn khác trả về <code>-1</code>.</p>
+<p><strong>2.2. <code>time_to_minutes(text)</code></strong>: đổi <code>HH:MM</code> ra số phút từ 0 giờ (<code>08:05</code> là 485). Hợp lệ khi đúng hai chữ số giờ, hai chữ số phút, giờ 00 đến 23, phút 00 đến 59; sai trả về <code>-1</code>.</p>
+<p><strong>2.3. <code>dispatch_order(orders)</code></strong>: <code>orders</code> là list các bộ <code>(mã, mức ưu tiên, giờ)</code>. Trả về list dòng: trước hết các đơn hợp lệ theo thứ tự lấy hàng, dạng <code>LZ1003 | Hỏa tốc | 08:40</code> (mức ưu tiên in đúng chính tả chuẩn); sau đó các đơn bị bỏ qua, <strong>theo thứ tự nhận</strong>:</p>
+<pre><code>Bỏ qua LZ1005: mức ưu tiên 'Siêu tốc' không hợp lệ&#10;Bỏ qua LZ1007: giờ '25:10' không hợp lệ&#10;</code></pre>
+<p>Kiểm tra mức ưu tiên trước, rồi mới kiểm tra giờ. Không có đơn nào thì trả về <code>["Không có đơn"]</code>. Không sửa list <code>orders</code>.</p>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Nhãn viết khác kiểu.</strong> <code>" hỏa tốc "</code>, <code>"NHANH"</code> là nhãn hợp lệ; dòng kết quả in <code>Hỏa tốc</code>, <code>Nhanh</code>.</p>
+<p><strong>Bẫy 2 — Dữ liệu sai.</strong> <code>Siêu tốc</code>, chuỗi rỗng, <code>24:00</code>, <code>8:05</code>, <code>07:60</code>, <code>ab:cd</code> đều không hợp lệ; đơn sai không làm mất đơn hợp lệ nào.</p>
+<p><strong>Bẫy 3 — Trùng mức và trùng giờ.</strong> Ba đơn Hỏa tốc cùng <code>08:40</code> phải theo mã tăng dần, bất kể thứ tự nhận.</p>
+<p><strong>Bẫy 4 — Không sửa dữ liệu nguồn.</strong> Sau khi gọi hàm, <code>orders</code> giữ nguyên; danh sách rỗng trả về <code>["Không có đơn"]</code>.</p>
+<p><strong>Bẫy 5 — 5.000 đơn gần xếp xong.</strong> 5.000 đơn Tiêu chuẩn đã đúng thứ tự, thêm 3 đơn Hỏa tốc ở cuối: hàm phải xong trong <strong>1 giây</strong> và đưa 3 đơn Hỏa tốc lên đầu. Thuật toán chọn sai sẽ không đạt bẫy này.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python dieu_phoi.py</code> phải in ra đúng:</p>
+<pre><code>LZ0999 | Hỏa tốc | 08:40&#10;LZ1003 | Hỏa tốc | 08:40&#10;LZ1006 | Hỏa tốc | 08:40&#10;LZ1004 | Nhanh | 07:55&#10;LZ1002 | Nhanh | 08:20&#10;LZ1001 | Tiêu chuẩn | 08:05&#10;Bỏ qua LZ1005: mức ưu tiên 'Siêu tốc' không hợp lệ&#10;Bỏ qua LZ1007: giờ '25:10' không hợp lệ&#10;['Không có đơn']&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ hai phần sau:</p>
+<p><strong>(1) Phân tích và thiết kế giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output của ba hàm: kiểu dữ liệu đầu vào, giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế: đổi mỗi đơn hợp lệ thành dữ liệu gì để so sánh hai đơn theo đủ ba quy tắc chỉ bằng một phép so sánh? Viết bằng lời và mã giả.</li>
+<li>Chọn thuật toán: với mỗi thuật toán đã học, ước lượng số phép so sánh trên dữ liệu của Bẫy 5 (n = 5.003, ba phần tử nhỏ nhất ở cuối). Chọn một và nêu lý do. Bubble sort có cờ dừng sớm có nhanh trong trường hợp này không, vì sao?</li>
+<li>Giải thuật <code>dispatch_order</code> từng bước (B1, B2, …) và lưu đồ.</li>
+<li>Chạy tay kịch bản chạy thử: ghi list đơn hợp lệ sau mỗi lượt xếp.</li>
+<li>Bộ dữ liệu thử: bảng ít nhất 6 đầu vào phủ đủ 5 bẫy, mỗi dòng ghi kết quả mong đợi (tính tay trước khi chạy) và kết quả chạy thật.</li>
+<li>Độ phức tạp: Big-O thời gian (tốt nhất, xấu nhất) và bộ nhớ phụ của <code>dispatch_order</code>, kèm lý do.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm trong <code>dieu_phoi.py</code>. Không đổi tên, tham số, thông báo; được thêm hàm phụ.</li>
+<li>Không dùng <code>sort()</code>, <code>sorted()</code>.</li>
+<li>Xử lý đủ 5 bẫy; <code>python dieu_phoi.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 5 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở chỗ quyết định độ phức tạp.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex10</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-10">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-10</a> rồi chép các tệp vào kho: <code>dieu_phoi.py</code>, <code>test_dieu_phoi.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>dieu_phoi.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

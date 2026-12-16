@@ -1,0 +1,46 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p>Bạn là kỹ sư phần mềm trong nhóm trang chi tiết sản phẩm của Lazada.</p>
+<p>Mỗi sản phẩm có danh sách <strong>đánh giá</strong> của khách, lưu theo <strong>thứ tự gửi</strong>: mỗi đánh giá là một bộ <code>(mã đánh giá, số sao)</code>, ví dụ <code>("DG01", 5)</code>, số sao từ 1 đến 5. Tab "Đánh giá nổi bật" hiện đánh giá theo quy tắc:</p>
+<ul>
+<li>Số sao <strong>giảm dần</strong> (5 sao trước).</li>
+<li>Cùng số sao: đánh giá <strong>gửi trước đứng trước</strong> (khách gửi sớm không bị đẩy xuống vì người khác gửi sau).</li>
+<li>Hàm trả về <strong>list mới</strong>; list gốc phải giữ nguyên thứ tự gửi, vì tab "Mới nhất" dùng tiếp list này.</li>
+</ul>
+<p>Một sản phẩm bán chạy có hàng nghìn đánh giá; nhiều đánh giá có cùng số sao.</p>
+<p>Tệp <code>xep_danh_gia.py</code> trong thư mục khởi đầu:</p>
+<pre><code>def sort_reviews(reviews):&#10;    &quot;&quot;&quot;Trả về list đánh giá mới, số sao giảm dần; cùng số sao thì đánh giá gửi trước đứng trước.&quot;&quot;&quot;&#10;    result = reviews&#10;    for i in range(1, len(result)):&#10;        current = result[i]&#10;        j = i - 1&#10;        while j &gt; 0 and result[j][1] &lt;= current[1]:&#10;            result[j + 1] = result[j]&#10;            j -= 1&#10;        result[j + 1] = current&#10;    return result&#10;&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    reviews = [(&quot;DG01&quot;, 5), (&quot;DG02&quot;, 3), (&quot;DG03&quot;, 4), (&quot;DG04&quot;, 2)]&#10;    print(sort_reviews(reviews))&#10;</code></pre>
+<p>Ba test trong <code>test_xep_danh_gia.py</code>: list đã xếp sẵn; một đánh giá cần chèn vào giữa; list một phần tử. Kết quả <code>pytest -q</code>: <code>3 passed in 0.01s</code>. Chạy đoạn cuối tệp:</p>
+<pre><code>[('DG01', 5), ('DG03', 4), ('DG02', 3), ('DG04', 2)]&#10;</code></pre>
+<p>Kết quả trông đúng. Nhiệm vụ của bạn là tìm ra những dữ liệu mà đoạn mã này <strong>không</strong> xử lý đúng.</p>
+<h2><strong>3. Các hướng cần kiểm chứng</strong></h2>
+<p>Đề không cho biết tình huống nào làm lộ lỗi; bạn phải tự chạy tay hoặc chạy thử để biết.</p>
+<p><strong>Hướng 1 — Đánh giá nhiều sao gửi sau:</strong> đánh giá 5 sao đến sau một đánh giá 3 sao. Nó có lên được đầu danh sách không?</p>
+<p><strong>Hướng 2 — Nhiều đánh giá cùng số sao:</strong> ba đánh giá 4 sao gửi liên tiếp sau một đánh giá 5 sao. Thứ tự gửi của chúng còn giữ không?</p>
+<p><strong>Hướng 3 — List gốc sau khi gọi:</strong> in lại list truyền vào sau khi gọi hàm. Lời giải thích "trả về list mới" có đúng không?</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò người duyệt mã, bạn phải thực hiện đầy đủ bốn phần sau:</p>
+<p><strong>(1) Tìm dữ liệu làm lộ lỗi</strong></p>
+<ul>
+</ul>
+<p><strong>(2) Phân tích (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Với mỗi lỗi: dòng lệnh gây lỗi, nguyên nhân (gắn với bước nào của giải thuật Insertion sort), và bảng chạy tay (<code>i</code>, <code>j</code>, phép so sánh, list sau mỗi bước) trên dữ liệu ngắn nhất làm lộ lỗi.</li>
+<li>Đề xuất <strong>giải pháp thứ hai</strong> không dùng ý tưởng chèn (gợi ý: số sao chỉ có 5 giá trị). So sánh hai giải pháp theo 5 tiêu chí: thời gian (Big-O tốt nhất, xấu nhất), bộ nhớ phụ, thời gian đo với 10.000 đánh giá ngẫu nhiên bằng <code>timeit</code>, độ dễ đọc và bảo trì, mức phù hợp với trang sản phẩm. Nêu rõ bạn chọn giải pháp nào.</li>
+</ul>
+<p><strong>(3) Sửa mã và cài giải pháp thứ hai (trong <code>xep_danh_gia.py</code>)</strong></p>
+<ul>
+<li>Sửa <code>sort_reviews</code> để hết mọi lỗi bạn tìm được; không đổi tên hàm, tham số; vẫn theo ý tưởng Insertion sort.</li>
+<li>Viết thêm hàm <code>sort_reviews_v2(reviews)</code> theo giải pháp thứ hai, cùng kết quả trên mọi đầu vào.</li>
+<li>Không dùng <code>sort()</code>, <code>sorted()</code>.</li>
+</ul>
+<p><strong>(4) Kiểm chứng sau khi sửa</strong></p>
+<ul>
+<li>Chạy lại toàn bộ bộ dữ liệu thử ở phần (1) trên cả hai hàm, ghi vào cột "Sau khi sửa". Mọi dòng phải đúng.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex15</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-15">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-15</a> rồi chép các tệp vào kho: <code>xep_danh_gia.py</code>, <code>test_xep_danh_gia.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã và viết thêm hàm trong <code>xep_danh_gia.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

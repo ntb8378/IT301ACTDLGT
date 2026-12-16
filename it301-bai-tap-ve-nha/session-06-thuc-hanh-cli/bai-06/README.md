@@ -86,5 +86,4 @@ n | best_trade (ms) | getsizeof list giá (byte)
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session06_TH06`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-06-thuc-hanh-cli/bai-06 rồi chép các tệp vào kho: `gia_co_phieu.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`.
-2. Mức AI: AI-0 (tự làm, không dùng AI).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

@@ -1,0 +1,62 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Khách thấy giá ô tô bằng giá xe máy, và giờ cao điểm ứng dụng vẫn hiện giá giờ thường." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-08/minh_hoa.png" /></p>
+<p><em>Khách thấy giá ô tô bằng giá xe máy, và giờ cao điểm ứng dụng vẫn hiện giá giờ thường.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm định giá của Xanh SM.</p>
+<p>Mỗi khi khách nhập điểm đón và điểm đến, ứng dụng hiện <strong>giá cước dự kiến</strong> cho từng loại xe (<code>Bike</code>, <code>Car</code>). Giá do một dịch vụ tính giá riêng trả về; mỗi lần gọi dịch vụ tốn vài trăm mili giây và tốn phí hạ tầng. Rất nhiều khách hỏi giá cho cùng một quãng đường (ví dụ từ sân bay về trung tâm), nên nhóm thêm <strong>bộ nhớ đệm</strong> bằng dict (Lesson 04): dùng thêm bộ nhớ để đổi lấy tốc độ.</p>
+<p>Đặc tả lớp <code>QuoteCache</code>:</p>
+<ul>
+<li>Khóa của bộ nhớ đệm là tuple <code>(quãng đường làm tròn tới 0,1 km, loại xe)</code>. Tuple hashable nên làm khóa dict được (Lesson 01). Ví dụ 5,24 km và 5,2 km là cùng một khóa; 5,8 km là khóa khác.</li>
+<li><code>quote(distance_km, vehicle)</code>: khóa đã có thì trả giá đã lưu, <strong>không</strong> gọi dịch vụ; chưa có thì gọi dịch vụ với quãng đường <strong>đã làm tròn</strong>, lưu giá rồi trả.</li>
+<li><code>reset()</code>: xóa hết giá đã lưu. Nhóm gọi hàm này mỗi khi hệ số giờ cao điểm (<code>surge</code>) đổi, vì giá cũ không còn đúng.</li>
+<li><code>size()</code>: số giá đang lưu.</li>
+</ul>
+<p>Lớp <code>PricingService</code> (có sẵn) mô phỏng dịch vụ tính giá và đếm số lần bị gọi trong <code>calls</code>.</p>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): hỏi giá <code>Bike</code> và <code>Car</code> cho 5,2 km; hỏi <code>Bike</code> cho 5,8 km và 5,24 km; hỏi lại <code>Car</code> 5,2 km 1.000 lần; in số lần gọi dịch vụ; rồi đổi sang giờ cao điểm (hệ số 1,5), gọi <code>reset()</code> và hỏi lại.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Bike 5.2 km: 35400 | Car 5.2 km: 90700&#10;Bike 5.8 km: 37900 | Bike 5.24 km: 35400&#10;Số lần gọi dịch vụ: 3 | số giá đã lưu: 3&#10;Giờ cao điểm, Car 5.2 km: 136100 | giá đã lưu: 1&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Khách và nhóm vận hành phản ánh:</p>
+<ul>
+<li>Giá <code>Car</code> hiện <strong>bằng giá <code>Bike</code></strong> cho cùng quãng đường; khách đặt <code>Car</code> rồi bị tính giá cao hơn nhiều so với giá đã thấy.</li>
+<li>Quãng đường 5,2 km và 5,8 km hiện cùng một giá.</li>
+<li>Vào giờ cao điểm, ứng dụng vẫn hiện giá giờ thường dù nhóm đã gọi <code>reset()</code>; công ty chịu lỗ phần chênh lệch.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 04, Lesson 01):</p>
+<ul>
+<li>Bộ nhớ đệm: khóa phải chứa <strong>mọi</strong> thông tin làm thay đổi kết quả. Thiếu một thông tin thì hai yêu cầu khác nhau dùng chung một giá.</li>
+<li>Khóa ghép nhiều thông tin dùng tuple, ví dụ <code>(5.2, "Car")</code>. List không làm khóa được (<code>TypeError: unhashable type: 'list'</code>).</li>
+<li><code>int(5.8)</code> là <code>5</code> (bỏ phần thập phân); <code>round(5.24, 1)</code> là <code>5.2</code>.</li>
+<li><code>self._cache.clear</code> chỉ là <strong>tên</strong> của phương thức; phải có dấu ngoặc <code>clear()</code> thì phương thức mới chạy.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>bao_gia.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>class PricingService:&#10;    &quot;&quot;&quot;Có sẵn. Mô phỏng dịch vụ tính giá: mỗi lần gọi tốn thời gian và chi phí, nên đếm số lần gọi.&quot;&quot;&quot;&#10;&#10;    BASE = {&quot;Bike&quot;: 13000, &quot;Car&quot;: 20000}&#10;    PER_KM = {&quot;Bike&quot;: 4300, &quot;Car&quot;: 13600}&#10;&#10;    def __init__(self):&#10;        self.calls = 0&#10;        self.surge = 1.0&#10;&#10;    def price(self, distance_km, vehicle):&#10;        &quot;&quot;&quot;Có sẵn. Cước (đồng, làm tròn tới 100) cho quãng đường và loại xe, nhân hệ số giờ cao điểm.&quot;&quot;&quot;&#10;        self.calls += 1&#10;        raw = (self.BASE[vehicle] + self.PER_KM[vehicle] * distance_km) * self.surge&#10;        return int(round(raw / 100)) * 100&#10;&#10;&#10;class QuoteCache:&#10;    # Bộ nhớ đệm báo giá. Khóa là (quãng đường làm tròn tới 0,1 km, loại xe).&#10;    # quote: khóa đã có thì trả giá đã lưu; chưa có thì gọi dịch vụ (với quãng đường đã làm tròn), lưu rồi trả.&#10;    # reset(): xóa hết giá đã lưu (gọi khi hệ số giờ cao điểm thay đổi).&#10;    def __init__(self, service):&#10;        self._service = service&#10;        self._cache = {}&#10;&#10;    def quote(self, distance_km, vehicle):&#10;        key = int(distance_km)&#10;        if key not in self._cache:&#10;            self._cache[key] = self._service.price(distance_km, vehicle)&#10;        return self._cache[key]&#10;&#10;    def reset(self):&#10;        self._cache.clear&#10;&#10;    def size(self):&#10;        return len(self._cache)&#10;&#10;&#10;service = PricingService()&#10;cache = QuoteCache(service)&#10;print(&quot;Bike 5.2 km:&quot;, cache.quote(5.2, &quot;Bike&quot;), &quot;| Car 5.2 km:&quot;, cache.quote(5.2, &quot;Car&quot;))&#10;print(&quot;Bike 5.8 km:&quot;, cache.quote(5.8, &quot;Bike&quot;), &quot;| Bike 5.24 km:&quot;, cache.quote(5.24, &quot;Bike&quot;))&#10;for _ in range(1000):&#10;    cache.quote(5.2, &quot;Car&quot;)&#10;print(&quot;Số lần gọi dịch vụ:&quot;, service.calls, &quot;| số giá đã lưu:&quot;, cache.size())&#10;service.surge = 1.5&#10;cache.reset()&#10;print(&quot;Giờ cao điểm, Car 5.2 km:&quot;, cache.quote(5.2, &quot;Car&quot;), &quot;| giá đã lưu:&quot;, cache.size())&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Bike 5.2 km: 35400 | Car 5.2 km: 35400&#10;Bike 5.8 km: 35400 | Bike 5.24 km: 35400&#10;Số lần gọi dịch vụ: 1 | số giá đã lưu: 1&#10;Giờ cao điểm, Car 5.2 km: 35400 | giá đã lưu: 1&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: <code>Car</code> có giá của <code>Bike</code>; 5,8 km có giá của 5,2 km; 5,24 km không dùng chung giá với 5,2 km theo đặc tả mà dùng giá đã lưu của khóa <code>5</code>; sau <code>reset()</code> bộ nhớ đệm vẫn còn giá cũ.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay <code>quote</code> của mã hiện tại trên bốn lần hỏi giá đầu tiên của kịch bản: ghi khóa, có gọi dịch vụ không, <code>_cache</code> sau mỗi lần.</li>
+<li>Vì sao <code>Car</code> 5,2 km trả giá của <code>Bike</code>? Khóa thiếu thông tin gì? Vì sao không dùng list <code>[quãng đường, loại xe]</code> làm khóa?</li>
+<li>Phân biệt <code>int(distance_km)</code> và <code>round(distance_km, 1)</code> với 5,2; 5,24; 5,8; 5,25 km. Khóa nào trùng nhau trong mỗi cách?</li>
+<li>Theo đặc tả, dịch vụ phải được gọi với quãng đường đã làm tròn. Nếu gọi với quãng đường gốc, giá lưu trong bộ nhớ đệm phụ thuộc vào điều gì? Cho ví dụ hai thứ tự hỏi giá cho ra giá khác nhau cho cùng một khóa.</li>
+<li>Vì sao <code>self._cache.clear</code> không xóa gì và Python không báo lỗi? Sửa thế nào?</li>
+<li>Sau khi sửa, kịch bản gọi dịch vụ bao nhiêu lần? Không có bộ nhớ đệm thì bao nhiêu lần? Nếu mỗi lần gọi tốn 300 ms, tiết kiệm được bao nhiêu thời gian?</li>
+<li>Ghi năm bộ dữ liệu thử: cùng quãng đường hai loại xe; hai quãng đường làm tròn về cùng 0,1 km; hỏi lại sau <code>reset()</code>; giờ cao điểm đổi mà không <code>reset()</code>; 1.000 lần hỏi cùng khóa. Kèm kết quả mong đợi.</li>
+<li>Bộ nhớ đệm này có lớn mãi không? Ước lượng số khóa tối đa nếu quãng đường từ 0,1 đến 50 km và có 2 loại xe. Khi nào bộ nhớ đệm không đáng dùng?</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>quote</code> và <code>reset</code> của <code>QuoteCache</code> trong <code>bao_gia.py</code>. Không đổi tên lớp, phương thức, tham số; không sửa <code>PricingService</code>.</li>
+<li>Chạy <code>python bao_gia.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 4 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex08</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-08">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-08</a> rồi chép các tệp vào kho: <code>bao_gia.py</code>, <code>test_bao_gia.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>bao_gia.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

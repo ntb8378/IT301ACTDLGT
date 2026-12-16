@@ -154,12 +154,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu **hàng đợi ưu tiên** (priority queue), heap và mô-đun `heapq` của Python: các hàm chính, chi phí thêm và lấy phần tử nhỏ nhất.
 - Tạo `nghien_cuu.py`: dùng `heapq` cài lại `add_request` và `play_next`, vẫn giữ quy tắc "VIP không chen ngang VIP". So sánh với danh sách liên kết của bạn về chi phí thêm, lấy bài tiếp theo, hủy một yêu cầu, và khả năng mở rộng lên năm mức ưu tiên.
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session07_Ex19`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-07-danh-sach-lien-ket/bai-19 rồi chép các tệp vào kho: `phong_nghe.py`, `test_phong_nghe.py`, `PHAN_TICH.md`.
 3. Viết mã trong `phong_nghe.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần thử `heapq`.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

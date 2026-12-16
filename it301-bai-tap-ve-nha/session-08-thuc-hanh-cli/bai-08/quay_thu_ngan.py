@@ -1,4 +1,3 @@
-# Bản tham khảo có hỗ trợ AI.
 """Nghiệp vụ gộp hàng chờ khi đóng quầy thu ngân ở siêu thị Co.opmart.
 
 Khách lấy số thứ tự đến (số nguyên tăng dần) rồi vào quầy 1 hoặc 2; mỗi quầy là danh sách liên kết đơn có head, tail,
@@ -86,77 +85,25 @@ def lane_index(text):
 
 def join(store, lane_text):
     """Cấp số tiếp theo cho khách vào quầy lane_text, trả về số đó."""
-    lane = store.lanes[lane_index(lane_text)]
-    number = store.next_number
-    lane.add_last(number)
-    store.next_number += 1
-    return number
+    raise NotImplementedError
 
 
 def serve(store, lane_text):
     """Quầy lane_text phục vụ khách đầu hàng, trả về số; quầy trống báo ValueError("Quầy <k> không có khách")."""
-    index = lane_index(lane_text)
-    lane = store.lanes[index]
-    if lane.head is None:
-        raise ValueError(f"Quầy {index + 1} không có khách")
-    return lane.remove_first()
+    raise NotImplementedError
 
 
 def merge_v1(a, b):
     """Giải pháp 1. Chuyển mọi node của b sang a để a tăng dần theo số; b thành rỗng; không tạo node mới, không dùng list;
     head, tail của cả hai đúng. Trả về số khách đã chuyển."""
-    moved = 0
-    while b.head is not None:
-        node = b.head
-        b.head = node.next
-        previous, current = None, a.head
-        while current is not None and current.value <= node.value:
-            previous, current = current, current.next
-        node.next = current
-        if previous is None:
-            a.head = node
-        else:
-            previous.next = node
-        if current is None:
-            a.tail = node
-        moved += 1
-    b.tail = None
-    return moved
+    raise NotImplementedError
 
 
 def merge_v2(a, b):
     """Giải pháp 2: cùng kết quả, cách làm khác, nhanh hơn rõ rệt; hai quầy 100.000 khách mỗi quầy trong 1 giây."""
-    # Giữ vị trí trong a để không dò lại phần đã ghép.
-    previous, current = None, a.head
-    moved = 0
-    while b.head is not None:
-        node = b.head
-        b.head = node.next
-        while current is not None and current.value <= node.value:
-            previous, current = current, current.next
-        node.next = current
-        if previous is None:
-            a.head = node
-        else:
-            previous.next = node
-        previous = node
-        if current is None:
-            a.tail = node
-        moved += 1
-    b.tail = None
-    return moved
+    raise NotImplementedError
 
 
 def benchmark(sizes, number=1):
     """Với từng n: đo (ms) mỗi giải pháp trên một cặp make_big_lanes(n) mới (thời gian tạo không tính). Trả về list bộ (n, ms 1, ms 2)."""
-    rows = []
-    for n in sizes:
-        timings = []
-        for merge in (merge_v1, merge_v2):
-            elapsed = 0
-            for _ in range(number):
-                a, b = make_big_lanes(n)
-                elapsed += timeit.timeit(lambda: merge(a, b), number=1)
-            timings.append(elapsed * 1000 / number)
-        rows.append((n, *timings))
-    return rows
+    raise NotImplementedError

@@ -172,5 +172,4 @@ Bài mới nhất sau khi xóa hết: None
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session07_Ex04`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-07-danh-sach-lien-ket/bai-04 rồi chép các tệp vào kho: `history.py`, `test_history.py`, `PHAN_TICH.md`.
 3. Điền phần phân tích vào `PHAN_TICH.md`, sửa mã trong tệp mã nguồn.
-4. Mức AI của bài: AI-0 (tự làm, không dùng AI).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

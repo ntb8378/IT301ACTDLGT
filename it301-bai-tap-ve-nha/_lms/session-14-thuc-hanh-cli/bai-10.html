@@ -1,0 +1,42 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Thẩm định viên Bảo Việt rà hồ sơ bồi thường nộp trùng" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-14-thuc-hanh-cli/bai-10/minh_hoa.png" /></p>
+<p><em>Thẩm định viên Bảo Việt rà hồ sơ bồi thường nộp trùng</em></p>
+<p>Mỗi tháng, <strong>Bảo Việt</strong> nhận hàng trăm nghìn hồ sơ bồi thường bảo hiểm sức khỏe. Một số hồ sơ bị <strong>nộp trùng</strong> (cùng CCCD, cùng ngày khám, cùng số tiền), do khách nộp lại khi chưa thấy phản hồi hoặc do cố ý. Bộ phận thẩm định cần danh sách mỗi hồ sơ trùng kèm <strong>hồ sơ gốc</strong> (hồ sơ đầu tiên có cùng bộ ba thông tin).</p>
+<p>Hàm <code>duplicates_slow</code> (có sẵn) so từng cặp hồ sơ: đúng và đã được duyệt, nhưng với 300.000 hồ sơ nó cần hàng chục tỉ phép so sánh. Nhiệm vụ: viết <code>duplicates_fast</code> cho <strong>đúng y hệt</strong> kết quả của bản cũ, mỗi hồ sơ chỉ tra một lần (Session 13: tuple làm khóa của dict).</p>
+<p>Bạn xây dựng module <strong>"Bao Viet Duplicate Claim CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><code>make_claims()</code>, <code>duplicates_slow</code>, <code>workload</code> có sẵn. Hồ sơ là bộ <code>(mã, CCCD, ngày khám, số tiền)</code>.</p>
+<p><strong>Chức năng 1 — Xem số hồ sơ.</strong> <strong>Chức năng 2 — Nhận hồ sơ mới</strong> từ dòng <code>CCCD;ngày;số tiền</code>: CCCD 12 chữ số; ngày dạng <code>YYYY-MM-DD</code> (tháng 1–12, ngày 1–31); số tiền nguyên dương; mã hồ sơ <code>HS</code> và 4 chữ số, tăng dần. <strong>Chức năng 3 — Danh sách hồ sơ trùng</strong> (<code>&lt;mã&gt; trùng &lt;mã gốc&gt;</code>, hoặc <code>Không có hồ sơ trùng.</code>). <strong>Chức năng 4 — Đo</strong> bản cũ và bản mới với n = 1.000, 2.000, 4.000. <strong>Chức năng 5 — Thoát.</strong></p>
+<p>Thông báo lỗi: <code>Hồ sơ phải có dạng CCCD;ngày;số tiền</code>, <code>CCCD phải gồm 12 chữ số</code>, <code>Ngày khám phải có dạng YYYY-MM-DD</code>, <code>Số tiền phải là số nguyên dương</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== BẢO VIỆT - HỒ SƠ BỒI THƯỜNG =====&#10;1. Xem số hồ sơ&#10;2. Nhận hồ sơ mới&#10;3. Danh sách hồ sơ trùng&#10;4. Đo bản cũ và bản mới&#10;5. Thoát&#10;Chọn chức năng (1-5): 1&#10;Đang có 6 hồ sơ.&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 3&#10;HS0003 trùng HS0001&#10;HS0005 trùng HS0002&#10;HS0006 trùng HS0001&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;CCCD;ngày;số tiền: 00120300456;2026-11-03;1250000&#10;Lỗi: CCCD phải gồm 12 chữ số&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;CCCD;ngày;số tiền: 001203004567;2026-11-31x;1250000&#10;Lỗi: Ngày khám phải có dạng YYYY-MM-DD&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<p>Chức năng 4 in dạng sau (máy soạn đề, Python 3.13):</p>
+<pre><code>n | bản cũ (ms) | bản mới (ms)&#10;1000 | 40.9 | 0.19&#10;2000 | 159.8 | 0.37&#10;4000 | 647.4 | 0.68&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Khớp bản cũ.</strong> Cùng kết quả, cùng thứ tự trên dữ liệu mẫu và 300 bộ ngẫu nhiên.</p>
+<p><strong>Bẫy 2 — Trùng nhiều lần.</strong> Hồ sơ thứ ba cùng bộ ba vẫn trỏ về hồ sơ <strong>gốc</strong>, không trỏ về hồ sơ trùng trước nó.</p>
+<p><strong>Bẫy 3 — Gần trùng.</strong> Khác một trong ba thông tin (ví dụ ngày khám) thì không trùng.</p>
+<p><strong>Bẫy 4 — Dữ liệu nhập sai.</strong> Thiếu phần, CCCD 11 hoặc 13 số, ngày sai dạng, số tiền không dương; lỗi không làm tăng mã hồ sơ.</p>
+<p><strong>Bẫy 5 — Tháng cao điểm.</strong> 300.000 hồ sơ trong 2 giây; bản mới không so từng cặp.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Phân tích <code>duplicates_slow</code>: số phép so sánh trường hợp xấu nhất (không có hồ sơ trùng) theo n, Big-O; với 300.000 hồ sơ là bao nhiêu phép so sánh.</li>
+<li>Thiết kế <code>duplicates_fast</code> (dict sau mỗi hồ sơ mẫu), vì sao khóa là tuple; Big-O; bảng số đo chức năng 4 trên máy bạn.</li>
+</ul>
+<ul>
+<li>Tìm hiểu dict của CPython được cài thế nào: bảng địa chỉ mở (open addressing) và mảng chỉ mục gọn (compact dict, Python 3.6+), đổi kích thước khi đầy khoảng 2/3. So sánh với <code>HashTable</code> chaining của Session 13.</li>
+<li>Tạo <code>nghien_cuu.py</code>: thêm lần lượt 200 khóa vào một dict, in số khóa mỗi lần <code>sys.getsizeof</code> thay đổi; nhận xét các mốc đổi kích thước và hệ số tải lúc đó.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>ho_so_trung.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 5 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session14_TH10</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-10">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-10</a> rồi chép các tệp vào kho: <code>ho_so_trung.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

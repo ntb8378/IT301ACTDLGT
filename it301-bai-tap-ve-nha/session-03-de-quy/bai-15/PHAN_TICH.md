@@ -1,8 +1,6 @@
-# Phản biện mã do AI viết: thống kê chi tiêu theo nhóm lồng nhau
 
 ## 1. Các bộ dữ liệu thử
 
-| Bộ | Dữ liệu | Hàm | Kết quả đúng | Kết quả của mã AI | Đúng / Sai | Sau khi sửa |
 |---|---|---|---|---|---|---|
 | 1 | | | | | | |
 | 2 | | | | | | |
@@ -33,7 +31,6 @@ Dữ liệu lồng d cấp cần ... tầng. Báo RecursionError từ khoảng .
 
 ## 4. Nhật ký giữ – sửa – loại bỏ
 
-| Phần trong mã của AI | Quyết định (giữ / sửa / loại bỏ) | Lý do |
 |---|---|---|
 | Cách nhận biết nhóm con `type(item) == list` | | |
 | `elif item > 0` trong total_spending | | |

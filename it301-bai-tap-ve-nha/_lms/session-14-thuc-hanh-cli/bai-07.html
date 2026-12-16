@@ -1,0 +1,38 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Khách Vexere tìm chuyến xe khách còn chỗ từ Hà Nội đi Sa Pa" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-14-thuc-hanh-cli/bai-07/minh_hoa.png" /></p>
+<p><em>Khách Vexere tìm chuyến xe khách còn chỗ từ Hà Nội đi Sa Pa</em></p>
+<p>Trên <strong>Vexere</strong>, khách nhập điểm đi, điểm đến để xem các chuyến <strong>còn chỗ</strong>, rồi giữ chỗ. Mỗi ngày có hàng chục nghìn chuyến của hàng trăm nhà xe; dịp lễ, hàng triệu lượt tìm và giữ chỗ dồn vào vài giờ.</p>
+<p>Bản đầu tiên lưu mọi chuyến trong một list và mỗi lần tìm, mỗi lần giữ chỗ đều duyệt cả list: đúng nhưng chậm dần khi số chuyến tăng. Đội kỹ thuật cần <strong>hai giải pháp cùng giao diện</strong> <code>SearchV1</code>, <code>SearchV2</code> để so sánh bằng số đo; giải pháp 2 không được duyệt mọi chuyến ở mỗi lần tìm hay giữ chỗ.</p>
+<p>Bạn xây dựng module <strong>"Vexere Route Search CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Quầy mẫu <code>make_station()</code> có 6 chuyến; <code>route_key</code>, <code>Station</code>, <code>make_station</code>, <code>workload</code> có sẵn. Tên điểm không phân biệt hoa thường, bỏ khoảng trắng hai đầu.</p>
+<p><strong>Chức năng 1 — Tìm chuyến còn chỗ</strong> theo thứ tự chuyến. <strong>Chức năng 2 — Giữ chỗ</strong> (1 đến 5 vé). <strong>Chức năng 3 — Chọn giải pháp</strong> (menu phụ), giữ nguyên chuyến và số chỗ. <strong>Chức năng 4 — Đo</strong> với n = 2.000, 4.000, 8.000. <strong>Chức năng 5 — Thoát.</strong></p>
+<p>Giao diện: <code>find(origin, dest)</code>, <code>book(trip_id, qty)</code>, <code>snapshot()</code> (thông báo lỗi trong docstring <code>SearchV1</code>). Không tìm thấy chuyến còn chỗ in <code>Không có chuyến còn chỗ từ &lt;đi&gt; đến &lt;đến&gt;</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== VEXERE - TÌM VÉ XE KHÁCH =====&#10;1. Tìm chuyến còn chỗ&#10;2. Giữ chỗ&#10;3. Chọn giải pháp tìm kiếm&#10;4. Đo so sánh hai giải pháp&#10;5. Thoát&#10;Chọn chức năng (1-5): 1&#10;Điểm đi: Hà Nội&#10;Điểm đến: Sa Pa&#10;Còn chỗ: VX101 (4 chỗ), VX104 (12 chỗ)&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã chuyến: vx101&#10;Số vé: 2&#10;Đã giữ chỗ trên VX101. Còn 2 chỗ.&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã chuyến: VX101&#10;Số vé: 3&#10;Lỗi: Chuyến VX101 chỉ còn 2 chỗ&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã chuyến: VX104&#10;Số vé: 7&#10;Lỗi: Số vé phải từ 1 đến 5&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<p>Chức năng 4 in dạng sau (máy soạn đề, Python 3.13):</p>
+<pre><code>n | giải pháp 1 (ms) | giải pháp 2 (ms)&#10;2000 | 185.2 | 6.1&#10;4000 | 875.5 | 13.1&#10;8000 | 3208.4 | 28.4&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Chuyến hết chỗ, chiều ngược lại.</strong> <code>VX103</code> (0 chỗ) không hiện; Sa Pa → Hà Nội khác Hà Nội → Sa Pa.</p>
+<p><strong>Bẫy 2 — Giữ quá số chỗ.</strong> Báo số chỗ còn, không đổi dữ liệu.</p>
+<p><strong>Bẫy 3 — Đổi giải pháp giữa chừng.</strong> Số chỗ đã giữ được giữ nguyên.</p>
+<p><strong>Bẫy 4 — Dữ liệu lớn.</strong> Giải pháp 2 với 100.000 chuyến (100.000 lần tìm và giữ chỗ) trong 2 giây.</p>
+<p><strong>Bẫy 5 — Nhập sai.</strong> Số vé ngoài 1–5 hoặc không phải số, mã chuyến không có, menu phụ và menu chính sai.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Đề xuất hai giải pháp (ý tưởng, hình dữ liệu sau khi tạo quầy mẫu, mã giả); số chuyến bị duyệt mỗi lần tìm, mỗi lần giữ chỗ ở mỗi giải pháp.</li>
+<li>Bảng so sánh 5 tiêu chí (tốc độ, bộ nhớ, độ dễ đọc, dễ bảo trì, phù hợp bối cảnh) kèm số đo chức năng 4 trên máy bạn; chọn giải pháp và giải thích.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>tim_ve.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 5 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session14_TH07</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-07">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-07</a> rồi chép các tệp vào kho: <code>tim_ve.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

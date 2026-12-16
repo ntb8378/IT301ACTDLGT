@@ -90,5 +90,4 @@ Có 4 hóa đơn từ 60.000đ trở lên.
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session04_TH01`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-04-thuc-hanh-cli/bai-01 rồi chép các tệp vào kho: `tich_diem.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`.
-2. Mức AI: AI-0 (tự làm, không dùng AI).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

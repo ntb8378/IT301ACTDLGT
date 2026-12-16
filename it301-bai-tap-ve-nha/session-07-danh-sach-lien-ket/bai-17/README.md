@@ -154,12 +154,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu `collections.deque` của Python: nó được tổ chức bên trong thế nào, thao tác nào là O(1), thao tác nào là O(n).
 - Tạo `nghien_cuu.py`: dùng `timeit` đo thời gian **thêm 20.000 bài vào đầu** với list (`insert(0, ...)`), `deque` (`appendleft`) và `Playlist` của bạn (`add_first`). Ghi bảng số đo, giải thích bằng Big-O, và cho biết với công việc thật bạn chọn `deque` hay lớp tự viết, vì sao.
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session07_Ex17`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-07-danh-sach-lien-ket/bai-17 rồi chép các tệp vào kho: `quan_ly.py`, `test_quan_ly.py`, `PHAN_TICH.md`.
 3. Viết mã trong `quan_ly.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần đo thời gian.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

@@ -1,0 +1,38 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Điều dưỡng Vinmec gọi bệnh nhân theo giờ hẹn khám" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-16-thuc-hanh-cli/bai-07/minh_hoa.png" /></p>
+<p><em>Điều dưỡng Vinmec gọi bệnh nhân theo giờ hẹn khám</em></p>
+<p>Ở khoa khám bệnh <strong>Vinmec</strong>, lịch hẹn trong ngày luôn phải theo <strong>giờ khám</strong> để điều dưỡng gọi đúng người; cùng giờ thì mã hẹn nhỏ hơn được gọi trước. Lịch hẹn mới đến liên tục từ tổng đài và ứng dụng, mỗi ngày một bệnh viện lớn có hàng nghìn lượt.</p>
+<p>Bản đầu tiên thêm lịch hẹn vào cuối rồi <strong>xếp lại cả lịch</strong> sau mỗi lần thêm: đúng nhưng chậm dần khi lịch dài. Đội kỹ thuật cần <strong>hai giải pháp cùng giao diện</strong> <code>ScheduleV1</code>, <code>ScheduleV2</code> để so sánh bằng số đo; giải pháp 2 không được xếp lại cả lịch ở mỗi lần thêm.</p>
+<p>Bạn xây dựng module <strong>"Vinmec Appointments CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Lịch mẫu <code>make_schedule()</code> có 4 lịch hẹn; <code>check_code</code>, <code>check_time</code>, <code>make_schedule</code> có sẵn. Mã hẹn dạng <code>VM</code> và 4 chữ số; giờ khám <code>HH:MM</code> từ 07:00 đến 17:00.</p>
+<p><strong>Chức năng 1 — Xem lịch</strong> (<code>1. 07:45 | VM1002</code>). <strong>Chức năng 2 — Thêm lịch hẹn</strong> (in <code>Đã thêm, đứng thứ &lt;k&gt; trong lịch</code>). <strong>Chức năng 3 — Gọi bệnh nhân tiếp theo</strong> (lấy ra lịch sớm nhất). <strong>Chức năng 4 — Chọn giải pháp</strong> (menu phụ; giữ nguyên lịch hiện có). <strong>Chức năng 5 — Đo</strong> thời gian thêm n = 100, 200, 400 lịch hẹn. <strong>Chức năng 6 — Thoát.</strong></p>
+<p>Giao diện: <code>add(code, time)</code>, <code>pop_next()</code>, <code>snapshot()</code> (thông báo lỗi trong docstring <code>ScheduleV1</code>), và hàm <code>switch(schedule, which)</code> (<code>Giải pháp phải là 1 hoặc 2</code>).</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== VINMEC - LỊCH HẸN KHÁM =====&#10;1. Xem lịch hẹn&#10;2. Thêm lịch hẹn&#10;3. Gọi bệnh nhân tiếp theo&#10;4. Chọn giải pháp&#10;5. Đo so sánh hai giải pháp&#10;6. Thoát&#10;Chọn chức năng (1-6): 1&#10;1. 07:45 | VM1002&#10;2. 08:30 | VM1001&#10;3. 08:30 | VM1004&#10;4. 10:15 | VM1003&#10;&#10;[menu chính]&#10;Chọn chức năng (1-6): 2&#10;Mã hẹn: vm1005&#10;Giờ khám (HH:MM): 07:00&#10;Đã thêm, đứng thứ 1 trong lịch&#10;&#10;[menu chính]&#10;Chọn chức năng (1-6): 2&#10;Mã hẹn: VM1001&#10;Giờ khám (HH:MM): 09:00&#10;Lỗi: Mã hẹn đã có: VM1001&#10;&#10;[menu chính]&#10;Chọn chức năng (1-6): 2&#10;Mã hẹn: VM1006&#10;Giờ khám (HH:MM): 17:30&#10;Lỗi: Giờ khám phải có dạng HH:MM từ 07:00 đến 17:00&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<p>Chức năng 5 in dạng sau (máy soạn đề, Python 3.13.18):</p>
+<pre><code>n | giải pháp 1 (ms) | giải pháp 2 (ms)&#10;100 | 8.7 | 0.3&#10;200 | 51.3 | 0.9&#10;400 | 456.5 | 3.4&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Cùng giờ.</strong> <code>VM1001</code> và <code>VM1004</code> cùng 08:30: <code>VM1001</code> trước; vị trí trả về đúng cả khi chèn vào giữa nhóm cùng giờ.</p>
+<p><strong>Bẫy 2 — Hai giải pháp cùng kết quả.</strong> Cùng chuỗi thao tác (kể cả lỗi) cho cùng vị trí, cùng thông báo, cùng lịch.</p>
+<p><strong>Bẫy 3 — Đổi giải pháp giữa chừng.</strong> Lịch, mã đã dùng giữ nguyên.</p>
+<p><strong>Bẫy 4 — Dữ liệu lớn.</strong> Giải pháp 2 thêm 5.000 lịch hẹn trong 2 giây; không dùng <code>sort()</code>, <code>sorted()</code>.</p>
+<p><strong>Bẫy 5 — Nhập sai.</strong> Mã sai dạng hoặc trùng, giờ ngoài 07:00–17:00, gọi khi lịch trống, menu phụ và menu chính sai.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Đề xuất hai giải pháp (ý tưởng, hình lịch sau khi thêm <code>VM1005</code> lúc 07:00 vào lịch mẫu, mã giả); số phép so sánh mỗi lần thêm của mỗi giải pháp theo n.</li>
+<li>Bảng so sánh 5 tiêu chí (tốc độ, bộ nhớ, độ dễ đọc, dễ bảo trì, phù hợp bối cảnh) kèm số đo chức năng 5 trên máy bạn; chọn giải pháp và giải thích.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>lich_hen.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 5 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session16_TH07</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-07">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-07</a> rồi chép các tệp vào kho: <code>lich_hen.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

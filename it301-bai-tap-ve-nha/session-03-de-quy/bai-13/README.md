@@ -85,5 +85,4 @@ Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session03_Ex13`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-03-de-quy/bai-13 rồi chép các tệp vào kho: `the_qua.py`, `kiem_tra.py`, `PHAN_TICH.md`.
 3. Điền phần phân tích vào `PHAN_TICH.md`, viết mã trong `the_qua.py`.
-4. Mức AI của bài: AI-0 (tự làm, không dùng AI).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

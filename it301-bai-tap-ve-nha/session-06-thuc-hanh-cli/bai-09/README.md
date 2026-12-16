@@ -84,7 +84,6 @@ n | bản cũ (ms) | bản mới (ms)
 - Phân tích `batch_slow`: mỗi dòng `queue = queue[1:]`, `codes = codes + [code]`, `batches = batches + [...]` chép bao nhiêu phần tử; Big-O thời gian và bộ nhớ phụ theo n.
 - Thiết kế `batch_fast`; Big-O; bảng số đo chức năng 4 trên máy bạn.
 
-**(3) Nghiên cứu mở rộng (mục cuối `PHAN_TICH.md`, được hỏi AI, phải ghi nguồn)**
 
 - Tìm hiểu mỗi ô của list Python chứa gì; vì sao `sys.getsizeof` của list không tính các tuple đơn bên trong; `tracemalloc` đo khác gì.
 - Tạo `nghien_cuu.py`: với 100.000 đơn, in `sys.getsizeof` của list và bộ nhớ đỉnh `tracemalloc` khi tạo list; so sánh bộ nhớ đỉnh của `batch_slow` và `batch_fast` trên 8.000 đơn.
@@ -98,5 +97,4 @@ n | bản cũ (ms) | bản mới (ms)
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session06_TH09`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-06-thuc-hanh-cli/bai-09 rồi chép các tệp vào kho: `chia_chuyen.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`, `nghien_cuu.py (tự tạo)`.
-2. Mức AI: AI-0 cho phân tích và mã; AI-1 cho nghiên cứu mở rộng (ghi nguồn, tự kiểm chứng).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

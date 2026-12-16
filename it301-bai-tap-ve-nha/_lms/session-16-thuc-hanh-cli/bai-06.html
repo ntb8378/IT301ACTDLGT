@@ -1,0 +1,37 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Barista The Coffee House xem hàng chờ đơn theo giờ đặt" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-16-thuc-hanh-cli/bai-06/minh_hoa.png" /></p>
+<p><em>Barista The Coffee House xem hàng chờ đơn theo giờ đặt</em></p>
+<p>Ở quầy pha chế <strong>The Coffee House</strong>, đơn đến từ quầy, ứng dụng và đối tác giao hàng. Máy nhận đơn theo thứ tự đến máy, nhưng barista phải pha theo <strong>giờ đặt</strong>: đơn ứng dụng đặt trước có thể đến máy muộn vài giây. Vì vậy hàng chờ <strong>gần như đã theo giờ</strong>, chỉ vài đơn lệch. Đội kỹ thuật chọn <strong>Insertion sort</strong> (Session 15) và cần số đo để thuyết phục quản lý, so với Selection sort mà bản cũ đang dùng.</p>
+<p>Bạn xây dựng module <strong>"The Coffee House Barista Queue CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Dữ liệu mẫu <code>make_orders()</code> có 5 đơn <code>(mã, giờ đặt, món)</code>. Thứ tự pha: giờ đặt tăng dần, cùng giờ thì mã nhỏ hơn trước. Mã dạng <code>CH</code> và 3 chữ số (không phân biệt hoa thường); giờ <code>HH:MM</code> từ 07:00 đến 22:00.</p>
+<p><strong>Chức năng 1 — Xem hàng chờ</strong> (<code>1. 08:05 | CH101 | Cà phê sữa đá</code>; trống thì <code>Không có đơn chờ</code>). <strong>Chức năng 2 — Nhận đơn.</strong> <strong>Chức năng 3 — Pha xong đơn sớm nhất</strong> (lấy ra khỏi hàng, in <code>Mời nhận &lt;mã&gt;: &lt;món&gt; (đặt lúc &lt;giờ&gt;)</code>). <strong>Chức năng 4 — Đo hai cách xếp</strong> với n = 1.000, 2.000, 4.000 đơn gần xếp xong: thời gian Insertion, Selection (<code>timeit</code>) và số byte của list chép (<code>sys.getsizeof</code>). <strong>Chức năng 5 — Thoát.</strong></p>
+<p>Thông báo lỗi (in sau <code>Lỗi:</code>): <code>Mã đơn phải có dạng CH và 3 chữ số</code>, <code>Mã đơn đã có: &lt;mã&gt;</code>, <code>Giờ đặt phải có dạng HH:MM từ 07:00 đến 22:00</code>, <code>Tên món không được để trống</code>, <code>Không có đơn chờ</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== THE COFFEE HOUSE - HÀNG CHỜ PHA CHẾ =====&#10;1. Xem hàng chờ&#10;2. Nhận đơn&#10;3. Pha xong đơn sớm nhất&#10;4. Đo hai cách xếp&#10;5. Thoát&#10;Chọn chức năng (1-5): 1&#10;1. 08:05 | CH101 | Cà phê sữa đá&#10;2. 08:06 | CH104 | Bạc xỉu&#10;3. 08:07 | CH102 | Trà đào&#10;4. 08:07 | CH103 | Latte&#10;5. 08:10 | CH105 | Cold brew&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã đơn: ch106&#10;Giờ đặt (HH:MM): 08:03&#10;Món: Matcha&#10;Đã nhận CH106&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã đơn: CH101&#10;Giờ đặt (HH:MM): 08:10&#10;Món: Trà sữa&#10;Lỗi: Mã đơn đã có: CH101&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã đơn: CH107&#10;Giờ đặt (HH:MM): 6:30&#10;Món: Espresso&#10;Lỗi: Giờ đặt phải có dạng HH:MM từ 07:00 đến 22:00&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<p>Chức năng 4 in dạng sau (máy soạn đề, Python 3.13.18):</p>
+<pre><code>n | Insertion (ms) | Selection (ms) | bản chép (byte)&#10;1000 | 0.4 | 39.4 | 8056&#10;2000 | 0.8 | 157.7 | 16056&#10;4000 | 1.9 | 674.9 | 32056&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Đơn đặt sớm đến muộn.</strong> <code>CH104</code> (08:06) nhận sau <code>CH102</code> (08:07) nhưng pha trước.</p>
+<p><strong>Bẫy 2 — Cùng giờ.</strong> <code>CH102</code> và <code>CH103</code> cùng 08:07: <code>CH102</code> trước.</p>
+<p><strong>Bẫy 3 — Dữ liệu sai, hàng trống.</strong> Mã sai dạng hoặc trùng, giờ ngoài 07:00–22:00, món trống; pha khi hàng trống.</p>
+<p><strong>Bẫy 4 — Đo đúng.</strong> Hai cách xếp cùng một đầu vào; Insertion trên hàng gần xếp phải nhanh hơn Selection nhiều lần, và khi n gấp đôi Selection tăng gần 4 lần.</p>
+<p><strong>Bẫy 5 — Không sửa hàng chờ khi xem</strong>; không dùng <code>sort()</code>, <code>sorted()</code>.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Số phép so sánh của Insertion và Selection trên hàng chờ gần xếp (chỉ vài đơn lệch) theo n; giải thích bảng số đo chức năng 4 trên máy bạn (ghi phiên bản Python).</li>
+<li>Bộ nhớ phụ của việc xếp trên bản chép (đọc cột byte): tăng thế nào theo n; khi nào nên xếp tại chỗ thay vì chép.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>hang_cho_pha.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 5 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session16_TH06</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-06">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-06</a> rồi chép các tệp vào kho: <code>hang_cho_pha.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

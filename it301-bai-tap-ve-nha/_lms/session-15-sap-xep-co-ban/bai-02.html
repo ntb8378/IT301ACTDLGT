@@ -1,0 +1,61 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Shipper thấy đơn xa đứng trước đơn gần, còn máy chủ quá tải vì hàm xếp không chịu dừng sớm." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-02/minh_hoa.png" /></p>
+<p><em>Shipper thấy đơn xa đứng trước đơn gần, còn máy chủ quá tải vì hàm xếp không chịu dừng sớm.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm giao hàng của Lazada.</p>
+<p>Mỗi điểm giao hàng có một bảng <strong>"Giao nhanh nhất"</strong>: list thời gian giao dự kiến (phút) của các đơn đang chờ, xếp tăng dần để shipper lấy đơn gần nhất trước. Bảng được xếp lại sau mỗi đợt đơn mới. Phần lớn thời gian bảng <strong>đã gần đúng thứ tự</strong>: chỉ một vài đơn mới chen vào. Vì vậy nhóm chọn Bubble sort có <strong>cờ dừng sớm</strong> (Lesson 02): gặp một lượt không đổi chỗ thì dừng ngay.</p>
+<p>Hàm <code>bubble_sort(minutes)</code> theo đặc tả:</p>
+<ul>
+<li>Xếp tại chỗ list <code>minutes</code> tăng dần; list có thể rỗng, có thể có giá trị trùng.</li>
+<li>Trả về <strong>số lượt</strong> đã chạy để màn hình giám sát theo dõi; list rỗng hoặc một phần tử thì 0 lượt.</li>
+<li>Giải thuật: B1 coi cả list là phần chưa xếp; B2 phần chưa xếp còn một phần tử thì dừng; B3 hạ cờ đổi chỗ; B4 đi qua <strong>từng cặp kề nhau</strong> của phần chưa xếp, từ đầu tới cuối, cặp nào sai thứ tự thì đổi chỗ và bật cờ; B5 cờ vẫn hạ thì dừng; B6 bớt phần tử cuối, quay lại B2.</li>
+</ul>
+<p>Với bảng đã xếp sẵn, hàm chỉ cần <strong>1 lượt</strong> để biết là xong; với bảng chỉ lệch một cặp kề nhau, hàm cần <strong>2 lượt</strong>.</p>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): một list đơn mới lộn xộn; bảng hôm qua có một đơn 20 phút chen sai chỗ; một bảng đã xếp.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Đơn mới trong ngày: [15, 20, 25, 35, 40, 50] | số lượt: 4&#10;Bảng hôm qua + 1 đơn chen: [10, 15, 20, 25, 30, 45, 60] | số lượt: 2&#10;Bảng đã xếp: số lượt 1&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Shipper và nhóm vận hành phản ánh:</p>
+<ul>
+<li>Bảng "Giao nhanh nhất" đôi khi để đơn 25 phút nằm cuối bảng, sau cả đơn 50 phút.</li>
+<li>Màn hình giám sát báo hàm luôn chạy gần hết số lượt tối đa, kể cả khi bảng chỉ lệch một đơn; giờ cao điểm máy chủ quá tải.</li>
+<li>Bảng đã xếp sẵn thì hàm báo 1 lượt, đúng như mong đợi, nên nhóm tưởng cờ dừng sớm đã chạy tốt.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 02):</p>
+<ul>
+<li>Một lượt phải xét <strong>mọi cặp kề nhau</strong> của phần chưa xếp; hết lượt, phần tử lớn nhất của phần đó mới chắc chắn "nổi" về cuối.</li>
+<li>Cờ đổi chỗ phải được <strong>hạ lại ở đầu mỗi lượt</strong>; nếu không, một lần bật ở lượt trước làm cờ bật mãi.</li>
+<li>Với n phần tử, ở lượt <code>i</code> (đếm từ 0) phần chưa xếp có <code>n - i</code> phần tử, tức <code>n - 1 - i</code> cặp kề nhau.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>giao_nhanh.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>def bubble_sort(minutes):&#10;    # Xếp tại chỗ list thời gian giao (phút) tăng dần bằng Bubble sort có cờ dừng sớm.&#10;    # Trả về số lượt đã chạy, để màn hình giám sát biết hàm có dừng sớm hay không.&#10;    n = len(minutes)&#10;    passes = 0&#10;    swapped = False&#10;    for i in range(n - 1):&#10;        passes += 1&#10;        for j in range(n - 2 - i):&#10;            if minutes[j] &gt; minutes[j + 1]:&#10;                minutes[j], minutes[j + 1] = minutes[j + 1], minutes[j]&#10;                swapped = True&#10;        if not swapped:&#10;            break&#10;    return passes&#10;&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    today = [35, 20, 50, 15, 40, 25]&#10;    passes = bubble_sort(today)&#10;    print(&quot;Đơn mới trong ngày:&quot;, today, &quot;| số lượt:&quot;, passes)&#10;    board = [10, 15, 25, 20, 30, 45, 60]&#10;    passes = bubble_sort(board)&#10;    print(&quot;Bảng hôm qua + 1 đơn chen:&quot;, board, &quot;| số lượt:&quot;, passes)&#10;    done = [5, 10, 15]&#10;    print(&quot;Bảng đã xếp: số lượt&quot;, bubble_sort(done))&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Đơn mới trong ngày: [15, 20, 35, 40, 50, 25] | số lượt: 5&#10;Bảng hôm qua + 1 đơn chen: [10, 15, 20, 25, 30, 45, 60] | số lượt: 6&#10;Bảng đã xếp: số lượt 1&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: list đơn mới còn sai thứ tự (đơn 25 phút nằm cuối, sau đơn 50 phút); bảng chỉ lệch một đơn mà chạy 6 lượt thay vì 2. Riêng bảng đã xếp vẫn báo đúng 1 lượt, vì cờ chưa từng được bật.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay mã hiện tại trên <code>[35, 20, 50, 15, 40, 25]</code>: ở lượt 1, những cặp nào được so sánh? Sau lượt 1, phần tử lớn nhất (50) đã về cuối chưa? Đơn 25 phút nằm ở đâu sau mỗi lượt?</li>
+<li>Dòng nào làm mỗi lượt bỏ sót một cặp? Vì sao lỗi này đôi khi không làm sai kết quả (ví dụ với bảng chỉ lệch một đơn)?</li>
+<li>Dòng nào làm hàm không dừng sớm? Ghi giá trị của <code>swapped</code> cuối mỗi lượt khi chạy mã hiện tại trên bảng <code>[10, 15, 25, 20, 30, 45, 60]</code>.</li>
+<li>Vì sao bảng đã xếp <code>[5, 10, 15]</code> vẫn báo đúng 1 lượt dù cờ đặt sai chỗ?</li>
+<li>Mỗi lỗi ứng với bước nào (B1 đến B6)?</li>
+<li>Sau khi sửa, chạy tay bảng <code>[10, 15, 25, 20, 30, 45, 60]</code>: số lần đổi chỗ ở lượt 1, lượt 2, và vì sao dừng ở lượt 2.</li>
+<li>Với n đơn đã xếp sẵn, hàm đúng tốn bao nhiêu phép so sánh? Với n đơn xếp ngược? Tính cho n = 1.000.</li>
+<li>Ghi bốn bộ dữ liệu thử: list rỗng; đã xếp; lệch đúng một cặp kề nhau; xếp ngược. Kèm kết quả và số lượt mong đợi, tự chạy và ghi kết quả thật.</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>bubble_sort</code> trong <code>giao_nhanh.py</code> đúng đặc tả. Không đổi tên hàm, tham số, giá trị trả về; không dùng <code>sort()</code>, <code>sorted()</code>.</li>
+<li>Không sửa đoạn chạy thử.</li>
+<li>Chạy <code>python giao_nhanh.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex02</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-02">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-02</a> rồi chép các tệp vào kho: <code>giao_nhanh.py</code>, <code>test_giao_nhanh.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>giao_nhanh.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

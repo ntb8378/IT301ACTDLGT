@@ -1,0 +1,52 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Bộ nhớ đệm báo giá lớn dần tới khi máy chủ hết bộ nhớ; nhóm cần giữ lại giá hay dùng và bỏ giá lâu không ai hỏi." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-17/minh_hoa.png" /></p>
+<p><em>Bộ nhớ đệm báo giá lớn dần tới khi máy chủ hết bộ nhớ; nhóm cần giữ lại giá hay dùng và bỏ giá lâu không ai hỏi.</em></p>
+<p>Bài 8 của bộ bài này đã sửa bộ nhớ đệm báo giá cho Xanh SM. Sau một tháng chạy thật, nhóm hạ tầng phát hiện vấn đề mới: bộ nhớ đệm <strong>lớn mãi không dừng</strong>. Mỗi quãng đường mới (làm tròn 0,1 km) và mỗi loại xe là một khóa mới; sau vài tuần, máy chủ báo giá dùng hết bộ nhớ và phải khởi động lại giữa giờ cao điểm.</p>
+<p>Nhóm quyết định giới hạn bộ nhớ đệm ở <strong>tối đa <code>max_items</code> giá</strong>. Khi đầy mà cần lưu giá mới, bỏ đi giá <strong>lâu nhất chưa được dùng</strong> (giá vừa được hỏi lại được coi là "vừa dùng", kể cả khi nó đã được lưu từ lâu). Cách này giữ lại những quãng đường được hỏi thường xuyên (sân bay, bến xe) và bỏ những quãng đường hiếm gặp.</p>
+<p>Gợi ý về công cụ đã học: dict của Python <strong>giữ thứ tự thêm khóa</strong> (Lesson 04). Bạn tự thiết kế cách dùng tính chất này, hoặc chọn cách khác, miễn là mỗi thao tác trung bình O(1).</p>
+<p>Dịch vụ tính giá <code>PricingService</code> (có sẵn) đếm số lần bị gọi trong <code>calls</code>. Khóa của bộ nhớ đệm như bài 8: tuple <code>(quãng đường làm tròn tới 0,1 km, loại xe)</code>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>LimitedQuoteCache(service, max_items)</code></strong>: <code>max_items</code> nhỏ hơn 1 báo <code>ValueError("Kích thước bộ nhớ đệm phải từ 1 trở lên")</code>.</p>
+<p><strong>2.2. <code>quote(distance_km, vehicle)</code></strong>: kiểm tra loại xe trước (<code>Bike</code>, <code>Car</code>), rồi quãng đường (phải lớn hơn 0); sai thì báo lỗi và <strong>không</strong> tính vào thống kê:</p>
+<pre><code>Loại xe không hợp lệ: Truck&#10;Quãng đường không hợp lệ&#10;</code></pre>
+<p>Khóa đã lưu thì trả giá đã lưu (trúng) và đánh dấu vừa dùng; chưa lưu thì (trượt) gọi dịch vụ với quãng đường đã làm tròn, nếu đầy thì bỏ khóa lâu nhất chưa dùng (loại), rồi lưu.</p>
+<p><strong>2.3. <code>keys()</code></strong>: list khóa đang lưu, từ lâu nhất chưa dùng tới vừa dùng.</p>
+<p><strong>2.4. <code>stats_line()</code></strong>: <code>Trúng 1 / Trượt 4 / Loại 2 / Đang lưu 2</code>.</p>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Hỏi lại là "vừa dùng".</strong> Với <code>max_items = 2</code>: hỏi A, B, A rồi C thì B bị loại, không phải A.</p>
+<p><strong>Bẫy 2 — Cùng khóa sau khi làm tròn.</strong> 5,2 km và 5,24 km là một khóa, lần hai là trúng.</p>
+<p><strong>Bẫy 3 — Yêu cầu sai.</strong> Loại xe lạ, quãng đường 0 hoặc âm: báo đúng lỗi, không đổi dữ liệu, không đổi thống kê.</p>
+<p><strong>Bẫy 4 — Kích thước biên.</strong> <code>max_items = 1</code> luôn chỉ giữ giá mới nhất; <code>max_items = 0</code> bị từ chối.</p>
+<p><strong>Bẫy 5 — Giờ cao điểm.</strong> 200.000 yêu cầu trên 6.000 khóa khác nhau với <code>max_items = 1000</code>: xong trong 3 giây; không được duyệt toàn bộ bộ nhớ đệm ở mỗi yêu cầu.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python bo_nho_dem_gia.py</code> (đoạn chạy thử có sẵn ở cuối tệp) phải in ra đúng:</p>
+<pre><code>35400 90700 35400&#10;183200 [(5.2, 'Bike'), (12.0, 'Car')]&#10;90700 [(12.0, 'Car'), (5.2, 'Car')]&#10;Trúng 1 / Trượt 4 / Loại 2 / Đang lưu 2 | gọi dịch vụ: 4&#10;Từ chối: Loại xe không hợp lệ: Truck&#10;Từ chối: Quãng đường không hợp lệ&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:</p>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output: với từng hàm hoặc phương thức, nêu dữ liệu đầu vào (kiểu dữ liệu) và giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế: dữ liệu lưu những gì để vừa tra giá O(1), vừa biết khóa nào lâu nhất chưa dùng? Vẽ trạng thái sau mỗi yêu cầu của kịch bản.</li>
+<li>Chạy tay năm yêu cầu đầu của kịch bản với <code>max_items = 2</code>: ghi thứ tự khóa, trúng hay trượt, khóa bị loại.</li>
+<li>Vì sao đánh dấu "vừa dùng" bằng cách xóa rồi thêm lại khóa vẫn là O(1) trung bình?</li>
+<li>Bộ dữ liệu thử: lập bảng ít nhất 6 đầu vào phủ đủ 5 bẫy ở mục 3, mỗi dòng ghi kết quả mong đợi (tính tay trước khi chạy) và kết quả chạy thật của bài làm.</li>
+<li>Độ phức tạp: ghi Big-O thời gian và bộ nhớ phụ của từng hàm, phương thức theo kích thước dữ liệu, kèm lý do.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm, phương thức còn trống trong <code>bo_nho_dem_gia.py</code>. Không đổi tên, tham số, thông báo; hàm, lớp ghi "Có sẵn" giữ nguyên; được thêm thuộc tính và hàm phụ.</li>
+<li>Không dùng <code>collections</code>, <code>functools</code> trong <code>bo_nho_dem_gia.py</code>.</li>
+<li>Xử lý đủ 5 bẫy ở mục 3; <code>python bo_nho_dem_gia.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 6 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở những chỗ quyết định độ phức tạp.</li>
+</ul>
+<ul>
+<li>Tìm hiểu <code>functools.lru_cache</code> (Session 03 đã nhắc): tham số <code>maxsize</code>, hàm <code>cache_info()</code>, và vì sao gọi là LRU (least recently used). Tìm hiểu <code>collections.OrderedDict.move_to_end</code> và <code>popitem(last=False)</code>.</li>
+<li>Tạo <code>nghien_cuu.py</code>: viết lại bộ nhớ đệm bằng <code>OrderedDict</code>, và một hàm báo giá bọc bởi <code>lru_cache(maxsize=1000)</code>; đo thời gian ba cách trên cùng 100.000 yêu cầu bằng <code>timeit</code>, in <code>cache_info()</code>.</li>
+<li>Kết luận gửi nhóm hạ tầng: khi nào dùng <code>lru_cache</code>, khi nào cần lớp tự viết (gợi ý: cần xóa hết khi đổi giờ cao điểm, cần thống kê riêng, khóa phải làm tròn trước). Ghi nguồn đã đọc.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex17</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-17">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-17</a> rồi chép các tệp vào kho: <code>bo_nho_dem_gia.py</code>, <code>test_bo_nho_dem_gia.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>bo_nho_dem_gia.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

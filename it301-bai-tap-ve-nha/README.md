@@ -29,6 +29,5 @@ Kho này chứa tệp khởi đầu và test của bài tập về nhà. Mỗi b
 
 ## Quy định
 
-- Mức AI được dùng ghi ở mục 5 của đề từng bài (AI-0: tự làm, không dùng AI; AI-1: được hỏi AI để tìm hiểu, phải ghi nguồn; AI-2: đề cho sẵn mã do AI sinh để phản biện).
 - Bài làm được chấm theo cả phần phân tích trong `PHAN_TICH.md` và phần mã; giảng viên kiểm tra thêm với dữ liệu khác đề.
 - Thư mục `_lms/` là tệp phục vụ việc đưa đề lên hệ thống, học viên không cần dùng.

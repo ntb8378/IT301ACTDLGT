@@ -1,0 +1,48 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Hàng trăm nghìn khách áp mã trong vài phút: hệ thống phải đếm đúng lượt và chặn khách dùng lại." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-12/minh_hoa.png" /></p>
+<p><em>Hàng trăm nghìn khách áp mã trong vài phút: hệ thống phải đếm đúng lượt và chặn khách dùng lại.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm khuyến mãi của Xanh SM.</p>
+<p>Mỗi mã khuyến mãi có <strong>số lượt dùng tối đa</strong> (ví dụ <code>XANH50</code> chỉ cho 2.000 khách đầu tiên), và <strong>mỗi khách chỉ được dùng một mã một lần</strong>. Đợt Tết, hàng trăm nghìn yêu cầu áp mã đổ về trong vài phút; nếu đếm lượt sai, công ty chi vượt ngân sách, còn nếu chặn nhầm, khách bỏ sang hãng khác.</p>
+<p>Mã khuyến mãi và mã khách hàng có thể bị nhập chữ thường hoặc có khoảng trắng, nên phải chuẩn hóa bằng <code>normalize</code> (có sẵn) trước khi dùng. Mã khách trong bài là mã giả định.</p>
+<p>Nhóm khuyến mãi theo dõi hai con số trên màn hình: số lượt còn lại của từng mã và số yêu cầu bị từ chối theo từng lý do. Vì vậy mỗi lần từ chối phải nói rõ lý do bằng đúng một trong các thông báo của đặc tả. Một yêu cầu bị từ chối không được làm thay đổi bất kỳ dữ liệu nào; ngược lại, một lần áp dụng thành công phải đồng thời trừ lượt và ghi nhận khách đã dùng mã, nếu chỉ làm một trong hai việc thì số liệu sẽ lệch.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>add_code(code, max_uses)</code></strong>: thêm mã mới. Thông báo:</p>
+<pre><code>Đã thêm mã XANH50 (2 lượt)&#10;Mã đã tồn tại: XANH50&#10;Số lượt không hợp lệ: 0&#10;</code></pre>
+<p><strong>2.2. <code>use(customer, code)</code></strong>: khách dùng mã. Kiểm tra theo đúng thứ tự: mã có tồn tại không; khách đã dùng mã này chưa; mã còn lượt không. Chỉ khi áp dụng thành công mới trừ một lượt và ghi nhận khách đã dùng. Thông báo:</p>
+<pre><code>Áp dụng XANH50 cho KH001 (còn 1 lượt)&#10;Mã không tồn tại: TET2026&#10;KH001 đã dùng mã XANH50&#10;Mã XANH50 đã hết lượt&#10;</code></pre>
+<p><strong>2.3. <code>remaining(code)</code></strong>: số lượt còn lại; mã không có thì trả <code>-1</code>.</p>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Một khách, một mã, một lần.</strong> Cùng khách dùng lại cùng mã bị từ chối và không trừ lượt; cùng khách dùng <strong>mã khác</strong> thì vẫn được.</p>
+<p><strong>Bẫy 2 — Hết lượt.</strong> Lượt cuối cùng được dùng xong thì mọi yêu cầu sau đó báo hết lượt; số lượt không bao giờ âm.</p>
+<p><strong>Bẫy 3 — Viết khác kiểu.</strong> <code>kh001</code> với <code>xanh50</code> là cùng khách <code>KH001</code>, cùng mã <code>XANH50</code>.</p>
+<p><strong>Bẫy 4 — Thêm mã sai.</strong> Thêm lại mã đã có (kể cả viết khác kiểu) không được ghi đè số lượt; số lượt nhỏ hơn 1 bị từ chối.</p>
+<p><strong>Bẫy 5 — Đợt Tết.</strong> 100.000 yêu cầu của 80.000 khách cho một mã 60.000 lượt: xong trong 2 giây, đúng 60.000 lần áp dụng.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python luot_dung_ma.py</code> (đoạn chạy thử có sẵn ở cuối tệp) phải in ra đúng:</p>
+<pre><code>Đã thêm mã XANH50 (2 lượt)&#10;Mã đã tồn tại: XANH50&#10;Số lượt không hợp lệ: 0&#10;Áp dụng XANH50 cho KH001 (còn 1 lượt)&#10;KH001 đã dùng mã XANH50&#10;Áp dụng XANH50 cho KH002 (còn 0 lượt)&#10;Mã XANH50 đã hết lượt&#10;Mã không tồn tại: TET2026&#10;Còn lại: 0 -1&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ hai phần sau:</p>
+<p><strong>(1) Phân tích và thiết kế giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output: với từng hàm hoặc phương thức, nêu dữ liệu đầu vào (kiểu dữ liệu) và giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế giải pháp: cần lưu những gì để trả lời "mã còn mấy lượt" và "khách đã dùng mã này chưa" trong O(1) trung bình? Vì sao cặp (khách, mã) là tuple?</li>
+<li>Chạy tay sáu lệnh <code>use</code> của kịch bản: ghi số lượt còn lại và tập (khách, mã) đã dùng sau mỗi lệnh.</li>
+<li>Thứ tự kiểm tra trong <code>use</code> ảnh hưởng tới thông báo thế nào? Cho ví dụ một yêu cầu cho thông báo khác nhau nếu đổi thứ tự kiểm tra "đã dùng" và "hết lượt".</li>
+<li>Nếu lưu danh sách khách đã dùng bằng list cho mỗi mã, 100.000 yêu cầu tốn khoảng bao nhiêu phép so sánh?</li>
+<li>Viết thêm một kịch bản riêng: ba khách cùng dùng một mã 2 lượt, xen kẽ với một khách dùng lại mã của mình. Dự đoán từng thông báo trước khi chạy, rồi so với kết quả chạy thật.</li>
+<li>Bộ dữ liệu thử: lập bảng ít nhất 6 đầu vào phủ đủ 5 bẫy ở mục 3, mỗi dòng ghi kết quả mong đợi (tính tay trước khi chạy) và kết quả chạy thật của bài làm.</li>
+<li>Độ phức tạp: ghi Big-O thời gian và bộ nhớ phụ của từng hàm, phương thức theo kích thước dữ liệu, kèm lý do.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm, phương thức còn trống trong <code>luot_dung_ma.py</code>. Không đổi tên, tham số, thông báo; hàm, lớp ghi "Có sẵn" giữ nguyên; được thêm thuộc tính và hàm phụ.</li>
+<li>Không dùng <code>collections</code>; được dùng <code>dict</code>, <code>set</code>, tuple.</li>
+<li>Xử lý đủ 5 bẫy ở mục 3; <code>python luot_dung_ma.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 6 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở những chỗ quyết định độ phức tạp.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex12</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-12">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-12</a> rồi chép các tệp vào kho: <code>luot_dung_ma.py</code>, <code>test_luot_dung_ma.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>luot_dung_ma.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

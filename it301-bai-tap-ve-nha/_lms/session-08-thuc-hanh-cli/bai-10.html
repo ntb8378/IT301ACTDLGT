@@ -25,7 +25,6 @@
 <li>Phân tích <code>SlowJournal</code>: số node đi qua của <code>add_last</code>, <code>remove_last</code>, <code>balance</code>, <code>recent</code> theo n; tổng cho <code>workload(n)</code>; Big-O.</li>
 <li>Thiết kế <code>FastJournal</code> (sơ đồ <code>prev</code>, <code>next</code> khi hoàn tác); Big-O từng phương thức; bảng số đo chức năng 5 trên máy bạn.</li>
 </ul>
-<p><strong>(3) Nghiên cứu mở rộng (mục cuối <code>PHAN_TICH.md</code>, được hỏi AI, phải ghi nguồn)</strong></p>
 <ul>
 <li><code>list.append</code>, <code>list.pop()</code> cũng nhanh ở cuối; tìm hiểu khi nào danh sách đôi vẫn đáng dùng (gỡ một node ở giữa khi đã có tham chiếu tới node) và cái giá bộ nhớ của <code>prev</code>.</li>
 <li>Tạo <code>nghien_cuu.py</code>: so <code>sys.getsizeof</code> (cộng <code>__dict__</code>) của <code>Node</code> và <code>DNode</code>; viết hàm gỡ một node bất kỳ của <code>FastJournal</code> khi biết node đó (cập nhật số dư, kích thước) và chạy thử trên node giữa, node đầu, node cuối.</li>
@@ -39,6 +38,5 @@
 <h2><strong>5. Quy định nộp bài</strong></h2>
 <ol>
 <li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session08_TH10</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-08-thuc-hanh-cli/bai-10">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-08-thuc-hanh-cli/bai-10</a> rồi chép các tệp vào kho: <code>but_toan.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>, <code>nghien_cuu.py (tự tạo)</code>.</li>
-<li>Mức AI: AI-0 cho phân tích và mã; AI-1 cho nghiên cứu mở rộng (ghi nguồn, tự kiểm chứng).</li>
 <li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
 </ol>

@@ -70,12 +70,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu cách `collections.deque` được cài trong CPython (danh sách liên kết các khối, mã nguồn `Modules/_collectionsmodule.c` hoặc bài viết giải thích) và ý nghĩa tham số `maxlen`. Tìm hiểu `queue.Queue`: khác `deque` ở mục đích gì (hàng đợi giữa các luồng), khi đầy thì xử lý thế nào.
 - Tạo `nghien_cuu.py`: đo bằng `timeit` thời gian giữ k tin gần nhất trong 200.000 tin bằng list (thêm cuối, `del data[0]` khi quá k) và bằng `deque(maxlen=k)`, với k = 100, 10.000, 100.000; minh họa `queue.Queue(maxsize=2)` khi đầy. Giải thích kết quả theo Big-O; trợ lý của Tiki nên dùng cấu trúc nào?
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session09_Ex19`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-09-stack-queue-deque/bai-19 rồi chép các tệp vào kho: `tro_ly_chat.py`, `test_tro_ly_chat.py`, `PHAN_TICH.md`.
 3. Viết mã trong `tro_ly_chat.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

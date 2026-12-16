@@ -1,4 +1,3 @@
-# Bản tham khảo có hỗ trợ AI.
 """Lọc bài trùng trong danh sách phát: danh sách liên kết đơn có head, tail, size; mỗi node giữ một mã bài."""
 
 
@@ -42,44 +41,24 @@ def remove_duplicates(playlist):
         runner = current
         while runner.next is not None:
             if runner.next.value == current.value:
-                if runner.next is playlist.tail:
-                    playlist.tail = runner
                 runner.next = runner.next.next
-                playlist.size -= 1
                 removed += 1
-            else:
-                runner = runner.next
+            runner = runner.next
         current = current.next
     return removed
 
 
 def remove_duplicates_fast(playlist):
     """Giải pháp thứ hai do bạn đề xuất: cùng kết quả với remove_duplicates nhưng nhanh hơn khi danh sách dài."""
-    seen = set()
-    previous = None
-    current = playlist.head
-    removed = 0
-    while current is not None:
-        if current.value in seen:
-            previous.next = current.next
-            removed += 1
-        else:
-            seen.add(current.value)
-            previous = current
-        current = current.next
-    playlist.tail = previous
-    playlist.size -= removed
-    return removed
+    raise NotImplementedError
 
 
 if __name__ == "__main__":
-    cases = ("", "A", "ABC", "ABAC", "AAAB", "AA", "AAA")
-    for codes in cases:
-        for remove in (remove_duplicates, remove_duplicates_fast):
-            playlist = Playlist()
-            for code in codes:
-                playlist.add_last(code)
-            removed = remove(playlist)
-            tail = playlist.tail.value if playlist.tail else None
-            print(codes or "(rong)", remove.__name__, removed,
-                  playlist.to_text(), playlist.size, tail)
+    # Đoạn chạy thử: đổi dãy mã bài dưới đây để thử các bộ dữ liệu của bạn
+    codes = ["ZM001", "ZM002", "ZM001", "ZM003"]
+    playlist = Playlist()
+    for code in codes:
+        playlist.add_last(code)
+    print("Trước khi lọc:", playlist.to_text())
+    print("Số bài đã bỏ:", remove_duplicates(playlist))
+    print("Sau khi lọc:", playlist.to_text())

@@ -74,12 +74,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Kho muốn mở rộng: mỗi phiếu có **mức ưu tiên** từ 1 đến 5, phiếu mức cao in trước, cùng mức thì đến trước in trước. Deque không còn đủ. Tìm hiểu module `heapq` (hàng đợi ưu tiên) của thư viện chuẩn và cách giữ thứ tự đến trước khi cùng mức.
 - Tạo `nghien_cuu.py`: cài hai cách sắp n phiếu theo ưu tiên, `heapq` và list luôn giữ sắp xếp bằng `bisect.insort`; kiểm tra hai cách cho cùng thứ tự rồi đo bằng `timeit` với n = 25.000, 50.000, 100.000. n gấp đôi thì mỗi cách chậm đi bao nhiêu lần? Vì sao?
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session09_Ex20`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-09-stack-queue-deque/bai-20 rồi chép các tệp vào kho: `hang_in_phieu.py`, `test_hang_in_phieu.py`, `PHAN_TICH.md`.
 3. Viết mã trong `hang_in_phieu.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

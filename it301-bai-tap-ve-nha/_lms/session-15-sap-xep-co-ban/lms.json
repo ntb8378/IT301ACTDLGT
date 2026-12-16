@@ -1,0 +1,142 @@
+[
+ {
+  "n": 1,
+  "t": "Bài 1: Lỗi nút \"Giá thấp đến cao\" trên trang tìm kiếm Lazada",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 6721
+ },
+ {
+  "n": 2,
+  "t": "Bài 2: Lỗi bảng \"Giao nhanh nhất\" của shipper Lazada",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 6956
+ },
+ {
+  "n": 3,
+  "t": "Bài 3: Lỗi bảng \"Shop cần hỗ trợ\" theo điểm uy tín của Lazada",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 6254
+ },
+ {
+  "n": 4,
+  "t": "Bài 4: Lỗi báo cáo số phép so sánh của nhóm hạ tầng Lazada",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 7973
+ },
+ {
+  "n": 5,
+  "t": "Bài 5: Lỗi màn hình \"Thứ tự giao\" ghép sai mã đơn của Lazada",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 7757
+ },
+ {
+  "n": 6,
+  "t": "Bài 6: Lỗi dải \"Giá tốt\" trên trang shop Lazada",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 7087
+ },
+ {
+  "n": 7,
+  "t": "Bài 7: Lỗi chèn món mới vào bảng Flash Sale của Lazada",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 6843
+ },
+ {
+  "n": 8,
+  "t": "Bài 8: Lỗi bộ chọn thuật toán sắp xếp theo loại dữ liệu của Lazada",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 7336
+ },
+ {
+  "n": 9,
+  "t": "Bài 9: Bảng xếp hạng \"Shop nổi bật\" của Lazada",
+  "l": "Khá",
+  "h2": 5,
+  "len": 6681
+ },
+ {
+  "n": 10,
+  "t": "Bài 10: Thứ tự lấy hàng theo mức ưu tiên ở kho Lazada",
+  "l": "Khá",
+  "h2": 5,
+  "len": 6597
+ },
+ {
+  "n": 11,
+  "t": "Bài 11: Trang \"Được đánh giá cao\" theo điểm trung bình của Lazada",
+  "l": "Khá",
+  "h2": 5,
+  "len": 6287
+ },
+ {
+  "n": 12,
+  "t": "Bài 12: Công cụ đo số phép so sánh cho nhóm hạ tầng Lazada",
+  "l": "Khá",
+  "h2": 5,
+  "len": 6868
+ },
+ {
+  "n": 13,
+  "t": "Bài 13: Giá tham chiếu thấp thứ k cho người bán trên Lazada",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 6205
+ },
+ {
+  "n": 14,
+  "t": "Bài 14: Báo giá bị nhập trùng khi người bán đăng hàng theo lô trên Lazada",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 6266
+ },
+ {
+  "n": 15,
+  "t": "Bài 15: Phản biện mã: xếp đánh giá trên trang sản phẩm Lazada",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 6684
+ },
+ {
+  "n": 16,
+  "t": "Bài 16: Đối soát giỏ hàng giữa ứng dụng và web của Lazada",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 6398
+ },
+ {
+  "n": 17,
+  "t": "Bài 17: Bộ lọc sắp xếp nhiều tiêu chí trên trang tìm kiếm Lazada",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 6802
+ },
+ {
+  "n": 18,
+  "t": "Bài 18: Bảng \"Top bán chạy\" cập nhật theo từng đơn trong ngày sale Lazada",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 6454
+ },
+ {
+  "n": 19,
+  "t": "Bài 19: Thống kê hàng trăm nghìn lượt chấm sao trên Lazada",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 6708
+ },
+ {
+  "n": 20,
+  "t": "Bài 20: Xếp chuỗi đơn chờ đóng gói trên danh sách liên kết ở kho Lazada",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 6677
+ }
+]

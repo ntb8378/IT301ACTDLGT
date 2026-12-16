@@ -1,0 +1,59 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Màn hình xếp thời gian rất đẹp nhưng shipper lấy nhầm đơn; dữ liệu gốc cũng bị đổi theo." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-05/minh_hoa.png" /></p>
+<p><em>Màn hình xếp thời gian rất đẹp nhưng shipper lấy nhầm đơn; dữ liệu gốc cũng bị đổi theo.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm điều phối giao hàng của Lazada.</p>
+<p>Mỗi điểm giao có màn hình <strong>"Thứ tự giao"</strong>: các đơn đang chờ được xếp theo thời gian giao dự kiến (phút), đơn gần nhất trước. Dữ liệu đến từ hệ thống đơn hàng dưới dạng <strong>hai list song song</strong>: <code>codes[k]</code> là mã đơn (ví dụ <code>LZ501</code>), <code>minutes[k]</code> là thời gian giao dự kiến của <strong>chính đơn đó</strong>. Hai list này còn được màn hình "Đơn theo giờ nhận" dùng tiếp, nên <strong>không được sửa</strong> chúng.</p>
+<p>Hai hàm cần có:</p>
+<ul>
+<li><code>delivery_board(codes, minutes)</code>: trả về một cặp <strong>list mới</strong> <code>(mã, phút)</code> xếp theo phút tăng dần bằng Selection sort (Lesson 01). Sau khi xếp, mã ở vị trí <code>k</code> phải là mã của đơn có thời gian ở vị trí <code>k</code>. Không sửa <code>codes</code>, <code>minutes</code>.</li>
+<li><code>summary(codes, minutes)</code>: trả về dòng <code>Gần nhất: &lt;mã&gt; (&lt;phút&gt; phút) | Xa nhất: &lt;mã&gt; (&lt;phút&gt; phút)</code>; không có đơn nào thì trả về <code>Không có đơn</code>.</li>
+</ul>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): năm đơn <code>LZ501</code> đến <code>LZ505</code> với thời gian 42, 18, 35, 12, 27 phút. In thứ tự giao, thời gian, dữ liệu gốc sau khi xếp, dòng tóm tắt, rồi dòng tóm tắt khi điểm giao không có đơn nào (đầu ca sáng).</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Thứ tự giao: ['LZ504', 'LZ502', 'LZ505', 'LZ503', 'LZ501']&#10;Thời gian:   [12, 18, 27, 35, 42]&#10;Dữ liệu gốc: ['LZ501', 'LZ502', 'LZ503', 'LZ504', 'LZ505'] [42, 18, 35, 12, 27]&#10;Gần nhất: LZ504 (12 phút) | Xa nhất: LZ501 (42 phút)&#10;Không có đơn&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Shipper và trưởng điểm giao phản ánh:</p>
+<ul>
+<li>Màn hình "Thứ tự giao" hiện thời gian tăng dần rất đẹp, nhưng shipper đến lấy đơn <code>LZ501</code> (ghi 12 phút) thì đó lại là đơn xa nhất.</li>
+<li>Sau khi màn hình "Thứ tự giao" chạy, màn hình "Đơn theo giờ nhận" hiện sai thời gian của mọi đơn.</li>
+<li>Đầu ca sáng, khi chưa có đơn, màn hình điểm giao báo lỗi và tắt.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 01):</p>
+<ul>
+<li><code>b = a</code> không tạo list mới: hai tên cùng chỉ một list; xếp tại chỗ trên <code>b</code> là sửa luôn <code>a</code>. Muốn giữ list gốc, chép bằng <code>copy()</code> trước khi xếp.</li>
+<li>Khi dữ liệu nằm ở hai list song song, mọi lần đổi chỗ phải làm trên <strong>cả hai</strong> list, ở cùng hai vị trí.</li>
+<li>Luôn thử trường hợp rỗng: <code>x[0]</code> trên list rỗng gây <code>IndexError</code>.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>bang_don.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>def delivery_board(codes, minutes):&#10;    # Trả về (list mã, list phút) mới, xếp theo phút tăng dần bằng Selection sort.&#10;    # codes[k] là mã đơn có thời gian giao dự kiến minutes[k].&#10;    codes_out = codes.copy()&#10;    minutes_out = minutes&#10;    n = len(minutes_out)&#10;    for i in range(n - 1):&#10;        min_index = i&#10;        for j in range(i + 1, n):&#10;            if minutes_out[j] &lt; minutes_out[min_index]:&#10;                min_index = j&#10;        minutes_out[i], minutes_out[min_index] = minutes_out[min_index], minutes_out[i]&#10;    return codes_out, minutes_out&#10;&#10;&#10;def summary(codes, minutes):&#10;    # Dòng tóm tắt cho màn hình điểm giao: đơn gần nhất và đơn xa nhất.&#10;    sorted_codes, sorted_minutes = delivery_board(codes, minutes)&#10;    return &quot;Gần nhất: %s (%d phút) | Xa nhất: %s (%d phút)&quot; % (&#10;        sorted_codes[0], sorted_minutes[0], sorted_codes[-1], sorted_minutes[-1])&#10;&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    codes = [&quot;LZ501&quot;, &quot;LZ502&quot;, &quot;LZ503&quot;, &quot;LZ504&quot;, &quot;LZ505&quot;]&#10;    minutes = [42, 18, 35, 12, 27]&#10;    sorted_codes, sorted_minutes = delivery_board(codes, minutes)&#10;    print(&quot;Thứ tự giao:&quot;, sorted_codes)&#10;    print(&quot;Thời gian:  &quot;, sorted_minutes)&#10;    print(&quot;Dữ liệu gốc:&quot;, codes, minutes)&#10;    print(summary(codes, minutes))&#10;    print(summary([], []))&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Thứ tự giao: ['LZ501', 'LZ502', 'LZ503', 'LZ504', 'LZ505']&#10;Thời gian:   [12, 18, 27, 35, 42]&#10;Dữ liệu gốc: ['LZ501', 'LZ502', 'LZ503', 'LZ504', 'LZ505'] [12, 18, 27, 35, 42]&#10;Gần nhất: LZ501 (12 phút) | Xa nhất: LZ505 (42 phút)&#10;Traceback (most recent call last):&#10;  ...&#10;    sorted_codes[0], sorted_minutes[0], sorted_codes[-1], sorted_minutes[-1])&#10;IndexError: list index out of range&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: cột thời gian tăng dần nhưng mã vẫn theo thứ tự cũ (mã không đi cùng thời gian của nó); list <code>minutes</code> gốc đã bị xếp lại; dòng tóm tắt ghép sai mã với thời gian; khi không có đơn, chương trình dừng với <code>IndexError</code>.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay <code>delivery_board</code> của mã hiện tại trên kịch bản: ghi hai list sau mỗi lượt. Mã <code>LZ504</code> (12 phút) nằm ở đâu sau khi xếp?</li>
+<li>Dòng nào làm list <code>minutes</code> gốc bị xếp lại? Vì sao <code>codes</code> gốc thì không bị đổi?</li>
+<li>Dòng nào làm mã không đi cùng thời gian của nó? Cần sửa thêm gì ở bước đổi chỗ (B4)?</li>
+<li>Dòng nào làm chương trình dừng khi không có đơn? Lỗi xảy ra ở <code>delivery_board</code> hay <code>summary</code>?</li>
+<li>Có bao nhiêu lỗi tất cả? Với mỗi lỗi, ghi một bộ dữ liệu nhỏ nhất làm lộ lỗi đó.</li>
+<li>Sau khi sửa, <code>delivery_board</code> dùng thêm bao nhiêu bộ nhớ phụ theo n? Vì sao chấp nhận được ở bài này?</li>
+<li>Có 2.000 đơn: hàm tốn bao nhiêu phép so sánh và tối đa bao nhiêu lần đổi chỗ (mỗi lần đổi ở cả hai list tính một lần)?</li>
+<li>Ghi năm bộ dữ liệu thử: rỗng; một đơn; hai đơn cùng thời gian; đơn gần nhất ở cuối; đơn đã xếp sẵn. Kèm kết quả mong đợi, tự chạy và ghi kết quả thật.</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>delivery_board</code> và <code>summary</code> trong <code>bang_don.py</code>. Không đổi tên hàm, tham số, định dạng dòng tóm tắt; không dùng <code>sort()</code>, <code>sorted()</code>.</li>
+<li>Không sửa đoạn chạy thử.</li>
+<li>Chạy <code>python bang_don.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex05</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-05">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-05</a> rồi chép các tệp vào kho: <code>bang_don.py</code>, <code>test_bang_don.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>bang_don.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

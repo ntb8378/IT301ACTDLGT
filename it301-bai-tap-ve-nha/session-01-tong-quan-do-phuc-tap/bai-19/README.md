@@ -98,12 +98,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu `dict` và `collections.Counter` của Python (sẽ học kỹ ở buổi bảng băm): vì sao tra một khóa trong `dict` thường không phải duyệt cả danh sách?
 - Tạo `nghien_cuu.py`: viết lại `duplicate_codes` bằng `Counter`, đo bằng `timeit` với 200.000 đơn so với bản sắp xếp của bạn. Lập bảng số đo; kết quả có giữ được thứ tự tăng dần không, phải làm thêm gì?
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session01_Ex19`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-01-tong-quan-do-phuc-tap/bai-19 rồi chép các tệp vào kho: `cskh.py`, `kiem_tra.py`, `PHAN_TICH.md`.
 3. Viết mã trong `cskh.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần so sánh với `Counter`.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

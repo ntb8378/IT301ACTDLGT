@@ -1,4 +1,3 @@
-"""Báo cáo khách hàng thân thiết của gian hàng Shopee. Hàm loyal_customers do trợ lý AI viết."""
 
 
 def loyal_customers(buyers, min_orders):

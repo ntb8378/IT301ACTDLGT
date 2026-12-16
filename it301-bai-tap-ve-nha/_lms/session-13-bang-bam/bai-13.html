@@ -1,0 +1,49 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Khách bấm &quot;Đặt xe&quot; nhiều lần khi mạng chậm; mỗi yêu cầu lặp gọi thêm một tài xế tới đón cùng một người." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-13/minh_hoa.png" /></p>
+<p><em>Khách bấm "Đặt xe" nhiều lần khi mạng chậm; mỗi yêu cầu lặp gọi thêm một tài xế tới đón cùng một người.</em></p>
+<p>Ứng dụng Xanh SM gửi <strong>yêu cầu đặt xe</strong> lên máy chủ mỗi khi khách bấm "Đặt xe". Khi mạng chậm, khách thường bấm nhiều lần, và ứng dụng bản cũ gửi lại yêu cầu khi không nhận được phản hồi. Mỗi yêu cầu lặp làm hệ thống gọi thêm một tài xế tới đón cùng một khách: tài xế chạy không, khách bị trừ phí hủy chuyến.</p>
+<p>Mỗi yêu cầu được ghi thành chuỗi <code>"mã khách&gt;điểm đến"</code>, ví dụ <code>"KH002&gt;HOANKIEM"</code>. Hai yêu cầu là <strong>lặp</strong> nếu giống nhau sau khi chuẩn hóa bằng <code>normalize</code> (có sẵn: bỏ khoảng trắng hai đầu, chữ in hoa). Nhóm hỗ trợ cần biết yêu cầu lặp <strong>xảy ra sớm nhất</strong>: duyệt danh sách theo thời gian, yêu cầu đầu tiên trùng với một yêu cầu đứng trước nó.</p>
+<p>Ví dụ: với <code>["KH001&gt;NOIBAI", "KH002&gt;HOANKIEM", "KH003&gt;MYDINH", "kh002&gt;hoankiem ", "KH001&gt;NOIBAI"]</code>, yêu cầu thứ 4 lặp lại yêu cầu thứ 2 (vị trí đếm từ 1). Yêu cầu thứ 5 cũng lặp (lại yêu cầu thứ 1) nhưng xảy ra muộn hơn. Mã khách trong bài là mã giả định.</p>
+<p>Trong giờ cao điểm, một máy chủ nhận khoảng 200.000 yêu cầu mỗi phút, và nhóm hỗ trợ muốn chạy kiểm tra này sau mỗi phút.</p>
+<p>Kết quả kiểm tra được dùng để hủy tự động yêu cầu lặp trước khi hệ thống gọi tài xế, nên câu trả lời phải đúng tuyệt đối: báo nhầm một yêu cầu thật là lặp thì khách không có xe, còn bỏ sót thì hai tài xế tới đón cùng một người.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>first_repeat_v1(requests)</code> và <code>first_repeat_v2(requests)</code></strong>: mỗi hàm cài một giải pháp, trả tuple <code>(vị trí lần đầu, vị trí lặp)</code> của yêu cầu lặp sớm nhất (theo vị trí lặp), hoặc <code>None</code> nếu không có. Hai hàm cho cùng kết quả nhưng <strong>khác nhau về cách làm</strong>; không sửa list đầu vào.</p>
+<p><strong>2.2. <code>repeat_message(requests)</code></strong>: dùng giải pháp bạn chọn:</p>
+<pre><code>Yêu cầu thứ 4 (KH002&gt;HOANKIEM) lặp lại yêu cầu thứ 2.&#10;Không có yêu cầu lặp trong 3 yêu cầu.&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Không lặp.</strong> Mọi yêu cầu khác nhau, kể cả cùng khách khác điểm đến: trả <code>None</code>.</p>
+<p><strong>Bẫy 2 — Rỗng, một yêu cầu.</strong> <code>[]</code> và <code>["A"]</code> đều trả <code>None</code>; thông báo ghi đúng số yêu cầu.</p>
+<p><strong>Bẫy 3 — "Sớm nhất" theo vị trí lặp.</strong> <code>["A", "B", "B", "A"]</code> cho <code>(2, 3)</code>, không phải <code>(1, 4)</code>.</p>
+<p><strong>Bẫy 4 — Viết khác kiểu.</strong> <code>kh002&gt;hoankiem</code> và <code>KH002&gt;HOANKIEM</code> là cùng một yêu cầu; thông báo in dạng đã chuẩn hóa.</p>
+<p><strong>Bẫy 5 — 200.000 yêu cầu.</strong> <code>repeat_message</code> trả lời trong 1 giây khi yêu cầu lặp nằm ở cuối danh sách. Giải pháp chậm vẫn phải đúng với dữ liệu nhỏ, vì test so sánh hai giải pháp trên 200 danh sách ngẫu nhiên.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python yeu_cau_lap.py</code> (đoạn chạy thử có sẵn ở cuối tệp) phải in ra đúng:</p>
+<pre><code>(2, 4) (2, 4)&#10;Yêu cầu thứ 4 (KH002&gt;HOANKIEM) lặp lại yêu cầu thứ 2.&#10;Không có yêu cầu lặp trong 3 yêu cầu.&#10;Không có yêu cầu lặp trong 0 yêu cầu.&#10;Yêu cầu thứ 200001 (KH000123&gt;Q1) lặp lại yêu cầu thứ 124.&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba phần sau:</p>
+<p><strong>(1) Đề xuất và phân tích nhiều giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output của các hàm: kiểu dữ liệu đầu vào, giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Đề xuất <strong>ít nhất hai giải pháp</strong> khác nhau về cách làm cho việc tìm yêu cầu lặp sớm nhất. Với mỗi giải pháp: mô tả ý tưởng trong 2–3 câu, minh họa trên ví dụ ở mục 1, viết mã giả.</li>
+<li>Đo thời gian hai giải pháp bằng <code>timeit</code> với n = 2.000, 4.000, 8.000 yêu cầu không lặp (trường hợp xấu nhất). Ghi bảng số đo, phiên bản Python và máy đo. Đếm thêm số phép so sánh bằng một biến đếm.</li>
+<li>So sánh các giải pháp theo bảng 5 tiêu chí: thời gian (Big-O), bộ nhớ phụ (Big-O), kết quả đo, độ dễ đọc và dễ bảo trì, mức phù hợp với bối cảnh của bài.</li>
+<li>Chọn giải pháp dùng cho hàm hiển thị và nêu lý do dựa trên bảng so sánh. Lựa chọn không có lý do không được tính điểm.</li>
+</ul>
+<p><strong>(2) Chạy tay</strong></p>
+<ul>
+<li>Với mỗi giải pháp, chạy tay danh sách ví dụ ở mục 1: ghi dữ liệu trung gian sau mỗi yêu cầu (với giải pháp dùng cấu trúc phụ, ghi cấu trúc đó) và số phép so sánh tới khi tìm thấy.</li>
+</ul>
+<p><strong>(3) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm trong <code>yeu_cau_lap.py</code>. Không đổi tên hàm, tham số, thông báo; hàm ghi "Có sẵn" giữ nguyên.</li>
+<li>Hai hàm <code>_v1</code>, <code>_v2</code> cho cùng kết quả trên mọi đầu vào nhưng khác nhau về cách làm.</li>
+<li>Không dùng <code>collections</code>, không sắp xếp danh sách.</li>
+<li>Xử lý đủ 5 bẫy ở mục 3; <code>python yeu_cau_lap.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 6 test có sẵn (các test về giải pháp chạy trên cả hai hàm <code>_v1</code>, <code>_v2</code>).</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích nêu ý tưởng và độ phức tạp ở đầu mỗi hàm.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex13</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-13">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-13</a> rồi chép các tệp vào kho: <code>yeu_cau_lap.py</code>, <code>test_yeu_cau_lap.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>yeu_cau_lap.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

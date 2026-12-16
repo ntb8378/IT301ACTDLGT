@@ -1,0 +1,50 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Nhân viên nhập mã tài xế bằng tay; sổ tài xế phải hiểu đúng mã, chặn mã sai và đếm tài xế sẵn sàng ngay lập tức." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-09/minh_hoa.png" /></p>
+<p><em>Nhân viên nhập mã tài xế bằng tay; sổ tài xế phải hiểu đúng mã, chặn mã sai và đếm tài xế sẵn sàng ngay lập tức.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm vận hành tài xế của Xanh SM.</p>
+<p>Mỗi tuần có hàng trăm tài xế mới ký hợp đồng, và trong ca, mỗi tài xế đổi trạng thái hàng chục lần. Nhóm cần một <strong>sổ tài xế</strong> dùng <code>HashTable</code> tự mở rộng do nhóm tự cài (có sẵn trong tệp, đúng như Lesson 02, 03), không dùng <code>dict</code> của Python, để đội nền tảng kiểm soát được hàm băm và số ô của bảng.</p>
+<p>Mã tài xế hợp lệ có dạng <code>TX</code> theo sau là <strong>4 hoặc 5 chữ số</strong>, ví dụ <code>TX1001</code>, <code>TX54321</code>. Nhân viên nhập mã bằng tay nên mã có thể có khoảng trắng hoặc chữ thường; mọi mã phải được chuẩn hóa bằng <code>normalize</code> (có sẵn) <strong>trước</strong> khi kiểm tra hay tra cứu. Tên tài xế trong bài là tên giả định.</p>
+<p>Màn hình điều phối gọi <code>count_available()</code> <strong>mỗi giây</strong> để hiện số tài xế đang sẵn sàng, nên hàm này phải trả lời ngay, không được duyệt cả sổ.</p>
+<p>Sổ tài xế là nguồn dữ liệu chung của nhiều bộ phận: điều phối đọc trạng thái để ghép khách, bộ phận an toàn tra tên tài xế khi có sự cố, bộ phận hợp đồng đăng ký tài xế mới. Một mã nhập sai lọt vào sổ (ví dụ <code>TX12A4</code>) sẽ không bao giờ được ghép chuyến, còn một tài xế bị đăng ký hai lần sẽ được trả lương hai lần. Vì vậy mọi lệnh đều trả về một dòng thông báo rõ ràng để nhân viên biết lệnh đã được thực hiện hay bị từ chối, và vì sao.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>is_valid_code(code)</code></strong>: <code>True</code> nếu mã (đã chuẩn hóa) đúng dạng.</p>
+<p><strong>2.2. <code>register(code, name)</code></strong>: đăng ký tài xế mới với trạng thái <code>Nghỉ</code>. Thông báo:</p>
+<pre><code>Đã đăng ký TX1001: Nguyễn Văn An&#10;Mã không hợp lệ: TX12A4&#10;Mã đã tồn tại: TX1001&#10;</code></pre>
+<p><strong>2.3. <code>set_status(code, status)</code></strong>: trạng thái hợp lệ là <code>Sẵn sàng</code>, <code>Đang chở khách</code>, <code>Nghỉ</code>. Kiểm tra trạng thái <strong>trước</strong>, rồi mới tra tài xế:</p>
+<pre><code>TX1001: Sẵn sàng&#10;Trạng thái không hợp lệ: Bay&#10;Không có tài xế TX9999&#10;</code></pre>
+<p><strong>2.4. <code>lookup(code)</code></strong>: <code>TX1002 | Trần Thị Bình | Đang chở khách</code> hoặc <code>Không có tài xế TX7777</code>.</p>
+<p><strong>2.5. <code>count_available()</code></strong>: số tài xế đang <code>Sẵn sàng</code>, chi phí O(1).</p>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Mã viết khác kiểu.</strong> <code>" tx1002 "</code>, <code>"Tx1002"</code> và <code>"TX1002"</code> là một tài xế; thông báo luôn in mã đã chuẩn hóa.</p>
+<p><strong>Bẫy 2 — Đăng ký trùng.</strong> Đăng ký lại mã đã có (kể cả viết khác kiểu) bị từ chối; tên cũ giữ nguyên.</p>
+<p><strong>Bẫy 3 — Mã sai dạng.</strong> Chuỗi rỗng, <code>TX</code>, <code>TX123</code>, <code>TX123456</code>, <code>TX12a4</code>, <code>AB1234</code> đều là <code>Mã không hợp lệ</code>.</p>
+<p><strong>Bẫy 4 — Bộ đếm sẵn sàng.</strong> Đặt <code>Sẵn sàng</code> hai lần liên tiếp cho cùng tài xế không được đếm hai lần; từ <code>Sẵn sàng</code> sang trạng thái khác phải giảm bộ đếm; lệnh bị từ chối không làm đổi bộ đếm.</p>
+<p><strong>Bẫy 5 — 100.000 tài xế.</strong> Đăng ký 100.000 tài xế, đổi trạng thái một nửa, gọi <code>count_available()</code> 100.000 lần: xong trong 3 giây.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python so_tai_xe.py</code> (đoạn chạy thử có sẵn ở cuối tệp) phải in ra đúng:</p>
+<pre><code>Đã đăng ký TX1001: Nguyễn Văn An&#10;Đã đăng ký TX1002: Trần Thị Bình&#10;Mã đã tồn tại: TX1001&#10;Mã không hợp lệ: TX12A4&#10;TX1001: Sẵn sàng&#10;TX1002: Sẵn sàng&#10;TX1002: Đang chở khách&#10;TX1001: Sẵn sàng&#10;Không có tài xế TX9999&#10;Trạng thái không hợp lệ: Bay&#10;TX1002 | Trần Thị Bình | Đang chở khách / Không có tài xế TX7777&#10;Đang sẵn sàng: 1&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ hai phần sau:</p>
+<p><strong>(1) Phân tích và thiết kế giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output: với từng hàm hoặc phương thức, nêu dữ liệu đầu vào (kiểu dữ liệu) và giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế giải pháp: giá trị lưu cho mỗi mã trong <code>HashTable</code> là gì để <code>set_status</code> sửa được trạng thái mà không cần <code>put</code> lại? Vẽ một ô của bảng sau khi đăng ký <code>TX1001</code>, <code>TX1002</code>.</li>
+<li>Chạy tay sáu lệnh <code>set_status</code> của kịch bản: ghi trạng thái từng tài xế và giá trị bộ đếm sau mỗi lệnh.</li>
+<li>Vì sao <code>count_available()</code> không được duyệt cả bảng? Nếu duyệt thì 100.000 lần gọi tốn bao nhiêu phép so sánh?</li>
+<li>Kiểm tra mã đã tồn tại trong <code>register</code> bằng cách nào để chi phí trung bình là O(1)? Vì sao phải chuẩn hóa trước khi kiểm tra?</li>
+<li>Bộ dữ liệu thử: lập bảng ít nhất 6 đầu vào phủ đủ 5 bẫy ở mục 3, mỗi dòng ghi kết quả mong đợi (tính tay trước khi chạy) và kết quả chạy thật của bài làm.</li>
+<li>Độ phức tạp: ghi Big-O thời gian và bộ nhớ phụ của từng hàm, phương thức theo kích thước dữ liệu, kèm lý do.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm, phương thức còn trống trong <code>so_tai_xe.py</code>. Không đổi tên, tham số, thông báo; hàm, lớp ghi "Có sẵn" giữ nguyên; được thêm thuộc tính và hàm phụ.</li>
+<li>Dùng <code>HashTable</code> có sẵn để lưu tài xế; không dùng <code>dict</code>, <code>set</code> của Python cho sổ tài xế.</li>
+<li>Xử lý đủ 5 bẫy ở mục 3; <code>python so_tai_xe.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 6 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở những chỗ quyết định độ phức tạp.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex09</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-09">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-09</a> rồi chép các tệp vào kho: <code>so_tai_xe.py</code>, <code>test_so_tai_xe.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>so_tai_xe.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

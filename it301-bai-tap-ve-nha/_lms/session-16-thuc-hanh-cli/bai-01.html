@@ -1,0 +1,37 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Nhân viên Bách Hóa Xanh cập nhật bảng giá rau củ đầu ngày" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-16-thuc-hanh-cli/bai-01/minh_hoa.png" /></p>
+<p><em>Nhân viên Bách Hóa Xanh cập nhật bảng giá rau củ đầu ngày</em></p>
+<p>Mỗi sáng, cửa hàng <strong>Bách Hóa Xanh</strong> nhập giá rau củ trong ngày theo thứ tự hàng về. Màn hình ở quầy rau phải hiện bảng giá <strong>từ thấp đến cao</strong> để khách dễ chọn, và dải "k món rẻ nhất" cho chương trình khuyến mãi. Giá đổi nhiều lần trong ngày; mỗi lần đổi, bảng phải được xếp lại.</p>
+<p>Bản thử nghiệm gọi <code>sort()</code> thẳng lên list gốc nên thứ tự nhập hàng bị mất (bộ phận kho cần thứ tự này), và hai món cùng giá đổi chỗ cho nhau giữa các lần xem. Đội kỹ thuật yêu cầu <strong>tự viết Selection sort</strong> (Session 15) trên <strong>bản chép</strong>: cùng giá thì xếp theo tên.</p>
+<p>Bạn xây dựng module <strong>"Bách Hóa Xanh Price Board CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Dữ liệu mẫu <code>make_items()</code> có 5 mặt hàng, mỗi mặt hàng là <code>[tên, giá]</code>. Tên không phân biệt hoa thường, bỏ khoảng trắng hai đầu. Giá hợp lệ: số nguyên từ 1.000 đến 500.000 (đồng/kg).</p>
+<p><strong>Chức năng 1 — Xem bảng giá</strong> tăng dần. <strong>Chức năng 2 — Thêm mặt hàng.</strong> <strong>Chức năng 3 — Đổi giá.</strong> <strong>Chức năng 4 — Xem k món rẻ nhất</strong> (k từ 1 đến số mặt hàng). <strong>Chức năng 5 — Thoát</strong> (in số mặt hàng).</p>
+<p>Thông báo lỗi (in sau <code>Lỗi:</code>): <code>Giá phải là số nguyên từ 1000 đến 500000</code>, <code>Tên mặt hàng không được để trống</code>, <code>Mặt hàng đã có: &lt;tên&gt;</code>, <code>Không có mặt hàng &lt;tên&gt;</code>, <code>Số mặt hàng phải từ 1 đến &lt;n&gt;</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== BÁCH HÓA XANH - BẢNG GIÁ RAU CỦ =====&#10;1. Xem bảng giá (thấp đến cao)&#10;2. Thêm mặt hàng&#10;3. Đổi giá&#10;4. Xem k món rẻ nhất&#10;5. Thoát&#10;Chọn chức năng (1-5): 1&#10;1. Hành lá - 8000 đ/kg&#10;2. Cải ngọt - 18000 đ/kg&#10;3. Cà rốt - 22000 đ/kg&#10;4. Cà chua - 25000 đ/kg&#10;5. Khoai tây - 32000 đ/kg&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Tên mặt hàng:  Bí đỏ&#10;Giá (đồng/kg): 15000&#10;Đã thêm Bí đỏ&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Tên mặt hàng: hành lá&#10;Giá (đồng/kg): 9000&#10;Lỗi: Mặt hàng đã có: hành lá&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Tên mặt hàng: Mướp&#10;Giá (đồng/kg): 800&#10;Lỗi: Giá phải là số nguyên từ 1000 đến 500000&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Tên viết khác kiểu.</strong> <code>hành lá</code> trùng <code>Hành lá</code>; <code>Cà chua</code> và <code>cà chua</code> là một mặt hàng khi đổi giá.</p>
+<p><strong>Bẫy 2 — Giá sai.</strong> Dưới 1.000, trên 500.000, số thập phân, số âm, chữ, chuỗi rỗng; lỗi không làm đổi bảng.</p>
+<p><strong>Bẫy 3 — Cùng giá.</strong> Ba món cùng 20.000 đồng phải hiện theo tên, lần xem nào cũng như nhau.</p>
+<p><strong>Bẫy 4 — Không sửa bảng gốc.</strong> Xem bảng giá xong, list gốc vẫn theo thứ tự nhập hàng.</p>
+<p><strong>Bẫy 5 — Cửa hàng lớn.</strong> Xếp 2.000 mặt hàng trong 3 giây; không dùng <code>sort()</code>, <code>sorted()</code>.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Giải thuật Selection sort từng bước trên bản chép (B1, B2, …) và lưu đồ; chạy tay trên 5 mặt hàng mẫu: list sau mỗi lượt.</li>
+<li>Số phép so sánh với n mặt hàng; vì sao Selection sort tốn như nhau dù bảng đã gần xếp xong.</li>
+<li>Vì sao phải chép từng cặp <code>[tên, giá]</code> chứ không chỉ chép list ngoài (gợi ý: đổi giá sau khi đã lấy bảng xếp).</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>bang_gia.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 4 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session16_TH01</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-01">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-01</a> rồi chép các tệp vào kho: <code>bang_gia.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

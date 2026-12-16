@@ -1,0 +1,62 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Món rẻ nhất sàn bị kẹt ở vị trí thứ hai, còn ô tô sáng luôn lệch một ô." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-07/minh_hoa.png" /></p>
+<p><em>Món rẻ nhất sàn bị kẹt ở vị trí thứ hai, còn ô tô sáng luôn lệch một ô.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm khuyến mãi của Lazada.</p>
+<p>Trong giờ <strong>Flash Sale</strong>, bảng giá các món đang giảm giá luôn được giữ tăng dần. Mỗi khi một shop đăng thêm một món, hệ thống không xếp lại cả bảng mà chỉ <strong>chèn</strong> món mới vào đúng chỗ: đây chính là <strong>một lượt</strong> của Insertion sort (Lesson 03). Giao diện dùng vị trí trả về để tô sáng món mới trong vài giây.</p>
+<p>Hàm <code>insert_sorted(board, price)</code> theo đặc tả:</p>
+<ul>
+<li><code>board</code> là list giá (nghìn đồng) <strong>đã xếp tăng dần</strong>, có thể rỗng. Hàm thêm <code>price</code> vào đúng chỗ, <strong>tại chỗ</strong>, để <code>board</code> vẫn tăng dần.</li>
+<li><strong>Món mới đứng sau mọi món cùng giá đã có</strong>: shop đăng trước được hiện trước. Nghĩa là chỉ dịch các món <strong>đắt hơn</strong> món mới.</li>
+<li>Trả về <strong>vị trí</strong> (chỉ số) của món mới trong <code>board</code> sau khi chèn.</li>
+<li>Giải thuật: thêm tạm món mới vào cuối; đi từ phần tử cuối của phần đã xếp sang trái, phần tử nào lớn hơn giá mới thì dịch sang phải một ô; gặp phần tử không lớn hơn <strong>hoặc đi hết list</strong> thì dừng; đặt giá mới vào ô trống.</li>
+</ul>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): bảng <code>[49, 79, 99, 99, 149]</code>; lần lượt thêm 89, 99 (trùng giá đã có), 29 (rẻ nhất, phải lên đầu), 199 (đắt nhất); cuối cùng thêm một món vào bảng trống.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Thêm  89 -&gt; vị trí 2: [49, 79, 89, 99, 99, 149]&#10;Thêm  99 -&gt; vị trí 5: [49, 79, 89, 99, 99, 99, 149]&#10;Thêm  29 -&gt; vị trí 0: [29, 49, 79, 89, 99, 99, 99, 149]&#10;Thêm 199 -&gt; vị trí 8: [29, 49, 79, 89, 99, 99, 99, 149, 199]&#10;Bảng trống, thêm 59 -&gt; vị trí 0 [59]&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Bộ phận khuyến mãi và chủ shop phản ánh:</p>
+<ul>
+<li>Món mới rẻ nhất sàn (29 nghìn) lại hiện ở vị trí thứ hai, sau món 49 nghìn.</li>
+<li>Ô được tô sáng luôn là ô ngay <strong>trước</strong> món vừa đăng.</li>
+<li>Shop đăng sau một món cùng giá lại được hiện trước shop đăng sớm hơn, nhiều shop khiếu nại.</li>
+<li>Thêm món vào bảng trống thì giao diện tô sáng ô số −1, một ô không tồn tại.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 03):</p>
+<ul>
+<li>Vòng dịch có hai lối ra: gặp phần tử không lớn hơn giá trị đang chèn, hoặc đã đi qua ô 0. Điều kiện phải cho phép xét ô 0.</li>
+<li>Khi vòng dịch dừng ở <code>j</code>, ô trống là <code>j + 1</code>.</li>
+<li>Điều kiện dịch quyết định món cùng giá đứng trước hay sau: <code>&gt;</code> chỉ dịch món đắt hơn, <code>&gt;=</code> dịch cả món cùng giá.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>flash_sale.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>def insert_sorted(board, price):&#10;    # Chèn price vào list board đã xếp tăng dần (một lượt của Insertion sort).&#10;    # Quy tắc: món mới đứng SAU các món cùng giá đã có. Trả về vị trí đã chèn để giao diện tô sáng.&#10;    board.append(price)&#10;    j = len(board) - 2&#10;    while j &gt; 0 and board[j] &gt;= price:&#10;        board[j + 1] = board[j]&#10;        j -= 1&#10;    board[j + 1] = price&#10;    return j&#10;&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    board = [49, 79, 99, 99, 149]&#10;    for price in (89, 99, 29, 199):&#10;        pos = insert_sorted(board, price)&#10;        print(&quot;Thêm %3d -&gt; vị trí %d:&quot; % (price, pos), board)&#10;    empty = []&#10;    print(&quot;Bảng trống, thêm 59 -&gt; vị trí&quot;, insert_sorted(empty, 59), empty)&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Thêm  89 -&gt; vị trí 1: [49, 79, 89, 99, 99, 149]&#10;Thêm  99 -&gt; vị trí 2: [49, 79, 89, 99, 99, 99, 149]&#10;Thêm  29 -&gt; vị trí 0: [49, 29, 79, 89, 99, 99, 99, 149]&#10;Thêm 199 -&gt; vị trí 7: [49, 29, 79, 89, 99, 99, 99, 149, 199]&#10;Bảng trống, thêm 59 -&gt; vị trí -1 [59]&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: 29 bị kẹt ở vị trí 1 sau 49, bảng không còn tăng dần; mọi vị trí trả về nhỏ hơn thật một đơn vị; món 99 mới được đặt trước hai món 99 cũ; bảng trống trả về vị trí −1.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay mã hiện tại khi thêm 89 vào <code>[49, 79, 99, 99, 149]</code>: ghi <code>j</code>, phép so sánh, ô bị dịch, ô được đặt giá mới và giá trị trả về.</li>
+<li>Chạy tay khi thêm 29: vòng dịch dừng ở đâu và vì sao 29 không lên được ô 0?</li>
+<li>Thêm 99 khi bảng đã có hai món 99: món mới được đặt ở vị trí nào? Theo quy tắc của đề, phải là vị trí nào? Dòng nào gây khác biệt?</li>
+<li>Dòng nào làm vị trí trả về sai? Vì sao bảng trống trả về −1?</li>
+<li>Có bao nhiêu lỗi tất cả? Với mỗi lỗi, nêu dữ liệu nhỏ nhất làm lộ lỗi.</li>
+<li>Sau khi sửa, thêm một món vào bảng n món tốn nhiều nhất và ít nhất bao nhiêu phép so sánh? Khi nào xảy ra mỗi trường hợp?</li>
+<li>So với cách thêm vào cuối rồi gọi lại Insertion sort cho cả bảng, cách chèn một lượt có lợi gì về số phép so sánh khi bảng đã xếp sẵn?</li>
+<li>Ghi năm bộ dữ liệu thử: bảng trống; giá rẻ nhất; giá đắt nhất; giá trùng; giá ở giữa. Kèm bảng và vị trí mong đợi, tự chạy và ghi kết quả thật.</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>insert_sorted</code> trong <code>flash_sale.py</code> đúng đặc tả. Không đổi tên hàm, tham số; không dùng <code>sort()</code>, <code>sorted()</code>, <code>insert()</code>.</li>
+<li>Không sửa đoạn chạy thử.</li>
+<li>Chạy <code>python flash_sale.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex07</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-07">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-07</a> rồi chép các tệp vào kho: <code>flash_sale.py</code>, <code>test_flash_sale.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>flash_sale.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

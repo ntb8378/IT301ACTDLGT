@@ -37,7 +37,6 @@ class OrderArray:
         self._data[self._size] = None
         return value
 
-    # ===== Phần do trợ lý AI viết thêm =====
 
     def extend(self, values):
         # Thêm mọi phần tử của values vào cuối.

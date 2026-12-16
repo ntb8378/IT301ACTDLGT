@@ -1,8 +1,6 @@
-# Phản biện mã do AI viết: mảng động lưu đơn giao ghép
 
 ## 1. Các bộ dữ liệu thử
 
-| Bộ | Dữ liệu | Phương thức | Kết quả đúng | Kết quả của mã AI | Đúng / Sai | Sau khi sửa |
 |---|---|---|---|---|---|---|
 | 1 | | | | | | |
 | 2 | | | | | | |
@@ -33,7 +31,6 @@ Big-O: ... ; thời gian đo với 40.000 đơn: ... giây (Python ..., máy ...
 
 ## 4. Nhật ký giữ – sửa – loại bỏ
 
-| Phần trong mã của AI | Quyết định (giữ / sửa / loại bỏ) | Lý do |
 |---|---|---|
 | Điều kiện mở rộng trong extend | | |
 | `self._resize(2 * self._capacity)` | | |

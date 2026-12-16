@@ -1,0 +1,37 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Nhân viên Điện Máy Xanh so ba cách xếp sản phẩm theo giá" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-16-thuc-hanh-cli/bai-05/minh_hoa.png" /></p>
+<p><em>Nhân viên Điện Máy Xanh so ba cách xếp sản phẩm theo giá</em></p>
+<p>Trang ngành hàng gia dụng của <strong>Điện Máy Xanh</strong> có nút "Giá thấp đến cao". Đội kỹ thuật đang cân nhắc dùng thuật toán nào trong ba thuật toán đã học (Session 15), và muốn quyết định bằng <strong>số đo</strong>: số phép so sánh (không phụ thuộc máy) và thời gian chạy (phụ thuộc máy, đo bằng <code>timeit</code>).</p>
+<p>Bạn xây dựng module <strong>"Điện Máy Xanh Price Sort CLI"</strong>: cùng một hàm <code>sort_products</code> chạy được cả ba thuật toán, trả kết quả và số phép so sánh, kèm chức năng đo thời gian.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Dữ liệu mẫu <code>make_products()</code> có 5 sản phẩm <code>[mã, tên, giá]</code>. Thứ tự xếp: giá tăng dần, cùng giá thì mã nhỏ hơn trước. Mã dạng <code>DMX</code> và 3 chữ số (không phân biệt hoa thường); giá nguyên từ 10 đến 100.000 (nghìn đồng).</p>
+<p><strong>Chức năng 1 — Xem sản phẩm theo giá</strong>, menu phụ chọn <code>1. Selection sort</code>, <code>2. Bubble sort</code> (có cờ dừng sớm), <code>3. Insertion sort</code>; in danh sách rồi <code>Số phép so sánh: &lt;k&gt;</code> (đếm mỗi lần so hai sản phẩm, kể cả lần so làm vòng dừng). <strong>Chức năng 2 — Thêm sản phẩm.</strong> <strong>Chức năng 3 — Đo thời gian</strong> ba thuật toán với n = 500, 1.000, 2.000 sản phẩm ngẫu nhiên (<code>random.Random(5)</code>, dựng dữ liệu ngoài phần tính giờ). <strong>Chức năng 4 — Thoát.</strong></p>
+<p>Thông báo lỗi (in sau <code>Lỗi:</code>): <code>Mã phải có dạng DMX và 3 chữ số</code>, <code>Mã đã có: &lt;mã&gt;</code>, <code>Tên sản phẩm không được để trống</code>, <code>Giá phải là số nguyên từ 10 đến 100000</code>. Menu phụ sai: <code>Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 3.</code></p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== ĐIỆN MÁY XANH - XẾP SẢN PHẨM THEO GIÁ =====&#10;1. Xem sản phẩm theo giá&#10;2. Thêm sản phẩm&#10;3. Đo thời gian ba thuật toán&#10;4. Thoát&#10;Chọn chức năng (1-4): 1&#10;1. Selection sort&#10;2. Bubble sort&#10;3. Insertion sort&#10;Chọn thuật toán (1-3): 3&#10;DMX101 | Quạt đứng | 690 nghìn&#10;DMX102 | Bàn ủi hơi nước | 690 nghìn&#10;DMX107 | Máy xay sinh tố | 890 nghìn&#10;DMX104 | Nồi cơm điện | 1290 nghìn&#10;DMX110 | Lò vi sóng | 2190 nghìn&#10;Số phép so sánh: 7&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 1&#10;1. Selection sort&#10;2. Bubble sort&#10;3. Insertion sort&#10;Chọn thuật toán (1-3): 5&#10;Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 3.&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 2&#10;Mã sản phẩm: dmx115&#10;Tên sản phẩm: Ấm siêu tốc&#10;Giá (nghìn đồng): 450&#10;Đã thêm DMX115&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 2&#10;Mã sản phẩm: DMX101&#10;Tên sản phẩm: Quạt trần&#10;Giá (nghìn đồng): 900&#10;Lỗi: Mã đã có: DMX101&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<p>Chức năng 3 in dạng sau (máy soạn đề, Python 3.13.18):</p>
+<pre><code>n | selection (ms) | bubble (ms) | insertion (ms)&#10;500 | 13.1 | 13.7 | 5.8&#10;1000 | 53.8 | 63.4 | 29.8&#10;2000 | 206.1 | 253.7 | 111.2&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Cùng giá.</strong> <code>DMX101</code> và <code>DMX102</code> cùng 690: <code>DMX101</code> trước, ở cả ba thuật toán.</p>
+<p><strong>Bẫy 2 — Đếm đúng.</strong> 100 sản phẩm đã xếp: 4950 / 99 / 99; xếp ngược: 4950 / 4950 / 4950.</p>
+<p><strong>Bẫy 3 — Dữ liệu sai.</strong> Mã sai dạng, mã trùng, giá ngoài khoảng, số thập phân, tên trống; lỗi không đổi danh sách.</p>
+<p><strong>Bẫy 4 — Đo đúng phần cần đo.</strong> Dữ liệu dựng trước khi bấm giờ; mỗi thuật toán xếp <strong>bản chép</strong> nên cùng đầu vào.</p>
+<p><strong>Bẫy 5 — Không sửa danh sách gốc</strong>; không dùng <code>sort()</code>, <code>sorted()</code>.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Chạy tay ba thuật toán trên 5 sản phẩm mẫu: số phép so sánh của từng thuật toán (phải ra 10 / 9 / 7).</li>
+<li>Bảng số đo chức năng 3 trên máy bạn, ghi phiên bản Python; khi n gấp đôi, thời gian mỗi thuật toán tăng bao nhiêu lần? Vì sao số phép so sánh là thước đo tốt hơn thời gian để so thuật toán?</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>xep_san_pham.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 5 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session16_TH05</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-05">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-05</a> rồi chép các tệp vào kho: <code>xep_san_pham.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

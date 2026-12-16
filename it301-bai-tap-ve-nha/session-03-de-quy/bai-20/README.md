@@ -76,12 +76,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu module `cProfile` (và `pstats`) để đo số lần gọi từng hàm, và phương thức `cache_info()` của hàm có `lru_cache` (ý nghĩa `hits`, `misses`, `currsize`).
 - Tạo `nghien_cuu.py`: chạy `cProfile` trên `count_plans_slow(22)` và ghi số lần gọi; viết một bản đệ quy có `lru_cache` của cùng bài toán, gọi với 22 rồi in `cache_info()`. Giải thích vì sao `misses` bằng đúng số bài toán con khác nhau và dùng các số đo này để chứng minh với bộ phận rủi ro rằng bản mới nhanh hơn.
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session03_Ex20`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-03-de-quy/bai-20 rồi chép các tệp vào kho: `tra_gop.py`, `kiem_tra.py`, `PHAN_TICH.md`.
 3. Viết mã trong `tra_gop.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

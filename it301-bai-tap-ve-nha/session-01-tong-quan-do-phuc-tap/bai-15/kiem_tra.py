@@ -18,9 +18,6 @@ def check_ai_empty():
 
 
 CHECKS = [
-    ("ví dụ 5 đơn, ngưỡng 2 (kiểm tra do AI viết)", check_ai_example),
-    ("không có khách đủ ngưỡng (kiểm tra do AI viết)", check_ai_none),
-    ("danh sách rỗng (kiểm tra do AI viết)", check_ai_empty),
 ]
 
 

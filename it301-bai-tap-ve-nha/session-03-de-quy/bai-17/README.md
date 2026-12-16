@@ -77,12 +77,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu hàm `itertools.product` của thư viện chuẩn: nó sinh ra gì, theo thứ tự nào, và vì sao nó trả về từng bộ một thay vì cả list.
 - Tạo `nghien_cuu.py`: sinh mã bằng `itertools.product` rồi lọc theo quy tắc hai ký tự cạnh nhau, so với `generate_codes` (kết quả có giống nhau không) và đo thời gian bằng `timeit` với bộ `"0123456789"` độ dài 3, 4, 5. Mỗi cách phải xét bao nhiêu bộ ký tự? Cách nào bạn dùng cho hệ thống, vì sao?
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session03_Ex17`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-03-de-quy/bai-17 rồi chép các tệp vào kho: `sinh_ma.py`, `kiem_tra.py`, `PHAN_TICH.md`.
 3. Viết mã trong `sinh_ma.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

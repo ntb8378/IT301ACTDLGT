@@ -89,12 +89,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu `timeit` và `time.perf_counter`: khác nhau thế nào, vì sao khi đo nên chạy lặp nhiều lần và lấy **thời gian nhỏ nhất**.
 - Tạo `nghien_cuu.py`: đo **thời gian** (thay cho số bước) của hai hàm bạn tự viết, một hàm O(n) và một hàm O(n²), với n = 1.000, 2.000, 4.000, 8.000; đưa kết quả vào `classify`. Kết quả có luôn đúng lớp không? Giải thích vì sao phân loại bằng thời gian kém ổn định hơn bằng số bước.
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session01_Ex17`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-01-tong-quan-do-phuc-tap/bai-17 rồi chép các tệp vào kho: `do_tang.py`, `kiem_tra.py`, `PHAN_TICH.md`.
 3. Viết mã trong `do_tang.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần đo thời gian.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

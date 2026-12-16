@@ -1,0 +1,36 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Nhân viên quầy Phúc Long ghi món bán và xem thống kê cuối ca" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-14-thuc-hanh-cli/bai-02/minh_hoa.png" /></p>
+<p><em>Nhân viên quầy Phúc Long ghi món bán và xem thống kê cuối ca</em></p>
+<p>Quầy <strong>Phúc Long</strong> ghi từng lần bán (mã món, số ly) trong ca. Cuối ca, quản lý xem <strong>số ly của từng món</strong>, <strong>doanh thu</strong>, và <strong>món bán chạy nhất</strong> để chuẩn bị nguyên liệu cho ca sau. Mỗi ca ở cửa hàng đông có hàng nghìn lần bán.</p>
+<p>Bản cũ lưu mỗi lần bán thành một dòng trong list rồi cuối ca đếm lại bằng vòng lặp lồng nhau: chậm, và mã món gõ chữ thường (<code>td02</code>) bị đếm thành món khác. Đội kỹ thuật yêu cầu đếm ngay khi bán bằng <strong>dict</strong> (Session 13, mẫu đếm tần suất): khóa là mã món (chữ in hoa), giá trị là tổng số ly.</p>
+<p>Bạn xây dựng module <strong>"Phúc Long Shift Sales CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Thực đơn <code>make_menu()</code> có sẵn: mã món -&gt; (tên, giá). Dict đếm <code>sales</code> bắt đầu rỗng mỗi ca.</p>
+<p><strong>Chức năng 1 — Xem thực đơn.</strong> <strong>Chức năng 2 — Bán món</strong>: mã món (không phân biệt hoa thường), số ly từ 1 đến 20. <strong>Chức năng 3 — Thống kê ca</strong>: mỗi món đã bán một dòng theo thứ tự thực đơn, rồi dòng tổng doanh thu. <strong>Chức năng 4 — Món bán chạy nhất</strong>: nhiều món bằng nhau thì liệt kê hết. <strong>Chức năng 5 — Thoát.</strong></p>
+<p>Thông báo lỗi: <code>Không có món &lt;MÃ&gt;</code>, <code>Số ly phải từ 1 đến 20</code>, <code>Ca này chưa bán món nào</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== PHÚC LONG - QUẦY BÁN =====&#10;1. Xem thực đơn&#10;2. Bán món&#10;3. Thống kê ca&#10;4. Món bán chạy nhất&#10;5. Thoát&#10;Chọn chức năng (1-5): 1&#10;TS01 | Trà sữa Phúc Long | 55.000đ&#10;TD02 | Trà đào | 50.000đ&#10;CF03 | Cà phê sữa | 45.000đ&#10;TV04 | Trà vải | 50.000đ&#10;MT05 | Matcha đá xay | 65.000đ&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 4&#10;Lỗi: Ca này chưa bán món nào&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã món: td02&#10;Số ly: 3&#10;Đã bán Trà đào. Trong ca: 3 ly&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã món: XX99&#10;Số ly: 1&#10;Lỗi: Không có món XX99&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Mã chữ thường, có khoảng trắng.</strong> <code>td02</code> là <code>TD02</code>.</p>
+<p><strong>Bẫy 2 — Số ly sai.</strong> 0, 21, âm, số thập phân, chữ, rỗng; lỗi không làm đổi số liệu.</p>
+<p><strong>Bẫy 3 — Ca chưa bán.</strong> Thống kê chỉ có dòng <code>Tổng doanh thu: 0đ</code>; món bán chạy nhất báo lỗi.</p>
+<p><strong>Bẫy 4 — Nhiều món bằng nhau.</strong> Liệt kê tất cả, theo thứ tự thực đơn.</p>
+<p><strong>Bẫy 5 — Ca đông.</strong> 100.000 lần bán trong 2 giây; không duyệt thực đơn hay danh sách bán khi ghi một lần bán.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Chạy tay dict <code>sales</code> sau mỗi lần bán của màn hình mẫu.</li>
+<li>So sánh cách cũ (list các lần bán, cuối ca đếm lại) với cách đếm ngay bằng dict: Big-O mỗi lần bán và cả ca thống kê.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>ban_hang.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 4 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session14_TH02</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-02">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-02</a> rồi chép các tệp vào kho: <code>ban_hang.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

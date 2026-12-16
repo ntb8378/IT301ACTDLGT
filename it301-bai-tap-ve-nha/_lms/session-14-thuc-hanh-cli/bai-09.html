@@ -1,0 +1,42 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Chuyên viên VPBank chờ báo cáo giao dịch cuối ngày" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-14-thuc-hanh-cli/bai-09/minh_hoa.png" /></p>
+<p><em>Chuyên viên VPBank chờ báo cáo giao dịch cuối ngày</em></p>
+<p>Bộ phận phòng chống rửa tiền của <strong>VPBank</strong> cần mỗi cuối ngày một báo cáo: <strong>khách có từ k giao dịch hợp lệ trở lên</strong> (số tiền lớn hơn 0), kèm số giao dịch và tổng tiền, theo thứ tự khách xuất hiện lần đầu. Mã khách trong dữ liệu có thể viết thường hoặc có khoảng trắng; giao dịch lỗi (số tiền 0 hoặc âm) không được tính nhưng khách vẫn giữ vị trí theo lần xuất hiện đầu.</p>
+<p>Hàm <code>report_slow</code> (có sẵn) cho kết quả đúng và đã được bộ phận kiểm toán duyệt, nhưng với vài trăm nghìn giao dịch mỗi ngày nó chạy nhiều giờ. Nhiệm vụ: viết <code>report_fast</code> cho <strong>đúng y hệt</strong> kết quả và thông báo lỗi của bản cũ, chỉ trong một lượt qua dữ liệu (Session 13: dict đếm, <code>setdefault</code>).</p>
+<p>Bạn xây dựng module <strong>"VPBank Frequent Customer Report CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><code>make_transactions()</code>, <code>report_slow</code>, <code>workload</code> có sẵn. Ngưỡng <code>k</code> là số nguyên từ 1; sai báo <code>Ngưỡng phải là số nguyên từ 1 trở lên</code>.</p>
+<p><strong>Chức năng 1 — Xem số giao dịch.</strong> <strong>Chức năng 2 — Thêm giao dịch</strong> (mã <code>KH</code> và 2 đến 6 chữ số, không phân biệt hoa thường; số tiền nguyên dương). <strong>Chức năng 3 — Báo cáo</strong> bằng bản mới: mỗi khách một dòng <code>&lt;mã&gt;: &lt;số&gt; giao dịch, &lt;tiền&gt;đ</code>, hoặc <code>Không có khách nào đạt ngưỡng.</code> <strong>Chức năng 4 — Đo</strong> bản cũ và bản mới với n = 2.000, 4.000, 8.000. <strong>Chức năng 5 — Thoát.</strong></p>
+<p>Thông báo lỗi khác: <code>Mã khách phải là KH và 2 đến 6 chữ số</code>, <code>Số tiền phải là số nguyên dương</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== VPBANK - BÁO CÁO GIAO DỊCH =====&#10;1. Xem số giao dịch&#10;2. Thêm giao dịch&#10;3. Báo cáo khách giao dịch nhiều lần&#10;4. Đo bản cũ và bản mới&#10;5. Thoát&#10;Chọn chức năng (1-5): 1&#10;Đang có 10 giao dịch.&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 3&#10;Ngưỡng số giao dịch: 2&#10;KH01: 3 giao dịch, 1.000.000đ&#10;KH02: 3 giao dịch, 270.000đ&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 3&#10;Ngưỡng số giao dịch: 0&#10;Lỗi: Ngưỡng phải là số nguyên từ 1 trở lên&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã khách: kh03&#10;Số tiền: 100000&#10;Đã thêm giao dịch của KH03.&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<p>Chức năng 4 in dạng sau (máy soạn đề, Python 3.13):</p>
+<pre><code>n | bản cũ (ms) | bản mới (ms)&#10;2000 | 65.1 | 0.43&#10;4000 | 256.8 | 1.0&#10;8000 | 1077.5 | 1.55&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Khớp bản cũ.</strong> Cùng kết quả trên dữ liệu mẫu và trên 300 bộ ngẫu nhiên (có mã viết khác kiểu, số tiền âm, 0).</p>
+<p><strong>Bẫy 2 — Giao dịch lỗi đứng đầu.</strong> <code>KH03</code> có giao dịch đầu bằng 0: vẫn giữ vị trí thứ ba trong báo cáo khi đạt ngưỡng.</p>
+<p><strong>Bẫy 3 — Ngưỡng sai.</strong> 0, âm, số thực, chuỗi: cùng thông báo với bản cũ.</p>
+<p><strong>Bẫy 4 — Ràng buộc bản mới.</strong> Không gọi <code>report_slow</code>, không duyệt lại dữ liệu cho từng khách.</p>
+<p><strong>Bẫy 5 — Ngày lớn.</strong> 400.000 giao dịch của 100.000 khách trong 2 giây.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Phân tích <code>report_slow</code>: số phép so sánh theo n giao dịch và m khách (hai chỗ duyệt), Big-O; vì sao <code>code not in customers</code> cũng tốn kém.</li>
+<li>Thiết kế <code>report_fast</code> (cấu trúc phụ sau mỗi giao dịch mẫu), Big-O; bảng số đo chức năng 4 trên máy bạn.</li>
+</ul>
+<ul>
+<li>Tìm hiểu <code>collections.Counter</code> (<code>most_common</code>) và <code>collections.defaultdict</code> (Session 13 chỉ nhắc tên).</li>
+<li>Tạo <code>nghien_cuu.py</code>: viết lại <code>report_fast</code> bằng <code>defaultdict</code>, đếm bằng <code>Counter</code>, kiểm tra kết quả bằng nhau, đo thời gian ba cách với 400.000 giao dịch, in 3 khách nhiều giao dịch nhất.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>bao_cao_giao_dich.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 5 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session14_TH09</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-09">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-09</a> rồi chép các tệp vào kho: <code>bao_cao_giao_dich.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

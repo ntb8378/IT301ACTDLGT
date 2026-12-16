@@ -79,12 +79,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu quy định kế toán Việt Nam về phương pháp tính giá trị hàng xuất kho: Chuẩn mực kế toán số 02 (VAS 02, Hàng tồn kho) và Thông tư 200/2014/TT-BTC. Những phương pháp nào được dùng? LIFO còn được phép không, từ văn bản nào? Chuẩn mực quốc tế IAS 2 nói gì về LIFO?
 - Tạo `nghien_cuu.py`: dùng `StockLedger` của bạn cho 12 tháng, mỗi tháng nhập 100 sản phẩm giá tăng 5.000đ so với tháng trước và bán 80 sản phẩm giá 180.000đ. In giá vốn, lợi nhuận gộp, giá trị tồn của FIFO và LIFO. Dựa trên số liệu, giải thích vì sao khi giá tăng, LIFO làm báo cáo lợi nhuận và giá trị tồn kho kém phản ánh thực tế.
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session09_Ex18`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-09-stack-queue-deque/bai-18 rồi chép các tệp vào kho: `gia_von.py`, `test_gia_von.py`, `PHAN_TICH.md`.
 3. Viết mã trong `gia_von.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

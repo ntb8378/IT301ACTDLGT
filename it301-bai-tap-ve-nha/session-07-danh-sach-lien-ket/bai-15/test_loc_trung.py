@@ -1,4 +1,3 @@
-"""Ba test mà trợ lý AI gửi kèm đoạn mã. Cả ba đều xanh với mã do AI viết."""
 from loc_trung import Playlist, remove_duplicates
 
 

@@ -1,0 +1,51 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Trước khi chọn hàm băm cho sổ xe, nhóm nền tảng đo xem hàm nào rải hàng chục nghìn biển số đều nhất." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-19/minh_hoa.png" /></p>
+<p><em>Trước khi chọn hàm băm cho sổ xe, nhóm nền tảng đo xem hàm nào rải hàng chục nghìn biển số đều nhất.</em></p>
+<p>Các bãi xe của Xanh SM ghi nhận xe ra vào bằng <strong>biển số</strong>. Nhóm nền tảng đang thiết kế sổ xe tra theo biển số, cài bằng bảng băm chaining, và cần trả lời một câu hỏi trước khi chọn hàm băm: <strong>hàm băm nào rải biển số đều nhất</strong> trên dữ liệu thật?</p>
+<p>Biển số ở đây viết liền, ví dụ <code>29A12345</code>: hai chữ số mã tỉnh, một chữ cái sê-ri, năm chữ số. Biển số đọc từ camera có thể có chữ thường hoặc khoảng trắng, nên khóa phải được chuẩn hóa (bỏ khoảng trắng hai đầu, chữ in hoa) trước khi băm.</p>
+<p>Ba hàm băm ứng viên có sẵn trong tệp: <code>hash_sum</code> (cộng mã ký tự), <code>hash_31</code> (hàm của bài học), <code>hash_prefix</code> (chỉ băm 3 ký tự đầu, vì một kỹ sư đề xuất "biển cùng tỉnh, cùng sê-ri nên nằm gần nhau"). Bạn viết một bảng băm nhận <strong>hàm băm làm tham số</strong>, và công cụ thống kê để so sánh ba hàm trên cùng dữ liệu.</p>
+<p>Chỉ số "so sánh trung bình" đo chi phí tra một khóa <strong>có trong bảng</strong>: khóa đứng thứ i trong ô của nó cần i phép so sánh; lấy tổng của mọi khóa chia số khóa. Bảng lý tưởng có chỉ số gần 1.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>ChainedTable(capacity, hash_func)</code></strong>: <code>capacity</code> nhỏ hơn 1 báo <code>ValueError("Số ô phải từ 1 trở lên")</code>; chỉ số ô của khóa là <code>hash_func(khóa) % capacity</code>.</p>
+<p><strong>2.2. <code>put(key, value)</code>, <code>get(key, default=None)</code></strong>: như bài học (cập nhật không tăng số cặp), khóa được chuẩn hóa.</p>
+<p><strong>2.3. <code>stats()</code></strong>: tuple <code>(số cặp, số ô đang dùng, ô dài nhất, so sánh trung bình)</code>, trung bình làm tròn 2 chữ số; bảng rỗng là <code>(0, 0, 0, 0)</code>.</p>
+<p><strong>2.4. <code>compare_lines(keys, capacity)</code></strong>: mỗi hàm băm có sẵn một dòng, theo thứ tự <code>hash_sum</code>, <code>hash_31</code>, <code>hash_prefix</code>:</p>
+<pre><code>hash_31: 4000 xe, 2577/4096 ô dùng, dài nhất 4, so sánh trung bình 1.44&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Biển số trùng, viết khác kiểu.</strong> <code>29a00037</code> và <code>29A00037</code> là một xe: không tăng số cặp.</p>
+<p><strong>Bẫy 2 — Hoán vị chữ số.</strong> <code>29A12345</code>, <code>29A54321</code>, <code>29A13254</code> cùng một ô với <code>hash_sum</code> (ô dài nhất 3) nhưng nằm ở ba ô khác nhau với <code>hash_31</code> trên bảng 256 ô.</p>
+<p><strong>Bẫy 3 — Hàm băm chỉ xem một phần khóa.</strong> 500 biển cùng tỉnh, cùng sê-ri với <code>hash_prefix</code>: mọi xe vào một ô.</p>
+<p><strong>Bẫy 4 — Bảng rỗng, số ô sai.</strong> Thống kê bảng rỗng không chia cho 0; <code>capacity = 0</code> bị từ chối.</p>
+<p><strong>Bẫy 5 — 100.000 biển số.</strong> Bảng 131.072 ô với <code>hash_31</code>: xong trong 3 giây, ô dài nhất không quá 12.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python ham_bam_bien_so.py</code> (đoạn chạy thử có sẵn ở cuối tệp) phải in ra đúng:</p>
+<pre><code>hash_sum: 4000 xe, 49/4096 ô dùng, dài nhất 195, so sánh trung bình 61.69&#10;hash_31: 4000 xe, 2577/4096 ô dùng, dài nhất 4, so sánh trung bình 1.44&#10;hash_prefix: 4000 xe, 2/4096 ô dùng, dài nhất 3000, so sánh trung bình 1250.5&#10;XE1001 không có (1, 1, 1, 1.0)&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:</p>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output: với từng hàm hoặc phương thức, nêu dữ liệu đầu vào (kiểu dữ liệu) và giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế: vì sao truyền hàm băm làm tham số giúp so sánh công bằng? Tính tay chỉ số "so sánh trung bình" của một bảng 1 ô có 3 khóa.</li>
+<li>Chạy tay <code>hash_sum</code> và <code>hash_31</code> (lấy dư cho 256) với <code>29A12345</code> và <code>29A54321</code>. Với 64 ô, hai biển này có chung ô theo <code>hash_31</code> không? Điều đó nói gì về vai trò của số ô?</li>
+<li>Đọc ba dòng kết quả của kịch bản: hàm nào tốt nhất, hàm nào tệ nhất, vì sao? Đề xuất của kỹ sư về <code>hash_prefix</code> sai ở đâu?</li>
+<li>Bộ dữ liệu thử: lập bảng ít nhất 6 đầu vào phủ đủ 5 bẫy ở mục 3, mỗi dòng ghi kết quả mong đợi (tính tay trước khi chạy) và kết quả chạy thật của bài làm.</li>
+<li>Độ phức tạp: ghi Big-O thời gian và bộ nhớ phụ của từng hàm, phương thức theo kích thước dữ liệu, kèm lý do.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm, phương thức còn trống trong <code>ham_bam_bien_so.py</code>. Không đổi tên, tham số, thông báo; hàm, lớp ghi "Có sẵn" giữ nguyên; được thêm thuộc tính và hàm phụ.</li>
+<li>Không dùng <code>dict</code>, <code>set</code>, <code>hash()</code> của Python trong <code>ChainedTable</code>.</li>
+<li>Xử lý đủ 5 bẫy ở mục 3; <code>python ham_bam_bien_so.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 6 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở những chỗ quyết định độ phức tạp.</li>
+</ul>
+<ul>
+<li>Tìm hiểu "hash flooding" (tấn công làm tràn bảng băm) và lý do Python từ phiên bản 3.3 ngẫu nhiên hóa <code>hash()</code> của chuỗi (biến môi trường <code>PYTHONHASHSEED</code>, PEP 456).</li>
+<li>Tạo <code>nghien_cuu.py</code>: chứng minh <code>hash_31("AO") == hash_31("B0")</code> (chữ O và số 0); ghép 12 khối "AO"/"B0" để được 4.096 khóa khác nhau có cùng <code>hash_31</code>; đo thời gian đưa 4.096 khóa này và 4.096 khóa thường vào <code>ChainedTable(8192, hash_31)</code>, in <code>stats()</code>; so với <code>dict</code> của Python trên cùng khóa tấn công.</li>
+<li>Kết luận gửi nhóm nền tảng: sổ xe nhận biển số từ camera và từ người dùng gõ tay; có nên dùng <code>hash_31</code> cố định cho dữ liệu người ngoài gửi vào không? Ghi nguồn đã đọc.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex19</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-19">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-19</a> rồi chép các tệp vào kho: <code>ham_bam_bien_so.py</code>, <code>test_ham_bam_bien_so.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>ham_bam_bien_so.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

@@ -1,0 +1,47 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Một điện thoại, nhiều tài khoản mới: nhóm chống gian lận cần biết thiết bị nào đáng ngờ trước khi mã ưu đãi bị dùng hết." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-11/minh_hoa.png" /></p>
+<p><em>Một điện thoại, nhiều tài khoản mới: nhóm chống gian lận cần biết thiết bị nào đáng ngờ trước khi mã ưu đãi bị dùng hết.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm chống gian lận của Xanh SM.</p>
+<p>Mỗi tài khoản khách hàng mới được tặng mã giảm giá cho chuyến đầu. Nhóm chống gian lận phát hiện một số người tạo <strong>nhiều tài khoản trên cùng một điện thoại</strong> để nhận ưu đãi nhiều lần, gây thiệt hại hàng trăm triệu đồng mỗi tháng. Dữ liệu đầu vào là nhật ký đăng nhập: list các cặp <code>(mã tài khoản, mã thiết bị)</code>, theo thứ tự thời gian. Một tài khoản đăng nhập lại nhiều lần trên cùng thiết bị là bình thường và chỉ được tính <strong>một lần</strong>.</p>
+<p>Mã tài khoản dạng <code>KH...</code>, mã thiết bị dạng <code>DEV-...</code>; cả hai có thể bị ghi chữ thường hoặc có khoảng trắng do khác phiên bản ứng dụng, nên phải chuẩn hóa (bỏ khoảng trắng hai đầu, chữ in hoa) trước khi so sánh. Mã khách trong bài là mã giả định.</p>
+<p>Kết quả được dùng theo hai cách: danh sách thiết bị đáng ngờ được gửi cho nhóm chống gian lận xem xét bằng tay, còn danh sách tài khoản đáng ngờ được tạm khóa ưu đãi tự động. Vì khóa ưu đãi ảnh hưởng tới khách thật, ngưỡng <code>limit</code> do nhóm chống gian lận chọn và phải hợp lệ; một tài khoản không được bị liệt kê hai lần, và thứ tự trong kết quả phải ổn định giữa các lần chạy để hai người xem cùng một danh sách.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>shared_devices(logins, limit)</code></strong>: trả dict <code>thiết bị -&gt; list tài khoản khác nhau</code> (thứ tự tài khoản gặp lần đầu trên thiết bị đó), chỉ gồm thiết bị có <strong>ít nhất</strong> <code>limit</code> tài khoản; thứ tự thiết bị là thứ tự thiết bị xuất hiện lần đầu trong nhật ký. <code>limit</code> nhỏ hơn 2 báo:</p>
+<pre><code>ValueError: Ngưỡng phải từ 2 trở lên&#10;</code></pre>
+<p><strong>2.2. <code>suspicious_accounts(logins, limit)</code></strong>: list tài khoản trên các thiết bị đáng ngờ, mỗi tài khoản một lần, theo thứ tự xuất hiện trong kết quả của <code>shared_devices</code>.</p>
+<p><strong>2.3. <code>alert_lines(logins, limit)</code></strong>: mỗi thiết bị đáng ngờ một dòng, hoặc một dòng duy nhất khi không có:</p>
+<pre><code>Thiết bị DEV-A1: 3 tài khoản (KH001, KH003, KH004)&#10;Không có thiết bị đáng ngờ&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Đăng nhập lại.</strong> Cùng tài khoản đăng nhập nhiều lần trên cùng thiết bị chỉ tính một tài khoản (gợi ý: một cặp tài khoản, thiết bị là một khóa hashable).</p>
+<p><strong>Bẫy 2 — Viết khác kiểu.</strong> <code>dev-a1</code>, <code>DEV-A1</code> và <code>DEV-A1</code> là một thiết bị; <code>kh006</code> và <code>KH006</code> là một tài khoản.</p>
+<p><strong>Bẫy 3 — Tài khoản ở nhiều thiết bị.</strong> Một tài khoản có mặt trên hai thiết bị đáng ngờ chỉ xuất hiện một lần trong <code>suspicious_accounts</code>.</p>
+<p><strong>Bẫy 4 — Ngưỡng sai và nhật ký rỗng.</strong> <code>limit</code> là 1, 0 hoặc âm báo lỗi; nhật ký rỗng cho dict rỗng, list rỗng, dòng <code>Không có thiết bị đáng ngờ</code>.</p>
+<p><strong>Bẫy 5 — Dữ liệu lớn.</strong> 400.000 lượt đăng nhập trên 50.000 thiết bị: xong trong 3 giây.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python thiet_bi_chung.py</code> (đoạn chạy thử có sẵn ở cuối tệp) phải in ra đúng:</p>
+<pre><code>Thiết bị DEV-A1: 3 tài khoản (KH001, KH003, KH004)&#10;Thiết bị DEV-B7: 3 tài khoản (KH002, KH006, KH005)&#10;Khóa khuyến mãi (ngưỡng 2): ['KH001', 'KH003', 'KH004', 'KH002', 'KH006', 'KH005']&#10;Ngưỡng 1: Ngưỡng phải từ 2 trở lên&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ hai phần sau:</p>
+<p><strong>(1) Phân tích và thiết kế giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output: với từng hàm hoặc phương thức, nêu dữ liệu đầu vào (kiểu dữ liệu) và giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế giải pháp: dùng cấu trúc nào để biết "tài khoản này đã được tính trên thiết bị này chưa" với chi phí trung bình O(1)? Vì sao khóa là tuple mà không phải list?</li>
+<li>Chạy tay <code>shared_devices(logins, 3)</code> trên nhật ký của kịch bản: ghi các cấu trúc phụ sau mỗi lượt đăng nhập.</li>
+<li>So sánh hai cách kiểm tra đăng nhập lại: <code>account in accounts_of[device]</code> (list) và tra trên set các cặp. Với một thiết bị có m tài khoản, mỗi cách tốn bao nhiêu?</li>
+<li>Vì sao kiểm tra <code>limit</code> phải nằm ở đầu hàm?</li>
+<li>Bộ dữ liệu thử: lập bảng ít nhất 6 đầu vào phủ đủ 5 bẫy ở mục 3, mỗi dòng ghi kết quả mong đợi (tính tay trước khi chạy) và kết quả chạy thật của bài làm.</li>
+<li>Độ phức tạp: ghi Big-O thời gian và bộ nhớ phụ của từng hàm, phương thức theo kích thước dữ liệu, kèm lý do.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm, phương thức còn trống trong <code>thiet_bi_chung.py</code>. Không đổi tên, tham số, thông báo; hàm, lớp ghi "Có sẵn" giữ nguyên; được thêm thuộc tính và hàm phụ.</li>
+<li>Không dùng <code>collections</code>; được dùng <code>dict</code>, <code>set</code>, <code>list</code>, tuple; được dùng <code>setdefault</code>.</li>
+<li>Xử lý đủ 5 bẫy ở mục 3; <code>python thiet_bi_chung.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 6 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở những chỗ quyết định độ phức tạp.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex11</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-11">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-11</a> rồi chép các tệp vào kho: <code>thiet_bi_chung.py</code>, <code>test_thiet_bi_chung.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>thiet_bi_chung.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

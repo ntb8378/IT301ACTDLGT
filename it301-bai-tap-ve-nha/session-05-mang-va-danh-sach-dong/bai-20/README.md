@@ -71,12 +71,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu module `tracemalloc` (đo bộ nhớ Python cấp phát, `get_traced_memory` trả về hiện tại và đỉnh).
 - Tạo `nghien_cuu.py`: với n = 2.000, 4.000, 8.000 cuốc, đo thời gian (`timeit`) và bộ nhớ đỉnh (`tracemalloc`) của hai bản. n gấp đôi thì mỗi số đo tăng bao nhiêu lần? Đối chiếu với Big-O ở phần (1) và viết đoạn giải thích gửi nhóm sản phẩm.
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session05_Ex20`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-05-mang-va-danh-sach-dong/bai-20 rồi chép các tệp vào kho: `bao_cao_ca.py`, `test_bao_cao_ca.py`, `PHAN_TICH.md`.
 3. Viết mã trong `bao_cao_ca.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

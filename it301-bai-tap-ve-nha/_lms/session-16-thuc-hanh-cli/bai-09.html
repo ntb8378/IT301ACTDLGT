@@ -1,0 +1,39 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Chuyên viên giám sát MB Bank theo dõi bảng giao dịch lớn trong ngày" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-16-thuc-hanh-cli/bai-09/minh_hoa.png" /></p>
+<p><em>Chuyên viên giám sát MB Bank theo dõi bảng giao dịch lớn trong ngày</em></p>
+<p>Bộ phận giám sát của <strong>MB Bank</strong> theo dõi bảng <strong>giao dịch lớn trong ngày</strong>: số tiền giảm dần; cùng số tiền thì giao dịch sớm hơn trước; vẫn bằng thì mã nhỏ hơn trước. Mỗi giao dịch mới phải hiện ngay hạng của nó. Lớp <code>SlowLedger</code> (có sẵn) chạy đúng nhưng ghi vài trăm giao dịch đã mất vài giây; vào cuối tháng, bảng có hàng chục nghìn giao dịch và màn hình đứng hình.</p>
+<p>Bạn phải viết lại thành lớp <code>Ledger</code> <strong>cùng giao diện, cùng kết quả, cùng thông báo lỗi</strong> với <code>SlowLedger</code>, nhưng nhanh hơn nhiều, rồi đo để chứng minh.</p>
+<p>Bạn xây dựng module <strong>"MB Bank Large Transactions CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><code>check_tx</code>, <code>SlowLedger</code>, <code>make_ledger</code> có sẵn (đọc kỹ <code>SlowLedger</code> để biết chính xác kết quả và lỗi). Giao diện: <code>add(code, amount, time)</code> trả hạng; <code>top(k)</code> trả k giao dịch đầu bảng; <code>remove(code)</code> trả số tiền.</p>
+<p><strong>Chức năng 1 — Ghi giao dịch</strong> (<code>Đã ghi, đứng hạng &lt;k&gt;</code>). <strong>Chức năng 2 — Xem k giao dịch lớn nhất</strong> (<code>1. GD0002 | 980000000 đ | 09:16:30</code>). <strong>Chức năng 3 — Hủy giao dịch</strong> (<code>Đã hủy, số tiền &lt;tiền&gt; đ</code>). <strong>Chức năng 4 — Đo</strong> bản cũ và bản mới khi ghi n = 100, 200, 400 giao dịch. <strong>Chức năng 5 — Thoát.</strong></p>
+<p>Thông báo lỗi (in sau <code>Lỗi:</code>): đúng như <code>SlowLedger</code> và <code>check_tx</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== MB BANK - GIAO DỊCH LỚN TRONG NGÀY =====&#10;1. Ghi giao dịch&#10;2. Xem k giao dịch lớn nhất&#10;3. Hủy giao dịch&#10;4. Đo bản cũ và bản mới&#10;5. Thoát&#10;Chọn chức năng (1-5): 1&#10;Mã giao dịch: gd0005&#10;Số tiền (đồng): 150000000&#10;Giờ (HH:MM:SS): 08:59:59&#10;Đã ghi, đứng hạng 3&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 1&#10;Mã giao dịch: GD0001&#10;Số tiền (đồng): 5000&#10;Giờ (HH:MM:SS): 11:00:00&#10;Lỗi: Mã giao dịch đã có: GD0001&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 1&#10;Mã giao dịch: GD0006&#10;Số tiền (đồng): 500&#10;Giờ (HH:MM:SS): 11:00:00&#10;Lỗi: Số tiền phải là số nguyên từ 1000 đến 2000000000&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 1&#10;Mã giao dịch: GD0007&#10;Số tiền (đồng): 3000000&#10;Giờ (HH:MM:SS): 7:30:00&#10;Lỗi: Giờ phải có dạng HH:MM:SS&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<p>Chức năng 4 in dạng sau (máy soạn đề, Python 3.13.18):</p>
+<pre><code>n | bản cũ (ms) | bản mới (ms)&#10;100 | 21.9 | 0.5&#10;200 | 172.9 | 1.4&#10;400 | 1284.2 | 5.2&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Ba khóa xếp.</strong> <code>GD0005</code> (150 triệu, 08:59:59) ghi sau nhưng đứng hạng 3, trước <code>GD0001</code> cùng tiền nhưng muộn hơn.</p>
+<p><strong>Bẫy 2 — Cùng kết quả và lỗi.</strong> 150 chuỗi thao tác ngẫu nhiên (cả dữ liệu sai, mã trùng, hủy mã không có, k sai) cho đúng như <code>SlowLedger</code>.</p>
+<p><strong>Bẫy 3 — Hủy rồi ghi lại.</strong> Mã đã hủy được ghi lại; mã chưa hủy vẫn báo trùng.</p>
+<p><strong>Bẫy 4 — Dữ liệu lớn.</strong> <code>Ledger</code> ghi 5.000 giao dịch trong 3 giây (bản cũ mất hàng giờ); không dùng <code>sort()</code>, <code>sorted()</code>, không gọi lại <code>SlowLedger</code>.</p>
+<p><strong>Bẫy 5 — Nhập sai.</strong> Số tiền, giờ, k sai; menu sai.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Đọc <code>SlowLedger</code>: số phép so sánh của một lần <code>add</code> khi bảng có n giao dịch, và của n lần <code>add</code> liên tiếp. Vì sao chậm?</li>
+<li>Thiết kế <code>Ledger</code>: lưu gì, mỗi thao tác làm gì, Big-O; vì sao kết quả chắc chắn giống bản cũ (cùng thứ tự, cùng lỗi, cùng thứ tự kiểm tra lỗi).</li>
+<li>Bảng số đo chức năng 4 trên máy bạn (ghi phiên bản Python): n gấp đôi thì mỗi bản tăng mấy lần?</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>giao_dich_lon.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 4 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session16_TH09</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-09">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-09</a> rồi chép các tệp vào kho: <code>giao_dich_lon.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

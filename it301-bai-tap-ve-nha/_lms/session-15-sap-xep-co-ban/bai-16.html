@@ -1,0 +1,48 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Cùng một khách, hai giỏ hàng trên ứng dụng và trên web phải khớp từng món trước giờ thanh toán." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-16/minh_hoa.png" /></p>
+<p><em>Cùng một khách, hai giỏ hàng trên ứng dụng và trên web phải khớp từng món trước giờ thanh toán.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm giỏ hàng của Lazada.</p>
+<p>Khách có thể thêm hàng vào giỏ trên <strong>ứng dụng</strong> điện thoại và trên <strong>trang web</strong>. Hai nơi lưu giỏ riêng rồi đồng bộ với nhau; mỗi giỏ là list mã món (ví dụ <code>SKU101</code>), một món mua hai cái thì mã xuất hiện hai lần. Thứ tự trong list là thứ tự khách bấm "Thêm vào giỏ", nên <strong>thứ tự không quan trọng</strong> khi đối soát: hai giỏ khớp khi có đúng các món như nhau với <strong>đúng số lần</strong> như nhau.</p>
+<p>Trước giờ thanh toán của các đợt sale lớn, hệ thống đối soát hàng triệu cặp giỏ. Giỏ của khách sỉ có tới vài nghìn món, và vì hệ thống kho đã gom món theo mã nên phần lớn các giỏ <strong>gần như đã xếp theo mã</strong>. Đối soát sai làm khách thanh toán thiếu món đã chọn trên điện thoại, hoặc bị tính tiền một món đã xóa trên web; đối soát chậm làm hàng chờ thanh toán ùn lại đúng lúc mở sale.</p>
+<p>Nhóm cần <strong>hai giải pháp khác nhau</strong> cho việc đối soát, so sánh, rồi chọn một. Chỉ dùng kiến thức đã học trong môn đến buổi này; không dùng <code>sort()</code>, <code>sorted()</code>, <code>set</code>, <code>dict</code>, <code>count()</code>, <code>collections</code>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>same_items_v1(cart_a, cart_b)</code> và <code>same_items_v2(cart_a, cart_b)</code></strong>: <code>True</code> nếu hai giỏ có đúng các món như nhau (kể cả số lần), không xét thứ tự; ngược lại <code>False</code>. Hai hàm cho cùng kết quả trên mọi đầu vào nhưng khác nhau về cách làm; cả hai <strong>không sửa</strong> hai giỏ.</p>
+<p><strong>2.2. <code>compare_carts(cart_a, cart_b)</code></strong>: dòng kết quả, dùng giải pháp bạn chọn; kiểm tra số món trước:</p>
+<pre><code>Lệch số món: ứng dụng 5, web 4&#10;Khớp 5 món&#10;Lệch món: cần đồng bộ lại&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Khác thứ tự.</strong> <code>["SKU203", "SKU101"]</code> và <code>["SKU101", "SKU203"]</code> là khớp.</p>
+<p><strong>Bẫy 2 — Cùng các mã nhưng khác số lần.</strong> <code>["A", "A", "B"]</code> và <code>["A", "B", "B"]</code> cùng độ dài, cùng các mã khác nhau, nhưng <strong>lệch</strong>. Cách chỉ kiểm tra "mỗi món của giỏ này có trong giỏ kia" sẽ sai bẫy này.</p>
+<p><strong>Bẫy 3 — Giỏ rỗng và khác độ dài.</strong> Hai giỏ rỗng là <code>Khớp 0 món</code>; khác độ dài in đúng hai số món.</p>
+<p><strong>Bẫy 4 — Không sửa giỏ.</strong> Sau khi gọi, cả hai giỏ giữ nguyên thứ tự khách đã thêm.</p>
+<p><strong>Bẫy 5 — Giỏ sỉ gần xếp theo mã.</strong> Hai giỏ 3.000 món, gần như đã xếp theo mã (chỉ một cặp kề nhau bị đổi chỗ): <code>compare_carts</code> gọi 20 lần phải xong trong <strong>1 giây</strong>. Hãy đo để biết giải pháp nào đạt.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python doi_soat_gio.py</code> phải in ra đúng (dòng đầu in thêm kết quả của hai giải pháp để đối chiếu):</p>
+<pre><code>Khớp 5 món True True&#10;Lệch món: cần đồng bộ lại&#10;Lệch số món: ứng dụng 5, web 4&#10;Khớp 0 món&#10;Giỏ ứng dụng: ['SKU203', 'SKU101', 'SKU101', 'SKU450', 'SKU377']&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba phần sau:</p>
+<p><strong>(1) Đề xuất và phân tích nhiều giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output của ba hàm: kiểu dữ liệu đầu vào, giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Đề xuất <strong>ít nhất hai giải pháp</strong> khác nhau. Với mỗi giải pháp: mô tả ý tưởng trong 2–3 câu, minh họa trên ví dụ của kịch bản, viết giải thuật từng bước (B1, B2, …) và vẽ lưu đồ.</li>
+<li>Đếm số phép so sánh của hai giải pháp với n = 500, 1.000, 2.000 món trên hai loại giỏ: gần xếp theo mã và xáo trộn (hạt giống cố định). Đo thêm thời gian bằng <code>timeit</code>; ghi phiên bản Python và máy đo.</li>
+<li>So sánh theo bảng 5 tiêu chí: thời gian (Big-O tốt nhất và xấu nhất), bộ nhớ phụ (Big-O), kết quả đo, độ dễ đọc và dễ bảo trì, mức phù hợp với bối cảnh (giỏ gần xếp theo mã, hàng triệu lần đối soát).</li>
+<li>Chọn giải pháp cho <code>compare_carts</code> và nêu lý do dựa trên bảng so sánh. Nếu giỏ luôn xáo trộn, lựa chọn có đổi không?</li>
+</ul>
+<p><strong>(2) Chạy tay</strong></p>
+<ul>
+<li>Với mỗi giải pháp, chạy tay cặp giỏ ở dòng thứ hai của kịch bản: ghi dữ liệu trung gian (bản chép sau khi xếp, hoặc các món đã đánh dấu) và số phép so sánh tới khi có kết quả.</li>
+</ul>
+<p><strong>(3) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm trong <code>doi_soat_gio.py</code>. Không đổi tên hàm, tham số, thông báo; được thêm hàm phụ.</li>
+<li>Hai hàm <code>_v1</code>, <code>_v2</code> cho cùng kết quả nhưng khác nhau về cách làm; <code>compare_carts</code> dùng giải pháp đã chọn.</li>
+<li>Không dùng <code>sort()</code>, <code>sorted()</code>, <code>set</code>, <code>dict</code>, <code>count()</code>, <code>collections</code>.</li>
+<li>Xử lý đủ 5 bẫy; <code>python doi_soat_gio.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 8 test có sẵn (các test về giải pháp chạy trên cả hai hàm).</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích nêu ý tưởng và độ phức tạp ở đầu mỗi hàm.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex16</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-16">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-16</a> rồi chép các tệp vào kho: <code>doi_soat_gio.py</code>, <code>test_doi_soat_gio.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>doi_soat_gio.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

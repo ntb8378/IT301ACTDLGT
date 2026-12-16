@@ -1,0 +1,36 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Dược sĩ Pharmacity tìm lô thuốc sắp hết hạn để bán trước" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-16-thuc-hanh-cli/bai-02/minh_hoa.png" /></p>
+<p><em>Dược sĩ Pharmacity tìm lô thuốc sắp hết hạn để bán trước</em></p>
+<p>Ở nhà thuốc <strong>Pharmacity</strong>, mỗi loại thuốc về theo <strong>lô</strong>, mỗi lô có hạn dùng riêng. Quy định là <strong>hết hạn trước, xuất trước</strong>: lô có hạn dùng sớm nhất phải được bán trước, và cuối tháng dược sĩ phải tìm các lô đã hết hạn để hủy. Lô nhập vào cuối danh sách theo thứ tự xe hàng về, nên danh sách thường <strong>gần như đã theo hạn dùng</strong>, chỉ vài lô lệch.</p>
+<p>Bản thử nghiệm tìm lô bán trước bằng cách so ngày dạng <code>15/03/2027</code> như chuỗi, nên <code>01/12/2026</code> bị coi là trước <code>15/03/2026</code>. Đội kỹ thuật chốt định dạng <code>YYYY-MM-DD</code> và yêu cầu <strong>Insertion sort</strong> (Session 15) trên bản chép, vì danh sách gần như đã xếp.</p>
+<p>Bạn xây dựng module <strong>"Pharmacity Expiry CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Dữ liệu mẫu <code>make_lots()</code> có 4 lô <code>[mã lô, tên thuốc, hạn dùng]</code>. Mã lô viết hoa, bỏ khoảng trắng; ngày hợp lệ: dạng <code>YYYY-MM-DD</code>, năm 2020 đến 2040, tháng 01–12, ngày 01–31.</p>
+<p><strong>Chức năng 1 — Xem lô theo hạn dùng</strong> (sớm trước; cùng hạn theo mã). <strong>Chức năng 2 — Nhập lô mới.</strong> <strong>Chức năng 3 — Xuất lô hết hạn trước</strong> (lấy lô ra khỏi kho). <strong>Chức năng 4 — Lô đã hết hạn</strong> tính đến một ngày (hạn dùng <strong>trước</strong> ngày đó). <strong>Chức năng 5 — Thoát.</strong></p>
+<p>Thông báo (lỗi in sau <code>Lỗi:</code>): <code>Ngày phải có dạng YYYY-MM-DD hợp lệ</code>, <code>Mã lô không được để trống</code>, <code>Mã lô đã có: &lt;mã&gt;</code>, <code>Tên thuốc không được để trống</code>, <code>Kho trống</code>; không có lô hết hạn thì in <code>Không có lô hết hạn</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== PHARMACITY - LÔ THUỐC THEO HẠN DÙNG =====&#10;1. Xem lô theo hạn dùng&#10;2. Nhập lô mới&#10;3. Xuất lô hết hạn trước&#10;4. Lô đã hết hạn tính đến ngày&#10;5. Thoát&#10;Chọn chức năng (1-5): 1&#10;L04 | Siro ho | 2026-08-05&#10;L02 | Vitamin C | 2026-11-30&#10;L03 | Oresol | 2027-01-10&#10;L01 | Paracetamol 500mg | 2027-03-15&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã lô: l05&#10;Tên thuốc: Men tiêu hóa&#10;Hạn dùng (YYYY-MM-DD): 2026-09-01&#10;Đã nhập lô L05&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã lô: L02&#10;Tên thuốc: Vitamin C&#10;Hạn dùng (YYYY-MM-DD): 2027-05-01&#10;Lỗi: Mã lô đã có: L02&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã lô: L06&#10;Tên thuốc: Băng cá nhân&#10;Hạn dùng (YYYY-MM-DD): 2027-13-01&#10;Lỗi: Ngày phải có dạng YYYY-MM-DD hợp lệ&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Ngày sai dạng.</strong> <code>2027-1-10</code>, <code>10/01/2027</code>, tháng 13, ngày 32, năm 2019, chữ, chuỗi rỗng.</p>
+<p><strong>Bẫy 2 — Mã lô trùng, viết thường.</strong> <code>l02</code> trùng <code>L02</code>; lỗi không làm đổi kho.</p>
+<p><strong>Bẫy 3 — Cùng hạn dùng.</strong> Hai lô cùng ngày: mã nhỏ hơn đứng trước và được xuất trước.</p>
+<p><strong>Bẫy 4 — Kho trống, ranh giới ngày.</strong> Xuất khi kho trống; lô hết hạn đúng ngày kiểm tra <strong>chưa</strong> tính là hết hạn.</p>
+<p><strong>Bẫy 5 — Kho lớn gần xếp xong.</strong> 3.001 lô (3.000 lô đã theo hạn, thêm một lô lệch) xếp xong trong 1 giây; không dùng <code>sort()</code>, <code>sorted()</code>.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Vì sao chuỗi <code>YYYY-MM-DD</code> so sánh như chuỗi cũng đúng thứ tự ngày, còn <code>DD/MM/YYYY</code> thì không? Cho một ví dụ.</li>
+<li>Giải thuật Insertion sort từng bước và lưu đồ; số phép so sánh khi danh sách đã xếp, khi gần xếp xong (Bẫy 5), khi xếp ngược.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>han_dung.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 5 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session16_TH02</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-02">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-02</a> rồi chép các tệp vào kho: <code>han_dung.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

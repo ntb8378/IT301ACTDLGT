@@ -176,5 +176,4 @@ Danh sách phát đang trống.
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session07_Ex08`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-07-danh-sach-lien-ket/bai-08 rồi chép các tệp vào kho: `trinh_phat.py`, `test_trinh_phat.py`, `PHAN_TICH.md`.
 3. Điền phần phân tích vào `PHAN_TICH.md`, sửa mã trong tệp mã nguồn.
-4. Mức AI của bài: AI-0 (tự làm, không dùng AI).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

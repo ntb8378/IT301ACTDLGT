@@ -129,5 +129,4 @@ Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session05_Ex02`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-05-mang-va-danh-sach-dong/bai-02 rồi chép các tệp vào kho: `nhat_ky.py`, `test_nhat_ky.py`, `PHAN_TICH.md`.
 3. Điền phần phân tích vào `PHAN_TICH.md`, sửa mã trong `nhat_ky.py`.
-4. Mức AI của bài: AI-0 (tự làm, không dùng AI).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

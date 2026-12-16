@@ -1,0 +1,49 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Người bán tải lên cả lô hàng; công cụ phải chỉ ra những giá bị chép trùng trước khi đăng." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-14/minh_hoa.png" /></p>
+<p><em>Người bán tải lên cả lô hàng; công cụ phải chỉ ra những giá bị chép trùng trước khi đăng.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm công cụ người bán của Lazada.</p>
+<p>Người bán thường đăng hàng theo <strong>lô</strong>: tải lên một tệp nhiều món, mỗi dòng một giá (nghìn đồng). Khi một giá xuất hiện nhiều lần trong lô, rất có thể người bán đã chép nhầm một dòng; công cụ phải báo các giá bị trùng để người bán kiểm tra lại trước khi đăng. Phần lớn lô hàng được xuất từ phần mềm bán hàng của shop nên <strong>đã xếp theo giá</strong>; một số lô được nhập tay nên lộn xộn.</p>
+<p>Công cụ chạy ngay trên trình tải lên: người bán bấm "Kiểm tra lô" và chờ kết quả, nên báo cáo phải có gần như tức thì, kể cả với lô vài nghìn món. Báo sót một giá trùng thì khách có thể thấy hai món giống hệt nhau với hai mã khác nhau; báo thừa thì người bán mất thời gian rà lại cả lô.</p>
+<p>Ví dụ lô <code>[149, 99, 259, 99, 389, 149, 75, 99, 459]</code>: giá 99 xuất hiện ba lần, 149 hai lần; báo cáo là <code>Giá bị trùng: 99, 149</code> (tăng dần, mỗi giá một lần).</p>
+<p>Nhóm cần <strong>hai giải pháp khác nhau</strong>, so sánh, rồi chọn một giải pháp cho báo cáo. Chỉ dùng kiến thức đã học trong môn đến buổi này; không dùng <code>sort()</code>, <code>sorted()</code>, <code>set</code>, <code>dict</code>, <code>count()</code>, <code>collections</code>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>duplicated_prices_v1(prices)</code> và <code>duplicated_prices_v2(prices)</code></strong>: trả về list <strong>tăng dần</strong> các giá xuất hiện từ 2 lần trở lên, mỗi giá <strong>một lần</strong>. Hai hàm cho cùng kết quả trên mọi đầu vào nhưng khác nhau về cách làm; cả hai <strong>không sửa</strong> <code>prices</code>.</p>
+<p><strong>2.2. <code>report(prices)</code></strong>: dòng báo cáo dùng giải pháp bạn chọn:</p>
+<pre><code>Giá bị trùng: 99, 149&#10;Không có giá trùng&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Trùng nhiều lần.</strong> Giá 99 xuất hiện ba lần chỉ được báo <strong>một</strong> lần; <code>[7, 7, 7, 7]</code> cho <code>[7]</code>.</p>
+<p><strong>Bẫy 2 — Không có trùng.</strong> Lô rỗng, lô một món, lô không có giá trùng: <code>[]</code> và <code>Không có giá trùng</code>.</p>
+<p><strong>Bẫy 3 — Thứ tự kết quả.</strong> Kết quả luôn tăng dần, dù giá trùng xuất hiện theo thứ tự nào trong lô: lô <code>[149, 99, 149, 99]</code> và lô <code>[99, 149, 99, 149]</code> đều cho <code>[99, 149]</code>.</p>
+<p><strong>Bẫy 4 — Không sửa lô.</strong> Sau khi gọi, lô giữ nguyên thứ tự (người bán còn sửa tiếp trên lô này).</p>
+<p><strong>Bẫy 5 — Lô lớn đã xếp.</strong> Lô 2.001 món đã xếp theo giá (chỉ trùng ở cuối), <code>report</code> gọi 50 lần phải xong trong <strong>1 giây</strong>. Hãy đo để biết giải pháp nào đạt, và vì sao loại dữ liệu ảnh hưởng tới lựa chọn.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python gia_trung.py</code> phải in ra đúng (dòng đầu in thêm kết quả của hai giải pháp để đối chiếu):</p>
+<pre><code>Giá bị trùng: 99, 149 | [99, 149] [99, 149]&#10;Không có giá trùng&#10;Không có giá trùng&#10;Lô gốc: [149, 99, 259, 99, 389, 149, 75, 99, 459]&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba phần sau:</p>
+<p><strong>(1) Đề xuất và phân tích nhiều giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output của ba hàm: kiểu dữ liệu đầu vào, giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Đề xuất <strong>ít nhất hai giải pháp</strong> khác nhau. Với mỗi giải pháp: mô tả ý tưởng trong 2–3 câu, minh họa trên ví dụ ở mục 1, viết giải thuật từng bước (B1, B2, …) và vẽ lưu đồ.</li>
+<li>Đếm số phép so sánh của hai giải pháp trên ba loại lô: đã xếp, xáo trộn, xếp ngược, với n = 500, 1.000, 2.000 (hạt giống cố định). Đo thêm thời gian bằng <code>timeit</code>; ghi phiên bản Python và máy đo. Khi n gấp đôi, số đếm gấp mấy lần?</li>
+<li>So sánh theo bảng 5 tiêu chí: thời gian (Big-O, tốt nhất và xấu nhất), bộ nhớ phụ (Big-O), kết quả đo, độ dễ đọc và dễ bảo trì, mức phù hợp với bối cảnh (phần lớn lô đã xếp).</li>
+<li>Chọn giải pháp cho <code>report</code> và nêu lý do dựa trên bảng so sánh. Lựa chọn không có lý do không được tính điểm.</li>
+</ul>
+<p><strong>(2) Chạy tay</strong></p>
+<ul>
+<li>Với mỗi giải pháp, chạy tay ví dụ ở mục 1: ghi dữ liệu trung gian (list kết quả, hoặc bản chép sau khi xếp) và số phép so sánh.</li>
+</ul>
+<p><strong>(3) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm trong <code>gia_trung.py</code>. Không đổi tên hàm, tham số, thông báo.</li>
+<li>Hai hàm <code>_v1</code>, <code>_v2</code> cho cùng kết quả nhưng khác nhau về cách làm; <code>report</code> dùng giải pháp đã chọn.</li>
+<li>Không dùng <code>sort()</code>, <code>sorted()</code>, <code>set</code>, <code>dict</code>, <code>count()</code>, <code>collections</code>.</li>
+<li>Xử lý đủ 5 bẫy; <code>python gia_trung.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 8 test có sẵn (các test về giải pháp chạy trên cả hai hàm).</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích nêu ý tưởng và độ phức tạp ở đầu mỗi hàm.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex14</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-14">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-14</a> rồi chép các tệp vào kho: <code>gia_trung.py</code>, <code>test_gia_trung.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>gia_trung.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

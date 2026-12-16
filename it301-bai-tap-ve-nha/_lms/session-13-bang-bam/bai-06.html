@@ -1,0 +1,61 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Mã khuyến mãi hiện sai thứ tự, trùng lặp và có mã rỗng trên ứng dụng của khách." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-06/minh_hoa.png" /></p>
+<p><em>Mã khuyến mãi hiện sai thứ tự, trùng lặp và có mã rỗng trên ứng dụng của khách.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm marketing công nghệ của Xanh SM.</p>
+<p>Trước mỗi đợt khuyến mãi (Tết, mùa thi, khai trương thành phố mới), các phòng ban gửi <strong>danh sách mã khuyến mãi</strong> bằng bảng tính. Danh sách nhập tay nên bẩn: có mã viết thường, có khoảng trắng thừa, có ô trống, có mã bị nhập hai lần. Trước khi nạp lên hệ thống, mã phải được làm sạch theo đặc tả:</p>
+<ul>
+<li><code>clean_codes(codes)</code>: với từng mã, bỏ khoảng trắng hai đầu và đổi sang <strong>chữ in hoa</strong>; bỏ mã rỗng; bỏ mã trùng (<code>giam20</code> và <code>GIAM20</code> là một mã). Kết quả <strong>giữ thứ tự xuất hiện lần đầu</strong>, vì thứ tự này là thứ tự hiển thị mã trên ứng dụng của khách.</li>
+<li><code>new_codes(existing, incoming)</code>: các mã của đợt mới (đã làm sạch) chưa có trong hệ thống (đã làm sạch), giữ thứ tự của đợt mới. Nhóm dùng hàm này để chỉ nạp mã thật sự mới, tránh ghi đè số lượt dùng của mã cũ.</li>
+<li>Đợt lớn có hàng chục nghìn mã ở mỗi bên và phải xử lý xong trong vài giây.</li>
+</ul>
+<p>Ví dụ: đợt <code>["XANH50", " xanhtet ", "GIAM20", "", "XANH50", "Giam20 ", "SANBAY", "   "]</code> sau khi làm sạch là <code>['XANH50', 'XANHTET', 'GIAM20', 'SANBAY']</code>.</p>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): làm sạch đợt ví dụ; tìm mã mới khi hệ thống đã có <code>GIAM20</code>, <code>sanbay</code>; cuối cùng chạy đợt lớn 60.000 mã cũ và 60.000 mã mới (một nửa trùng).</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Sau khi làm sạch: ['XANH50', 'XANHTET', 'GIAM20', 'SANBAY']&#10;Mã mới: ['DEMMUA', 'MUAXUAN']&#10;Đợt lớn: 30000 mã mới&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Các phòng ban phản ánh:</p>
+<ul>
+<li>Mỗi lần chạy, thứ tự mã trên ứng dụng lại khác; có lần mã chính của đợt (<code>XANH50</code>) bị đẩy xuống cuối.</li>
+<li>Mã <code>GIAM20</code> và <code>Giam20</code> cùng xuất hiện, khách dùng được hai lần một ưu đãi.</li>
+<li>Có một "mã" rỗng hiện trên ứng dụng.</li>
+<li>Nạp đợt lớn mất hàng chục phút.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 04 và Lesson 01):</p>
+<ul>
+<li>set <strong>không giữ thứ tự</strong> phần tử. Thứ tự in ra của <code>list(set(...))</code> có thể đổi giữa các lần chạy. Loại trùng mà vẫn giữ thứ tự: duyệt list, dùng một set "đã gặp" để kiểm tra, và một list kết quả để giữ thứ tự.</li>
+<li><code>x in list</code> là O(n); <code>x in set</code> trung bình O(1). Muốn tra nhiều lần thì đổi list sang set <strong>một lần</strong>, trước vòng lặp.</li>
+<li>Hai chuỗi khác hoa thường là hai khóa khác nhau của set: phải chuẩn hóa trước.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>ma_khuyen_mai.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>def clean_codes(codes):&#10;    # Danh sách mã sau khi làm sạch: bỏ khoảng trắng hai đầu, đổi in hoa, bỏ mã rỗng,&#10;    # bỏ mã trùng (không phân biệt hoa thường); giữ thứ tự xuất hiện lần đầu.&#10;    return list(set(code.strip() for code in codes))&#10;&#10;&#10;def new_codes(existing, incoming):&#10;    # Các mã của incoming (đã làm sạch) chưa có trong existing (đã làm sạch), giữ thứ tự của incoming.&#10;    old = clean_codes(existing)&#10;    return [code for code in clean_codes(incoming) if code not in old]&#10;&#10;&#10;batch = [&quot;XANH50&quot;, &quot; xanhtet &quot;, &quot;GIAM20&quot;, &quot;&quot;, &quot;XANH50&quot;, &quot;Giam20 &quot;, &quot;SANBAY&quot;, &quot;   &quot;]&#10;print(&quot;Sau khi làm sạch:&quot;, clean_codes(batch))&#10;print(&quot;Mã mới:&quot;, new_codes([&quot;GIAM20&quot;, &quot;sanbay&quot;], [&quot;SANBAY&quot;, &quot;DEMMUA&quot;, &quot;giam20&quot;, &quot;DEMMUA&quot;, &quot;MUAXUAN&quot;]))&#10;old = [&quot;M%06d&quot; % i for i in range(60000)]&#10;incoming = [&quot;M%06d&quot; % i for i in range(30000, 90000)]&#10;print(&quot;Đợt lớn:&quot;, len(new_codes(old, incoming)), &quot;mã mới&quot;)&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Sau khi làm sạch: ['', 'GIAM20', 'XANH50', 'SANBAY', 'Giam20', 'xanhtet']&#10;Mã mới: ['MUAXUAN', 'DEMMUA', 'SANBAY', 'giam20']&#10;(chương trình đứng yên, không in thêm gì; phải bấm Ctrl + C để dừng)&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: thứ tự mã bị xáo trộn (và đổi sau mỗi lần chạy, vì thứ tự của set phụ thuộc số băm của chuỗi), còn mã rỗng, <code>GIAM20</code> và <code>Giam20</code> cùng có mặt, và đợt lớn không xong sau vài giây (chương trình vẫn đang chạy, rất chậm). Thứ tự trên máy của bạn có thể khác thứ tự ở trên.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy <code>python ma_khuyen_mai.py</code> ba lần với mã hiện tại. Thứ tự mã có giống nhau giữa các lần không? Giải thích bằng kiến thức Lesson 01 về <code>hash()</code> của chuỗi.</li>
+<li>Chạy tay <code>clean_codes</code> của mã hiện tại trên đợt ví dụ: ghi tập hợp kết quả. Những mã nào còn sai đặc tả và vì sao?</li>
+<li>Thiết kế lại <code>clean_codes</code> bằng một set "đã gặp" và một list kết quả. Chạy tay trên đợt ví dụ: ghi set và list sau mỗi mã.</li>
+<li>Trong <code>new_codes</code> của mã hiện tại, <code>code not in old</code> tốn bao nhiêu bước với <code>old</code> có m mã? Cả hàm tốn bao nhiêu với n mã mới (Big-O)? Viết lại để cả hàm là O(n + m) trung bình.</li>
+<li>Đo thời gian <code>new_codes</code> trước và sau khi sửa với m = n = 5.000, 10.000, 20.000. Khi kích thước gấp đôi, thời gian tăng khoảng mấy lần?</li>
+<li>Vì sao không thể giữ thứ tự bằng cách sắp xếp kết quả của set theo bảng chữ cái?</li>
+<li>Ghi năm bộ dữ liệu thử: đợt rỗng; đợt chỉ có mã rỗng và khoảng trắng; cùng một mã viết ba kiểu; mã mới trùng với mã cũ khác hoa thường; đợt không có mã mới. Kèm kết quả mong đợi.</li>
+<li>Bộ nhớ phụ của <code>clean_codes</code> và <code>new_codes</code> sau khi sửa là bao nhiêu?</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>clean_codes</code> và <code>new_codes</code> trong <code>ma_khuyen_mai.py</code>. Không đổi tên hàm, tham số.</li>
+<li>Đợt 60.000 mã cũ, 60.000 mã mới phải xong trong 2 giây.</li>
+<li>Chạy <code>python ma_khuyen_mai.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex06</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-06">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-06</a> rồi chép các tệp vào kho: <code>ma_khuyen_mai.py</code>, <code>test_ma_khuyen_mai.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>ma_khuyen_mai.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

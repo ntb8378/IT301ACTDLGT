@@ -81,12 +81,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu `sys.getrecursionlimit()` và `sys.setrecursionlimit()`: giới hạn này bảo vệ chương trình khỏi điều gì; tăng giới hạn quá cao có thể gây hậu quả gì mà `RecursionError` không báo trước.
 - Tạo `nghien_cuu.py`: tìm độ sâu đệ quy lớn nhất chạy được với giới hạn mặc định, rồi với giới hạn 5.000; ghi phiên bản Python. Nếu sau này nhóm nâng giới hạn kế hoạch lên 5.000 tháng, bạn đề xuất sửa `savings_schedule` thế nào?
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session03_Ex18`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-03-de-quy/bai-18 rồi chép các tệp vào kho: `ke_hoach.py`, `kiem_tra.py`, `PHAN_TICH.md`.
 3. Viết mã trong `ke_hoach.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

@@ -1,0 +1,142 @@
+[
+ {
+  "n": 1,
+  "t": "Bài 1: Lỗi hàm băm trong danh bạ tài xế của Xanh SM",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 9056
+ },
+ {
+  "n": 2,
+  "t": "Bài 2: Lỗi cập nhật trạng thái xe trên màn hình điều phối Xanh SM",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 8968
+ },
+ {
+  "n": 3,
+  "t": "Bài 3: Lỗi tra cước chuyến đi cho tổng đài Xanh SM",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 8617
+ },
+ {
+  "n": 4,
+  "t": "Bài 4: Lỗi tự mở rộng bảng tài xế của Xanh SM",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 8755
+ },
+ {
+  "n": 5,
+  "t": "Bài 5: Lỗi đếm chuyến tính thưởng tài xế Xanh SM",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 7816
+ },
+ {
+  "n": 6,
+  "t": "Bài 6: Lỗi làm sạch mã khuyến mãi trước đợt ưu đãi của Xanh SM",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 7425
+ },
+ {
+  "n": 7,
+  "t": "Bài 7: Lỗi gom chuyến theo quận trên bảng điều phối Xanh SM",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 8163
+ },
+ {
+  "n": 8,
+  "t": "Bài 8: Lỗi bộ nhớ đệm báo giá cước của Xanh SM",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 8840
+ },
+ {
+  "n": 9,
+  "t": "Bài 9: Sổ tài xế Xanh SM trên bảng băm tự cài",
+  "l": "Khá",
+  "h2": 5,
+  "len": 6967
+ },
+ {
+  "n": 10,
+  "t": "Bài 10: Đối soát chuyến đi và thanh toán cuối ngày của Xanh SM",
+  "l": "Khá",
+  "h2": 5,
+  "len": 6357
+ },
+ {
+  "n": 11,
+  "t": "Bài 11: Phát hiện nhiều tài khoản trên một thiết bị cho Xanh SM",
+  "l": "Khá",
+  "h2": 5,
+  "len": 6545
+ },
+ {
+  "n": 12,
+  "t": "Bài 12: Giới hạn lượt dùng mã khuyến mãi đợt Tết của Xanh SM",
+  "l": "Khá",
+  "h2": 5,
+  "len": 6166
+ },
+ {
+  "n": 13,
+  "t": "Bài 13: Phát hiện yêu cầu đặt xe bị gửi lặp trên Xanh SM",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 6465
+ },
+ {
+  "n": 14,
+  "t": "Bài 14: Ghép chuyến đi chung cùng tuyến cho Xanh SM",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 6316
+ },
+ {
+  "n": 15,
+  "t": "Bài 15: Phản biện mã: bảng số xe theo khu vực của Xanh SM",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 7526
+ },
+ {
+  "n": 16,
+  "t": "Bài 16: Điểm đánh giá trung bình và cảnh báo tài xế của Xanh SM",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 6387
+ },
+ {
+  "n": 17,
+  "t": "Bài 17: Bộ nhớ đệm báo giá có giới hạn kích thước cho Xanh SM",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 6922
+ },
+ {
+  "n": 18,
+  "t": "Bài 18: Chặn yêu cầu đặt xe dồn dập trên máy chủ Xanh SM",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 6911
+ },
+ {
+  "n": 19,
+  "t": "Bài 19: Chọn hàm băm cho sổ xe theo biển số của bãi xe Xanh SM",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 7182
+ },
+ {
+  "n": 20,
+  "t": "Bài 20: Tra xe theo biển số đọc nhầm ở cổng bãi xe Xanh SM",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 7638
+ }
+]

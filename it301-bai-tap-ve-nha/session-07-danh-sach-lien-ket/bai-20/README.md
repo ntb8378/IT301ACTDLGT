@@ -146,12 +146,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Nhật ký của bạn hoạt động như một **ngăn xếp** (stack, Session 09 sẽ học). Tìm hiểu trước: stack là gì, push và pop, vì sao hoàn tác dùng stack; nhật ký của bạn khác stack thuần túy ở điểm nào?
 - Tìm hiểu cách các ứng dụng làm nút **"Làm lại"** (redo), rồi thiết kế nút đó cho lớp của bạn: cần thêm cấu trúc gì, `undo` phải sửa gì, chuyện gì xảy ra với các thao tác "làm lại" khi có thao tác mới? Viết mã giả của `redo`. Cài vào `hoan_tac.py` là điểm cộng.
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session07_Ex20`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-07-danh-sach-lien-ket/bai-20 rồi chép các tệp vào kho: `hoan_tac.py`, `test_hoan_tac.py`, `PHAN_TICH.md`.
 3. Viết mã trong `hoan_tac.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

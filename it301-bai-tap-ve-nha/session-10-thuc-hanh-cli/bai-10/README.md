@@ -86,7 +86,6 @@ k | bản cũ (ms) | bản mới (ms)
 - Phân tích `peaks_slow`: số phần tử bị chép và bị so sánh theo n và k; Big-O; vì sao k càng lớn càng chậm.
 - Thiết kế `peaks_fast` (chạy tay trên 15 phút mẫu, k = 5: nội dung cấu trúc phụ sau mỗi phút); Big-O; bảng số đo chức năng 4 trên máy bạn.
 
-**(3) Nghiên cứu mở rộng (mục cuối `PHAN_TICH.md`, được hỏi AI, phải ghi nguồn)**
 
 - Vì sao tổng số lần thêm, bỏ trong cấu trúc phụ của bạn không vượt quá 2n dù có vòng lặp lồng nhau (phân tích khấu hao); `collections.deque` lưu phần tử thế nào bên trong (khối cố định).
 - Tạo `nghien_cuu.py`: đếm tổng số lần thêm, bỏ khi chạy trên 100.000 phút với k = 50 và k = 5.000, so với 2n; in `sys.getsizeof` của deque có 0, 1, 64, 65, 128 phần tử và nhận xét.
@@ -100,5 +99,4 @@ k | bản cũ (ms) | bản mới (ms)
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session10_TH10`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-10-thuc-hanh-cli/bai-10 rồi chép các tệp vào kho: `gia_cuoc.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`, `nghien_cuu.py (tự tạo)`.
-2. Mức AI: AI-0 cho phân tích và mã; AI-1 cho nghiên cứu mở rộng (ghi nguồn, tự kiểm chứng).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

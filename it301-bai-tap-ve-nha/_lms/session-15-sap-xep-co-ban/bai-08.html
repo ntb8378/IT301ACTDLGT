@@ -1,0 +1,62 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Hệ thống phải nhìn list giá rồi chọn cách xếp; bộ chọn đang làm sập trang và gợi ý sai." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-08/minh_hoa.png" /></p>
+<p><em>Hệ thống phải nhìn list giá rồi chọn cách xếp; bộ chọn đang làm sập trang và gợi ý sai.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm hạ tầng tìm kiếm của Lazada.</p>
+<p>Lesson 04 cho thấy loại dữ liệu quyết định thuật toán nên dùng: list <strong>đã xếp</strong> thì không cần làm gì; <strong>gần xếp xong</strong> thì Insertion sort chỉ tốn cỡ n phép so sánh; <strong>xếp ngược</strong> thì chỉ cần đảo list; <strong>xáo trộn</strong> thì dùng <code>sorted()</code> của Python. Trước mỗi lần xếp list giá của một trang, hệ thống gọi hai hàm để chọn cách xếp:</p>
+<ul>
+<li><code>count_out_of_order(prices)</code>: đếm số <strong>cặp kề nhau sai thứ tự</strong>, tức các vị trí <code>k</code> mà <code>prices[k] &gt; prices[k + 1]</code>. Giá <strong>bằng nhau</strong> là đúng thứ tự, không tính. List n phần tử có n − 1 cặp kề nhau.</li>
+<li><code>choose_algorithm(prices)</code>: trả về một trong bốn chuỗi, xét <strong>theo đúng thứ tự</strong> sau:</li>
+<li>0 cặp lệch: <code>Đã xếp: không cần xếp</code> (list rỗng và list một phần tử cũng thuộc loại này);</li>
+<li>mọi cặp đều lệch (n − 1 cặp): <code>Xếp ngược: đảo list</code>;</li>
+<li>1 hoặc 2 cặp lệch: <code>Gần xếp xong: Insertion sort</code>;</li>
+<li>còn lại: <code>Xáo trộn: sorted()</code>.</li>
+</ul>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): sáu list giá: đã xếp có giá trùng; gần xếp xong; xếp ngược; xáo trộn; một phần tử; rỗng. In số cặp lệch và gợi ý của từng list.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>[75, 99, 99, 129, 149] -&gt; 0 | Đã xếp: không cần xếp&#10;[75, 129, 99, 149, 199] -&gt; 1 | Gần xếp xong: Insertion sort&#10;[459, 389, 259, 149, 99] -&gt; 4 | Xếp ngược: đảo list&#10;[259, 99, 389, 149, 459, 129] -&gt; 3 | Xáo trộn: sorted()&#10;[120] -&gt; 0 | Đã xếp: không cần xếp&#10;[] -&gt; 0 | Đã xếp: không cần xếp&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Nhóm hạ tầng phản ánh:</p>
+<ul>
+<li>Trang tìm kiếm báo lỗi và tắt ngay ở list đầu tiên, nên chưa ai thấy gợi ý nào.</li>
+<li>Bản thử nghiệm trước (đã "vá" lỗi tắt trang bằng cách bỏ qua list có lỗi) cho thấy list đã xếp nhưng có hai món cùng giá bị coi là "gần xếp xong" và bị xếp lại vô ích.</li>
+<li>Shop chỉ có một món bị gợi ý "đảo list".</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 02, 04):</p>
+<ul>
+<li>List n phần tử có n − 1 cặp kề nhau; vòng duyệt cặp <code>(k, k + 1)</code> chỉ chạy tới <code>n − 2</code>.</li>
+<li>"Sai thứ tự" là phần tử trước <strong>lớn hơn</strong> phần tử sau. Hai giá bằng nhau không cần đổi chỗ, giống điều kiện <code>&gt;</code> của Bubble sort.</li>
+<li>Khi các nhánh <code>if</code> có thể cùng đúng, thứ tự xét quyết định kết quả. Luôn thử list rỗng và list một phần tử.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>chon_cach_xep.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>def count_out_of_order(prices):&#10;    # Số cặp kề nhau sai thứ tự (phần tử trước LỚN HƠN phần tử sau); giá bằng nhau không tính.&#10;    count = 0&#10;    for k in range(len(prices)):&#10;        if prices[k] &gt;= prices[k + 1]:&#10;            count += 1&#10;    return count&#10;&#10;&#10;def choose_algorithm(prices):&#10;    # Gợi ý cách xếp theo mức độ lệch của list (Lesson 04).&#10;    bad = count_out_of_order(prices)&#10;    if bad == len(prices) - 1:&#10;        return &quot;Xếp ngược: đảo list&quot;&#10;    if bad == 0:&#10;        return &quot;Đã xếp: không cần xếp&quot;&#10;    if bad &lt;= 2:&#10;        return &quot;Gần xếp xong: Insertion sort&quot;&#10;    return &quot;Xáo trộn: sorted()&quot;&#10;&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    lists = [[75, 99, 99, 129, 149], [75, 129, 99, 149, 199], [459, 389, 259, 149, 99],&#10;             [259, 99, 389, 149, 459, 129], [120], []]&#10;    for prices in lists:&#10;        print(prices, &quot;-&gt;&quot;, count_out_of_order(prices), &quot;|&quot;, choose_algorithm(prices))&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Traceback (most recent call last):&#10;  ...&#10;    if prices[k] &gt;= prices[k + 1]:&#10;IndexError: list index out of range&#10;</code></pre>
+<p>Chương trình dừng ngay ở list đầu tiên với <code>IndexError</code>, chưa in được dòng nào. Sửa riêng lỗi này vẫn chưa đủ: đề còn các lỗi về giá bằng nhau và về list một phần tử (xem câu hỏi ở mục 4).</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay <code>count_out_of_order</code> của mã hiện tại trên <code>[75, 99, 99, 129, 149]</code>: ghi <code>k</code>, cặp được so và kết quả. Lỗi xảy ra ở <code>k</code> bằng bao nhiêu?</li>
+<li>Giả sử chỉ sửa phạm vi vòng lặp: list <code>[75, 99, 99, 129, 149]</code> đếm được mấy cặp lệch, và nhận gợi ý gì? Dòng nào gây ra?</li>
+<li>Với list <code>[120]</code>: <code>bad</code> bằng bao nhiêu, <code>len(prices) - 1</code> bằng bao nhiêu? Vì sao <code>choose_algorithm</code> trả "đảo list"? Sửa bằng cách nào mà không thêm trường hợp riêng cho list một phần tử?</li>
+<li>Có bao nhiêu lỗi tất cả? Với mỗi lỗi, nêu dữ liệu nhỏ nhất làm lộ lỗi.</li>
+<li>List xếp ngược có n phần tử thì có bao nhiêu cặp lệch? Vì sao chỉ cần đảo list thay vì chạy Bubble sort (tính số phép so sánh của Bubble sort cho n = 1.000)?</li>
+<li>Chi phí của <code>count_out_of_order</code> là bao nhiêu phép so sánh? So với số phép so sánh Insertion sort tốn trên list gần xếp xong, việc "đo trước" có đáng không?</li>
+<li>Tìm một list có đúng 1 cặp lệch nhưng Insertion sort vẫn tốn nhiều phép so sánh (gợi ý: phần tử nhỏ nhất đứng cuối). Ghi số phép so sánh với n = 6.</li>
+<li>Ghi sáu bộ dữ liệu thử: rỗng; một phần tử; hai phần tử bằng nhau; hai phần tử giảm dần; có giá trùng đã xếp; xáo trộn. Kèm kết quả mong đợi, tự chạy và ghi kết quả thật.</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>count_out_of_order</code> và <code>choose_algorithm</code> trong <code>chon_cach_xep.py</code> đúng đặc tả. Không đổi tên hàm, tham số, chuỗi gợi ý.</li>
+<li>Không sửa đoạn chạy thử.</li>
+<li>Chạy <code>python chon_cach_xep.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex08</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-08">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-08</a> rồi chép các tệp vào kho: <code>chon_cach_xep.py</code>, <code>test_chon_cach_xep.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>chon_cach_xep.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

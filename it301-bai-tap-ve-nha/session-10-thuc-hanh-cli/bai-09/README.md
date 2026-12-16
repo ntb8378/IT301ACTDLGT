@@ -82,7 +82,6 @@ n | bản cũ (ms) | bản mới (ms)
 - Phân tích `SlowEditor`: mỗi thao tác chép bao nhiêu phần tử, bộ nhớ giữ sau m thao tác trên văn bản n dòng; tổng cho `workload(n)`; Big-O.
 - Thiết kế `FastEditor`: mỗi thao tác cần nhớ gì để hoàn tác được (vẽ hai ngăn xếp sau các thao tác mẫu); Big-O; bảng số đo chức năng 7 trên máy bạn.
 
-**(3) Nghiên cứu mở rộng (mục cuối `PHAN_TICH.md`, được hỏi AI, phải ghi nguồn)**
 
 - Tìm hiểu hai cách thiết kế hoàn tác hay gặp: lưu trạng thái (Memento) và lưu thao tác (Command); ưu, nhược mỗi cách; trình soạn văn bản thật thường kết hợp thế nào.
 - Tạo `nghien_cuu.py`: đo bộ nhớ đỉnh (`tracemalloc`) của `workload` trên hai lớp với n = 1.000 và 2.000; nhận xét bộ nhớ tăng theo n thế nào.
@@ -96,5 +95,4 @@ n | bản cũ (ms) | bản mới (ms)
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session10_TH09`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-10-thuc-hanh-cli/bai-09 rồi chép các tệp vào kho: `soan_van_ban.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`, `nghien_cuu.py (tự tạo)`.
-2. Mức AI: AI-0 cho phân tích và mã; AI-1 cho nghiên cứu mở rộng (ghi nguồn, tự kiểm chứng).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

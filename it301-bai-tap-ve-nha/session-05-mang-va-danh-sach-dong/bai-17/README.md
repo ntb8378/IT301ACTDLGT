@@ -68,12 +68,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu cách list của CPython mở rộng và thu gọn (tài liệu, mã nguồn `listobject.c` hoặc bài viết giải thích).
 - Tạo `nghien_cuu.py`: dùng `sys.getsizeof` để in các mốc list đổi kích thước khi append 1 đến 70 phần tử, rồi khi pop hết. CPython tăng theo hệ số bao nhiêu (gần đúng)? Khi nào list thu gọn? So với quy tắc gấp đôi và ngưỡng một phần tư của bạn.
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session05_Ex17`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-05-mang-va-danh-sach-dong/bai-17 rồi chép các tệp vào kho: `mang_thu_gon.py`, `test_mang_thu_gon.py`, `PHAN_TICH.md`.
 3. Viết mã trong `mang_thu_gon.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

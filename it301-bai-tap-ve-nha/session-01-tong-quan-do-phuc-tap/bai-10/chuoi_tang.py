@@ -2,41 +2,13 @@
 
 
 def longest_growth_streak(revenues):
-    """Trả về (độ dài, ngày bắt đầu tính từ 1, số lần so sánh doanh thu)."""
-    if not revenues:
-        return (0, None, 0)
-
-    current_length = best_length = 1
-    current_start = best_start = 1
-    comparisons = 0
-
-    # Mỗi cặp ngày liền nhau được xét một lần, không cần danh sách phụ.
-    for index in range(1, len(revenues)):
-        comparisons += 1
-        if revenues[index] > revenues[index - 1]:
-            current_length += 1
-        else:
-            current_length = 1
-            current_start = index + 1
-
-        # Chỉ thay kỷ lục khi dài hơn để giữ chuỗi sớm nhất nếu hòa.
-        if current_length > best_length:
-            best_length = current_length
-            best_start = current_start
-
-    return (best_length, best_start, comparisons)
+    """Trả về (độ dài chuỗi dài nhất, ngày bắt đầu tính từ 1, số lần so sánh) (xem đề, mục 2.1)."""
+    raise NotImplementedError
 
 
 def streak_message(revenues):
-    """Trả về thông báo chuỗi tăng cho người bán."""
-    length, start, _ = longest_growth_streak(revenues)
-    if length == 0:
-        return "Chưa có dữ liệu doanh thu."
-    if length == 1:
-        return "Chưa có hai ngày liên tiếp nào doanh thu tăng."
-
-    end = start + length - 1
-    return f"Chuỗi tăng dài nhất: {length} ngày, từ ngày {start} đến ngày {end}."
+    """Trả về thông báo cho người bán (xem đề, mục 2.2)."""
+    raise NotImplementedError
 
 
 if __name__ == "__main__":

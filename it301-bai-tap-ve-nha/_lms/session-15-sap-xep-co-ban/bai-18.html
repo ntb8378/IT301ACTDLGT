@@ -1,0 +1,51 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Hàng trăm nghìn đơn mỗi giờ; bảng Top bán chạy phải đổi sau từng đơn mà không xếp lại cả nghìn sản phẩm." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-18/minh_hoa.png" /></p>
+<p><em>Hàng trăm nghìn đơn mỗi giờ; bảng Top bán chạy phải đổi sau từng đơn mà không xếp lại cả nghìn sản phẩm.</em></p>
+<p>Bạn là kỹ sư phần mềm phụ trách bảng <strong>"Top bán chạy"</strong> trong ngày sale lớn của Lazada.</p>
+<p>Trong ngày sale, màn hình lớn ở trung tâm điều hành và trang chủ hiện <strong>k sản phẩm bán chạy nhất</strong> tính tới thời điểm hiện tại, cập nhật <strong>sau mỗi đơn</strong>. Mỗi đơn cho biết mã sản phẩm và số lượng; tổng đã bán của một sản phẩm chỉ tăng. Có hàng chục nghìn sản phẩm và hàng trăm nghìn đơn mỗi giờ, nên không thể xếp lại cả bảng sau mỗi đơn: một lần xếp lại bằng thuật toán đã học là cỡ n² phép so sánh.</p>
+<p>Quy tắc xếp: bán <strong>nhiều hơn</strong> đứng trước; bằng nhau thì <strong>mã nhỏ hơn</strong> đứng trước. Một sản phẩm đã rơi khỏi top vẫn có thể quay lại khi bán thêm.</p>
+<p>Bạn phụ trách trọn tính năng: tự thiết kế cách lưu để mỗi đơn chỉ tốn khoảng <strong>k</strong> bước cho phần xếp hạng (k nhỏ, ví dụ 10), không phụ thuộc số sản phẩm. Không dùng <code>sort()</code>, <code>sorted()</code>, <code>heapq</code> trong <code>top_ban_chay.py</code>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>TopSellers(k)</code></strong>: tạo bảng giữ k sản phẩm dẫn đầu; <code>k &lt;= 0</code> thì báo <code>ValueError</code>.</p>
+<p><strong>2.2. <code>record(code, qty)</code></strong>: ghi một đơn; <code>qty</code> phải là số nguyên dương. Thông báo:</p>
+<pre><code>Đã ghi SP101 +4 (tổng 6)&#10;Số lượng không hợp lệ: 0&#10;</code></pre>
+<p><strong>2.3. <code>top()</code></strong>: list dòng dạng <code>1. SP101: 6 đã bán</code>, tối đa k dòng, theo đúng thứ tự xếp.</p>
+<p><strong>2.4. <code>rank(code)</code></strong>: <code>SP412 đang ở top 3</code>, <code>SP330 ngoài top 3 (tổng 1)</code> hoặc <code>Chưa có SP999</code>.</p>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Số lượng sai.</strong> <code>0</code>, số âm, số thực (<code>1.5</code>) bị từ chối; tổng và bảng không đổi.</p>
+<p><strong>Bẫy 2 — Một sản phẩm nhiều đơn.</strong> Sản phẩm đã ở trong top nhận thêm đơn: chỉ đổi vị trí, <strong>không xuất hiện hai lần</strong>.</p>
+<p><strong>Bẫy 3 — Bằng nhau.</strong> Ba sản phẩm cùng 3 đã bán với k = 2: hai mã nhỏ nhất ở lại.</p>
+<p><strong>Bẫy 4 — Rơi khỏi top rồi quay lại.</strong> Sản phẩm <code>C</code> bị đẩy ra ngoài, bán thêm một cái thì lên hạng 1; <code>rank</code> báo đúng cả lúc ở ngoài lẫn lúc ở trong.</p>
+<p><strong>Bẫy 5 — 100.000 đơn, 5.000 sản phẩm, k = 10.</strong> Xong trong 3 giây, top đúng như khi tính lại từ đầu.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python top_ban_chay.py</code> phải in ra đúng:</p>
+<pre><code>Đã ghi SP101 +2 (tổng 2)&#10;Đã ghi SP205 +5 (tổng 5)&#10;Đã ghi SP330 +1 (tổng 1)&#10;Đã ghi SP101 +4 (tổng 6)&#10;Đã ghi SP412 +3 (tổng 3)&#10;Số lượng không hợp lệ: 0&#10;Đã ghi SP412 +2 (tổng 5)&#10;Số lượng không hợp lệ: -1&#10;1. SP101: 6 đã bán&#10;2. SP205: 5 đã bán&#10;3. SP412: 5 đã bán&#10;SP330 ngoài top 3 (tổng 1) | SP412 đang ở top 3 | Chưa có SP999&#10;k phải dương&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:</p>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output của từng phương thức, trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế: lưu những gì để vừa cộng dồn tổng nhanh, vừa giữ top k luôn đã xếp? Giải thuật <code>record</code> từng bước và lưu đồ; vì sao chỉ cần một lượt chèn (Lesson 03) trên list k phần tử?</li>
+<li>Chứng minh ngắn: vì sao một sản phẩm ngoài top chỉ có thể vào top đúng lúc nó nhận đơn mới (gợi ý: tổng chỉ tăng)?</li>
+<li>Chạy tay tám đơn của kịch bản: ghi tổng của từng sản phẩm và list top sau mỗi đơn.</li>
+<li>Bộ dữ liệu thử: bảng ít nhất 6 đầu vào phủ đủ 5 bẫy, mỗi dòng ghi kết quả mong đợi và kết quả chạy thật.</li>
+<li>Độ phức tạp của <code>record</code>, <code>top</code>, <code>rank</code> theo k và số sản phẩm n; so với xếp lại cả bảng sau mỗi đơn.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các phương thức trong <code>top_ban_chay.py</code>. Không đổi tên, tham số, thông báo; được thêm thuộc tính và hàm phụ.</li>
+<li>Không dùng <code>sort()</code>, <code>sorted()</code>, <code>heapq</code> trong <code>top_ban_chay.py</code>.</li>
+<li>Xử lý đủ 5 bẫy; <code>python top_ban_chay.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 5 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở chỗ quyết định độ phức tạp.</li>
+</ul>
+<ul>
+<li>Tìm hiểu <code>heapq.nlargest</code> (cấu trúc heap được học ở học phần sau): nó trả về gì, độ phức tạp ra sao so với xếp cả bảng.</li>
+<li>Tạo <code>nghien_cuu.py</code>: với 100.000 đơn ngẫu nhiên, đo ba cách tìm top 10 bằng <code>timeit</code>: <code>TopSellers</code> cập nhật theo đơn; tính tổng rồi <code>sorted(...)[:10]</code>; tính tổng rồi <code>heapq.nlargest</code>. Lưu ý quy tắc bằng nhau theo mã.</li>
+<li>Kết luận gửi nhóm: cách nào hợp cho màn hình cập nhật theo từng đơn, cách nào hợp cho báo cáo cuối ngày. Ghi nguồn đã đọc.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex18</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-18">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-18</a> rồi chép các tệp vào kho: <code>top_ban_chay.py</code>, <code>test_top_ban_chay.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>top_ban_chay.py</code>, tạo <code>nghien_cuu.py</code> cho phần nghiên cứu.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

@@ -79,7 +79,6 @@ Bản cũ với 3000 ngày: gặp RecursionError
 - Phân tích `report_slow`: độ sâu đệ quy, số phần tử bị chép khi cắt list, Big-O thời gian và bộ nhớ theo n; vì sao gặp `RecursionError`.
 - Thiết kế `report_fast`; Big-O; bảng số đo chức năng 4 trên máy bạn.
 
-**(3) Nghiên cứu mở rộng (mục cuối `PHAN_TICH.md`, được hỏi AI, phải ghi nguồn)**
 
 - Tìm hiểu "đệ quy đuôi" (tail recursion) và vì sao CPython không tối ưu nó; vì sao tăng `sys.setrecursionlimit` không phải cách sửa an toàn.
 - Tạo `nghien_cuu.py`: viết bản đệ quy đuôi của chuỗi hiện tại (tham số tích lũy), cho thấy nó vẫn gặp `RecursionError` với 5.000 ngày; in `sys.getrecursionlimit()`; đối chiếu với `report_fast`.
@@ -93,5 +92,4 @@ Bản cũ với 3000 ngày: gặp RecursionError
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session04_TH09`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-04-thuc-hanh-cli/bai-09 rồi chép các tệp vào kho: `chuoi_ngay.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`, `nghien_cuu.py (tự tạo)`.
-2. Mức AI: AI-0 cho phân tích và mã; AI-1 cho nghiên cứu mở rộng (ghi nguồn, tự kiểm chứng).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

@@ -1,0 +1,44 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p>Bản đồ điều phối của Xanh SM chia mỗi thành phố thành các <strong>khu vực</strong> (mã như <code>HN-BD</code> cho Ba Đình, <code>HN-CG</code> cho Cầu Giấy). Mỗi giây, hệ thống cập nhật <strong>số xe đang ở từng khu vực</strong> để điều xe từ khu thừa sang khu thiếu. Một thành phố có vài trăm khu vực, và số xe của mỗi khu vực được cập nhật liên tục.</p>
+<ul>
+<li><code>put(key, value)</code>: khóa đã có thì cập nhật giá trị (không tăng số khu vực); khóa mới thì thêm, rồi nếu hệ số tải <strong>lớn hơn</strong> 0,75 thì gấp đôi số ô và băm lại mọi cặp.</li>
+<li><code>get(key, default=None)</code>: giá trị của khóa, không có thì trả <code>default</code>.</li>
+<li><code>size()</code>: số khu vực khác nhau.</li>
+</ul>
+<p>Tệp <code>bang_khu_vuc.py</code> trong thư mục khởi đầu:</p>
+<pre><code>class ZoneTable:&#10;    # Bảng băm chaining tự mở rộng: khóa là mã khu vực, giá trị là số xe đang ở khu vực.&#10;    # Hệ số tải vượt 0,75 thì gấp đôi số ô và băm lại.&#10;    def __init__(self, capacity=8):&#10;        self._capacity = capacity&#10;        self._buckets = [[] for _ in range(capacity)]&#10;        self._size = 0&#10;&#10;    def _index(self, key):&#10;        h = 0&#10;        for ch in key:&#10;            h = h * 31 + ord(ch)&#10;        return h % self._capacity&#10;&#10;    def put(self, key, value):&#10;        bucket = self._buckets[self._index(key)]&#10;        for pair in bucket:&#10;            if pair[0] == key:&#10;                pair[1] = value&#10;        else:&#10;            bucket.append([key, value])&#10;        self._size += 1&#10;        if self._size / self._capacity &gt; 0.75:&#10;            self._resize()&#10;&#10;    def get(self, key, default=None):&#10;        for pair in self._buckets[self._index(key)]:&#10;            if pair[0] == key:&#10;                return pair[1]&#10;        return None&#10;&#10;    def size(self):&#10;        return self._size&#10;&#10;    def _resize(self):&#10;        old_buckets = self._buckets&#10;        self._buckets = [[] for _ in range(self._capacity * 2)]&#10;        for bucket in old_buckets:&#10;            for pair in bucket:&#10;                self._buckets[self._index(pair[0])].append(pair)&#10;        self._capacity *= 2&#10;&#10;&#10;zones = ZoneTable()&#10;for code, cars in [(&quot;HN-BD&quot;, 12), (&quot;HN-CG&quot;, 8), (&quot;HN-HK&quot;, 15)]:&#10;    zones.put(code, cars)&#10;print(&quot;Ba Đình:&quot;, zones.get(&quot;HN-BD&quot;), &quot;| Cầu Giấy:&quot;, zones.get(&quot;HN-CG&quot;), &quot;| số khu vực:&quot;, zones.size())&#10;</code></pre>
+<p>Ba test trong <code>test_bang_khu_vuc.py</code>: thêm hai khu vực rồi tra; thêm ba khu vực rồi đếm; tra khu vực không có. Kết quả <code>pytest -q</code>: <code>3 passed in 0.01s</code>. Chạy đoạn cuối tệp:</p>
+<pre><code>Ba Đình: 12 | Cầu Giấy: 8 | số khu vực: 3&#10;</code></pre>
+<p>Kết quả trông đúng. Nhiệm vụ của bạn là tìm ra những dữ liệu mà đoạn mã này <strong>không</strong> xử lý đúng.</p>
+<h2><strong>3. Các hướng cần kiểm chứng</strong></h2>
+<p>Đề không cho biết tình huống nào làm lộ lỗi; bạn phải tự chạy tay hoặc chạy thử để biết.</p>
+<p><strong>Hướng 1 — Cập nhật nhiều lần một khu vực:</strong> số khu vực và số ô của bảng sau đó là bao nhiêu? Vòng <code>for ... else</code> của Python chạy nhánh <code>else</code> khi nào?</p>
+<p><strong>Hướng 2 — Tra khu vực không có với <code>default</code> khác <code>None</code>.</strong></p>
+<p><strong>Hướng 3 — Đủ nhiều khu vực để bảng mở rộng:</strong> thêm 40 khu vực rồi tra lại tất cả. Đếm số khu vực tra sai.</p>
+<p><strong>Hướng 4 — So với <code>dict</code> của Python:</strong> chạy 2.000 thao tác ngẫu nhiên (<code>put</code> khóa cũ, khóa mới, <code>get</code>) trên cả hai; ghi thao tác đầu tiên hai bên khác nhau.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò người duyệt mã, bạn phải thực hiện đầy đủ bốn phần sau:</p>
+<p><strong>(1) Tìm dữ liệu làm lộ lỗi</strong></p>
+<ul>
+</ul>
+<p><strong>(2) Phân tích (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Với mỗi lỗi: dòng lệnh gây lỗi, nguyên nhân, và bảng chạy tay (nội dung các ô, <code>_size</code>, <code>_capacity</code>) trên dữ liệu ngắn nhất làm lộ lỗi.</li>
+<li>Đề xuất <strong>giải pháp thứ hai</strong> không tự cài bảng băm. So sánh hai giải pháp theo 5 tiêu chí: thời gian (Big-O trung bình và xấu nhất), bộ nhớ phụ, thời gian đo với 100.000 lệnh <code>put</code>/<code>get</code>, độ dễ đọc và bảo trì, mức phù hợp với hệ thống điều phối. Nêu rõ bạn chọn giải pháp nào.</li>
+</ul>
+<p><strong>(3) Sửa mã và cài giải pháp thứ hai (trong <code>bang_khu_vuc.py</code>)</strong></p>
+<ul>
+<li>Sửa <code>ZoneTable</code> để hết mọi lỗi bạn tìm được; không đổi tên lớp, phương thức, tham số.</li>
+<li>Viết thêm lớp <code>DictZoneTable</code> theo giải pháp thứ hai, cùng ba phương thức <code>put</code>, <code>get</code>, <code>size</code> và cùng hành vi.</li>
+</ul>
+<p><strong>(4) Kiểm chứng sau khi sửa</strong></p>
+<ul>
+<li>Chạy lại toàn bộ bộ dữ liệu thử ở phần (1) trên cả hai lớp, ghi vào cột "Sau khi sửa". Mọi dòng phải đúng.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex15</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-15">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-15</a> rồi chép các tệp vào kho: <code>bang_khu_vuc.py</code>, <code>test_bang_khu_vuc.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã và viết thêm lớp trong <code>bang_khu_vuc.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

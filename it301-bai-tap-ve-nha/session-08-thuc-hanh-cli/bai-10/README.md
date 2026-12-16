@@ -75,7 +75,6 @@ n | bản cũ (ms) | bản mới (ms)
 - Phân tích `SlowJournal`: số node đi qua của `add_last`, `remove_last`, `balance`, `recent` theo n; tổng cho `workload(n)`; Big-O.
 - Thiết kế `FastJournal` (sơ đồ `prev`, `next` khi hoàn tác); Big-O từng phương thức; bảng số đo chức năng 5 trên máy bạn.
 
-**(3) Nghiên cứu mở rộng (mục cuối `PHAN_TICH.md`, được hỏi AI, phải ghi nguồn)**
 
 - `list.append`, `list.pop()` cũng nhanh ở cuối; tìm hiểu khi nào danh sách đôi vẫn đáng dùng (gỡ một node ở giữa khi đã có tham chiếu tới node) và cái giá bộ nhớ của `prev`.
 - Tạo `nghien_cuu.py`: so `sys.getsizeof` (cộng `__dict__`) của `Node` và `DNode`; viết hàm gỡ một node bất kỳ của `FastJournal` khi biết node đó (cập nhật số dư, kích thước) và chạy thử trên node giữa, node đầu, node cuối.
@@ -89,5 +88,4 @@ n | bản cũ (ms) | bản mới (ms)
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session08_TH10`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-08-thuc-hanh-cli/bai-10 rồi chép các tệp vào kho: `but_toan.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`, `nghien_cuu.py (tự tạo)`.
-2. Mức AI: AI-0 cho phân tích và mã; AI-1 cho nghiên cứu mở rộng (ghi nguồn, tự kiểm chứng).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

@@ -85,7 +85,6 @@ n | bản cũ (ms) | bản mới (ms)
 - Phân tích `top_slow`, `rank_slow`: số bước theo n, Big-O; vì sao tra hạng một người lại tốn như dựng cả bảng.
 - Thiết kế `top_fast`, `rank_fast` (giải thích vì sao bằng điểm vẫn đúng thứ tự); Big-O hai bản; bảng số đo chức năng 4 trên máy bạn.
 
-**(3) Nghiên cứu mở rộng (mục cuối `PHAN_TICH.md`, được hỏi AI, phải ghi nguồn)**
 
 - Tìm hiểu thuật toán sắp xếp của Python (Timsort): **tính ổn định** là gì, vì sao `top_fast` cần nó; vì sao Timsort chạy rất nhanh trên dữ liệu gần như đã xếp.
 - Tạo `nghien_cuu.py`: đo `sorted` trên 200.000 số ngẫu nhiên, đã xếp, xếp ngược, đã xếp nhưng đảo 1% vị trí; minh họa tính ổn định bằng một ví dụ bằng điểm.
@@ -99,5 +98,4 @@ n | bản cũ (ms) | bản mới (ms)
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session02_TH10`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-02-thuc-hanh-cli/bai-10 rồi chép các tệp vào kho: `xep_hang.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`, `nghien_cuu.py (tự tạo)`.
-2. Mức AI: AI-0 cho phân tích và mã; AI-1 cho nghiên cứu mở rộng (ghi nguồn, tự kiểm chứng).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

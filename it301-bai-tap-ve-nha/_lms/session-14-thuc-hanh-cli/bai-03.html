@@ -1,0 +1,37 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Dược sĩ An Khang tra các đơn thuốc cũ của khách theo số điện thoại" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-14-thuc-hanh-cli/bai-03/minh_hoa.png" /></p>
+<p><em>Dược sĩ An Khang tra các đơn thuốc cũ của khách theo số điện thoại</em></p>
+<p>Dược sĩ <strong>Nhà thuốc An Khang</strong> thường cần xem <strong>các đơn thuốc cũ của khách</strong> (theo số điện thoại) để tư vấn: khách hay mua thuốc gì, có đơn nào trùng không. Mỗi đơn có mã <code>DTxxxx</code> tăng dần, số điện thoại khách và các dòng thuốc dạng <code>MÃ xSỐ LƯỢNG</code>, ví dụ <code>PARA x2, VITC x1</code>.</p>
+<p>Bản cũ lưu đơn trong một list và mỗi lần tra phải duyệt hết các đơn của cả chuỗi nhà thuốc. Đội kỹ thuật yêu cầu <strong>gom đơn theo khách</strong> bằng dict (Session 13: dict của list, <code>setdefault</code>) để tra đơn của một khách không phải duyệt toàn bộ đơn, và dùng set để phát hiện thuốc lặp trong một đơn.</p>
+<p>Bạn xây dựng module <strong>"An Khang Prescription CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Sổ mẫu <code>make_book()</code> có sẵn: 3 đơn <code>DT0001</code> đến <code>DT0003</code> của hai khách.</p>
+<p><strong>Chức năng 1 — Tạo đơn.</strong> Số điện thoại 10 chữ số, bắt đầu bằng 0 (bỏ khoảng trắng); dòng thuốc cách nhau dấu phẩy; mã thuốc 2 đến 8 chữ cái hoặc chữ số (không phân biệt hoa thường), số lượng 1 đến 10; một thuốc không được lặp trong đơn. Đơn lỗi không được lấy mã đơn.</p>
+<p><strong>Chức năng 2 — Tra cứu theo khách</strong> (menu phụ): <code>1</code> danh sách mã đơn theo thứ tự tạo; <code>2</code> thuốc khách mua nhiều nhất (cộng số lượng qua mọi đơn; bằng nhau lấy thuốc xuất hiện trước). <strong>Chức năng 3 — Hủy đơn.</strong> <strong>Chức năng 4 — Thoát.</strong></p>
+<p>Thông báo lỗi: <code>Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0</code>, <code>Dòng thuốc sai dạng: &lt;phần sai&gt;</code>, <code>Thuốc lặp trong đơn: &lt;MÃ&gt;</code>, <code>Khách &lt;số&gt; chưa có đơn</code>, <code>Không có đơn &lt;MÃ&gt;</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== AN KHANG - ĐƠN THUỐC =====&#10;1. Tạo đơn&#10;2. Tra cứu theo khách&#10;3. Hủy đơn&#10;4. Thoát&#10;Chọn chức năng (1-4): 2&#10;Số điện thoại: 0912345678&#10;1. Danh sách đơn  2. Thuốc mua nhiều nhất&#10;Chọn: 1&#10;Các đơn: DT0001, DT0003&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 2&#10;Số điện thoại: 0912345678&#10;1. Danh sách đơn  2. Thuốc mua nhiều nhất&#10;Chọn: 2&#10;Mua nhiều nhất: VITC (4)&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 1&#10;Số điện thoại: 0987654321&#10;Thuốc: PARA x1, VITC x2, para x3&#10;Lỗi: Thuốc lặp trong đơn: PARA&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 1&#10;Số điện thoại: 0987654321&#10;Thuốc: AMOX 2&#10;Lỗi: Dòng thuốc sai dạng: AMOX 2&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Thuốc lặp viết khác kiểu.</strong> <code>PARA x1, VITC x2, para x3</code> bị từ chối.</p>
+<p><strong>Bẫy 2 — Dòng thuốc sai dạng.</strong> Thiếu <code>x</code>, số lượng 0 hoặc 11, mã quá ngắn, có ký tự lạ, dòng rỗng giữa hai dấu phẩy.</p>
+<p><strong>Bẫy 3 — Mã đơn liên tục.</strong> Đơn lỗi không làm mã đơn nhảy; đơn kế tiếp vẫn là số liền sau.</p>
+<p><strong>Bẫy 4 — Hủy hết đơn của khách.</strong> Tra cứu khách đó báo chưa có đơn; hủy lại đơn đã hủy báo không có đơn.</p>
+<p><strong>Bẫy 5 — Chuỗi nhà thuốc.</strong> 30.000 đơn của 3.000 khách và 3.000 lần tra trong 3 giây; tra đơn của khách không duyệt toàn bộ đơn.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Vẽ hai dict (đơn theo mã, mã đơn theo khách) sau từng thao tác của màn hình mẫu.</li>
+<li>Vì sao tạo mã đơn <strong>sau</strong> khi đã kiểm tra xong dữ liệu; Big-O của tra đơn theo khách so với duyệt list toàn bộ đơn.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>don_thuoc.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 5 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session14_TH03</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-03">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-14-thuc-hanh-cli/bai-03</a> rồi chép các tệp vào kho: <code>don_thuoc.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

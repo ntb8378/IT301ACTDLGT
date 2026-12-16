@@ -92,5 +92,4 @@ Bậc 4: 30 kWh = 85.800đ
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session04_TH04`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-04-thuc-hanh-cli/bai-04 rồi chép các tệp vào kho: `tien_dien.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`.
-2. Mức AI: AI-0 (tự làm, không dùng AI).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

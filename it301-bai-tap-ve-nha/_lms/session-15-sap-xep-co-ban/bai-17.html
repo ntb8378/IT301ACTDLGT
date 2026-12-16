@@ -1,0 +1,48 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Khách chọn &quot;giá tăng&quot; rồi &quot;đánh giá giảm&quot;; trang kết quả phải xếp đúng theo cả hai tiêu chí cùng lúc." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-17/minh_hoa.png" /></p>
+<p><em>Khách chọn "giá tăng" rồi "đánh giá giảm"; trang kết quả phải xếp đúng theo cả hai tiêu chí cùng lúc.</em></p>
+<p>Bạn là kỹ sư phần mềm phụ trách tính năng <strong>bộ lọc sắp xếp</strong> trên trang tìm kiếm của Lazada.</p>
+<p>Khách có thể chọn <strong>nhiều tiêu chí</strong> cùng lúc theo thứ tự ưu tiên, ví dụ "giá tăng" rồi "đánh giá giảm": món rẻ hơn đứng trước; hai món cùng giá thì món đánh giá cao hơn đứng trước. Mỗi sản phẩm là một <code>dict</code> gồm <code>code</code>, <code>price</code> (nghìn đồng), <code>rating</code> (sao), <code>sold</code> (số đã bán). Dữ liệu đến từ nhiều dịch vụ nên có sản phẩm <strong>thiếu trường</strong>. Tên tiêu chí đến từ thanh địa chỉ nên có thể viết hoa, thừa khoảng trắng hoặc bị lặp.</p>
+<p>Bộ lọc được dùng ở mọi trang tìm kiếm, nên một lỗi nhỏ trong thứ tự (hai món cùng giá đảo chỗ mỗi lần tải lại trang) cũng làm khách mất niềm tin và làm nhóm phân tích không so được số liệu giữa hai lần tìm.</p>
+<p>Bốn tiêu chí hợp lệ: <code>giá tăng</code>, <code>giá giảm</code>, <code>đánh giá giảm</code>, <code>bán chạy</code> (số đã bán giảm dần). Hai sản phẩm bằng nhau ở mọi tiêu chí đã chọn thì <strong>mã nhỏ hơn</strong> đứng trước; không chọn tiêu chí nào thì xếp theo mã.</p>
+<p>Bạn phụ trách trọn tính năng: tự chọn thuật toán đã học và tự thiết kế cách so sánh hai sản phẩm theo một list tiêu chí bất kỳ. Không dùng <code>sort()</code>, <code>sorted()</code> trong <code>bo_loc.py</code>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>check_criteria(criteria)</code></strong>: chuẩn hóa từng tiêu chí (bỏ khoảng trắng hai đầu, chữ thường), bỏ tiêu chí lặp (giữ lần đầu), trả về <code>(list tiêu chí, None)</code>; gặp tiêu chí sai thì trả về <code>([], "Tiêu chí không hợp lệ: &lt;tiêu chí như khách gõ&gt;")</code>.</p>
+<p><strong>2.2. <code>sort_products(products, criteria)</code></strong>: trả về list mã sản phẩm theo thứ tự lọc, tiếp theo là các dòng <code>Bỏ qua &lt;mã&gt;: thiếu trường &lt;tên trường&gt;</code> (trường thiếu đầu tiên theo thứ tự <code>code</code>, <code>price</code>, <code>rating</code>, <code>sold</code>), theo thứ tự nhận. Tiêu chí sai thì trả về list chỉ một dòng lỗi. Không sửa <code>products</code>.</p>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Tiêu chí lặp, viết khác kiểu.</strong> <code>["Bán chạy ", "giá tăng", "bán chạy"]</code> tương đương <code>["bán chạy", "giá tăng"]</code>.</p>
+<p><strong>Bẫy 2 — Tiêu chí sai.</strong> <code>["giá tăng", "mới nhất"]</code> trả về <code>["Tiêu chí không hợp lệ: mới nhất"]</code>, không xếp gì.</p>
+<p><strong>Bẫy 3 — Bằng nhau ở mọi tiêu chí.</strong> <code>SP301</code> và <code>SP306</code> cùng giá, cùng sao, cùng số bán: <code>SP301</code> đứng trước. Không tiêu chí nào: xếp theo mã.</p>
+<p><strong>Bẫy 4 — Thiếu trường.</strong> <code>SP305</code> không có <code>sold</code>: bỏ qua với dòng thông báo, kể cả khi tiêu chí đã chọn không dùng tới <code>sold</code>.</p>
+<p><strong>Bẫy 5 — 2.000 sản phẩm, ba tiêu chí.</strong> Xong trong 4 giây, đúng thứ tự.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python bo_loc.py</code> phải in ra đúng:</p>
+<pre><code>['SP302', 'SP304', 'SP303', 'SP301', 'SP306', 'Bỏ qua SP305: thiếu trường sold']&#10;['SP304', 'SP301', 'SP306', 'SP302', 'SP303', 'Bỏ qua SP305: thiếu trường sold']&#10;['SP301', 'SP302', 'SP303', 'SP304', 'SP306', 'Bỏ qua SP305: thiếu trường sold']&#10;['Tiêu chí không hợp lệ: mới nhất']&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:</p>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output của hai hàm, trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế hàm "sản phẩm a đứng trước sản phẩm b" theo một list tiêu chí bất kỳ: giải thuật từng bước và lưu đồ. Vì sao không thể xếp lần lượt theo từng tiêu chí bằng thuật toán đã học rồi mong kết quả đúng?</li>
+<li>Chọn thuật toán sắp xếp và nêu lý do; chạy tay kịch bản đầu tiên (<code>giá tăng</code>, <code>đánh giá giảm</code>): ghi list sau mỗi lượt.</li>
+<li>Bộ dữ liệu thử: bảng ít nhất 6 đầu vào phủ đủ 5 bẫy, mỗi dòng ghi kết quả mong đợi (tính tay trước khi chạy) và kết quả chạy thật.</li>
+<li>Độ phức tạp theo n sản phẩm và c tiêu chí: Big-O thời gian (tốt nhất, xấu nhất) và bộ nhớ phụ.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm trong <code>bo_loc.py</code>. Không đổi tên, tham số, thông báo; được thêm hàm phụ.</li>
+<li>Không dùng <code>sort()</code>, <code>sorted()</code> trong <code>bo_loc.py</code>.</li>
+<li>Xử lý đủ 5 bẫy; <code>python bo_loc.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 5 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở chỗ quyết định thứ tự.</li>
+</ul>
+<ul>
+<li>Tìm hiểu tham số <code>key</code> và <code>reverse</code> của <code>sorted()</code> (Session 17 học kỹ): làm sao một <code>key</code> dạng tuple như <code>(giá, -sao, -đã bán, mã)</code> thay được hàm so sánh của bạn? Vì sao dùng số âm cho tiêu chí giảm dần, và khi nào cách đó không dùng được (gợi ý: tiêu chí là chuỗi)?</li>
+<li>Tạo <code>nghien_cuu.py</code>: viết lại bộ lọc bằng <code>sorted(key=...)</code>, kiểm tra cho cùng kết quả với hàm của bạn trên 2.000 sản phẩm, đo thời gian hai cách bằng <code>timeit</code>.</li>
+<li>Kết luận gửi nhóm: khi nào dùng <code>sorted</code> có sẵn, khi nào cần hàm tự viết. Ghi nguồn đã đọc.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex17</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-17">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-17</a> rồi chép các tệp vào kho: <code>bo_loc.py</code>, <code>test_bo_loc.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>bo_loc.py</code>, tạo <code>nghien_cuu.py</code> cho phần nghiên cứu.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

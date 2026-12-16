@@ -80,7 +80,6 @@ n | bản cũ (ms) | bản mới (ms)
 - Phân tích `report_slow`: mỗi lần `log.get(i)`, `log.count()`, ghép tuple và `over + [code]` đi qua hoặc chép bao nhiêu phần tử; tổng theo n; Big-O thời gian và bộ nhớ phụ.
 - Thiết kế `report_fast`; Big-O; bảng số đo chức năng 4 trên máy bạn (n gấp đôi thì mỗi cột tăng mấy lần).
 
-**(3) Nghiên cứu mở rộng (mục cuối `PHAN_TICH.md`, được hỏi AI, phải ghi nguồn)**
 
 - Tìm hiểu `__slots__` trong lớp Python: node thường lưu thuộc tính ở đâu, `__slots__` thay đổi gì, đánh đổi là gì.
 - Tạo `nghien_cuu.py`: lớp node có `__slots__` cùng thuộc tính với `Node`; in `sys.getsizeof` một node mỗi loại (node thường cộng cả `__dict__`), và bộ nhớ đỉnh `tracemalloc` khi tạo 100.000 node mỗi loại.
@@ -94,5 +93,4 @@ n | bản cũ (ms) | bản mới (ms)
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session08_TH09`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-08-thuc-hanh-cli/bai-09 rồi chép các tệp vào kho: `nhat_ky_bom.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`, `nghien_cuu.py (tự tạo)`.
-2. Mức AI: AI-0 cho phân tích và mã; AI-1 cho nghiên cứu mở rộng (ghi nguồn, tự kiểm chứng).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

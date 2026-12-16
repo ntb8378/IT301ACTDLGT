@@ -1,0 +1,48 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Điểm đánh giá đổi liên tục; bảng Shop nổi bật phải luôn đúng hạng mà không xếp lại cả nghìn shop." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-09/minh_hoa.png" /></p>
+<p><em>Điểm đánh giá đổi liên tục; bảng Shop nổi bật phải luôn đúng hạng mà không xếp lại cả nghìn shop.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm chăm sóc người bán của Lazada.</p>
+<p>Mỗi tuần, trang <strong>"Shop nổi bật"</strong> hiện các shop có điểm đánh giá (0 đến 5 sao) cao nhất. Điểm của một shop thay đổi liên tục khi có đánh giá mới, và trang phải luôn đúng thứ tự mà không xếp lại toàn bộ hàng nghìn shop sau mỗi thay đổi. Nhóm quyết định giữ bảng <strong>luôn ở trạng thái đã xếp</strong>: thêm hay đổi điểm một shop chỉ cần <strong>chèn</strong> shop đó vào đúng chỗ, đúng ý tưởng một lượt Insertion sort (Lesson 03). Mã shop trong bài là mã giả định.</p>
+<p>Shop nằm trong 10 hạng đầu được gắn huy hiệu và ưu tiên hiện trên trang chủ, nên một shop bị xếp sai hạng hoặc bị hiện hai lần sẽ làm shop khác mất đơn, và bộ phận chăm sóc người bán sẽ nhận khiếu nại ngay trong ngày.</p>
+<p>Quy tắc xếp hạng: <strong>điểm cao đứng trước</strong>; hai shop <strong>cùng điểm</strong> thì shop có <strong>mã nhỏ hơn</strong> (so sánh chuỗi) đứng trước. Không dùng <code>sort()</code>, <code>sorted()</code> cho bảng.</p>
+<p>Mã shop hợp lệ có dạng <code>SL</code> theo sau là <strong>đúng 3 chữ số</strong>, ví dụ <code>SL101</code>. Nhân viên nhập mã bằng tay nên mã có thể có khoảng trắng hoặc chữ thường; mọi mã phải qua <code>normalize</code> (có sẵn) trước khi kiểm tra hay tra cứu. Hàm <code>is_valid_code</code> (có sẵn) kiểm tra mã đã chuẩn hóa.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>add(code, rating)</code></strong>: thêm shop mới. Kiểm tra theo thứ tự: mã, điểm, trùng. Thông báo:</p>
+<pre><code>Đã thêm SL101: 4.6 sao&#10;Mã không hợp lệ: SL1A4&#10;Điểm không hợp lệ: 5.3&#10;Shop đã có: SL101&#10;</code></pre>
+<p><strong>2.2. <code>update(code, rating)</code></strong>: đổi điểm của shop đã có và đưa shop về đúng hạng mới. Kiểm tra điểm <strong>trước</strong>, rồi mới tra shop:</p>
+<pre><code>Đã cập nhật SL105: 3.8 -&gt; 4.95 sao&#10;Điểm không hợp lệ: 7&#10;Không có shop SL999&#10;</code></pre>
+<p><strong>2.3. <code>top(k)</code></strong>: list k dòng đầu bảng, dạng <code>1. SL102 4.9 sao</code>. <code>k</code> lớn hơn số shop thì trả về cả bảng; <code>k &lt;= 0</code> trả về <code>[]</code>.</p>
+<p><strong>2.4. <code>rank_of(code)</code></strong>: <code>SL103 đứng thứ 2/4</code> (hạng/số shop), hoặc <code>Không có shop SL777</code>.</p>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Mã viết khác kiểu.</strong> <code>" sl103 "</code> và <code>"SL103"</code> là một shop; thông báo luôn in mã đã chuẩn hóa. <code>SL10</code>, <code>SL1A4</code>, <code>SL1001</code> là mã không hợp lệ.</p>
+<p><strong>Bẫy 2 — Cùng điểm.</strong> Ba shop <code>SL109</code>, <code>SL101</code>, <code>SL105</code> cùng 4.6 sao, thêm theo đúng thứ tự đó: bảng phải là <code>SL101</code>, <code>SL105</code>, <code>SL109</code>.</p>
+<p><strong>Bẫy 3 — Điểm ngoài khoảng.</strong> Điểm âm hoặc lớn hơn 5 bị từ chối ở cả <code>add</code> và <code>update</code>; bảng không đổi.</p>
+<p><strong>Bẫy 4 — Đổi điểm làm đổi hạng.</strong> Shop từ cuối bảng lên đầu, hoặc từ đầu xuống cuối: shop phải nằm đúng hạng mới, <strong>không xuất hiện hai lần</strong>, số shop không đổi.</p>
+<p><strong>Bẫy 5 — Dữ liệu lớn.</strong> 1.000 shop và 2.000 lần cập nhật điểm: xong trong 3 giây và bảng đúng thứ tự.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python xep_hang_shop.py</code> (đoạn chạy thử có sẵn ở cuối tệp) phải in ra đúng:</p>
+<pre><code>Đã thêm SL101: 4.6 sao&#10;Đã thêm SL102: 4.9 sao&#10;Đã thêm SL103: 4.6 sao&#10;Mã không hợp lệ: SL1A4&#10;Điểm không hợp lệ: 5.3&#10;Shop đã có: SL101&#10;Đã thêm SL105: 3.8 sao&#10;1. SL102 4.9 sao&#10;2. SL101 4.6 sao&#10;3. SL103 4.6 sao&#10;Đã cập nhật SL105: 3.8 -&gt; 4.95 sao&#10;Không có shop SL999&#10;SL103 đứng thứ 4/4 | SL105 đứng thứ 1/4&#10;[] 4&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ hai phần sau:</p>
+<p><strong>(1) Phân tích và thiết kế giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output: với từng phương thức, nêu dữ liệu đầu vào (kiểu dữ liệu) và giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế: lưu những gì để vừa giữ bảng đã xếp, vừa kiểm tra "shop đã có" nhanh? Viết hàm so sánh "cặp a đứng trước cặp b" bằng lời và bằng mã giả.</li>
+<li>Giải thuật <code>update</code> từng bước (B1, B2, …) và vẽ lưu đồ. Vì sao phải bỏ shop khỏi bảng trước khi chèn lại?</li>
+<li>Chạy tay bảy lệnh <code>add</code> của kịch bản: ghi bảng sau mỗi lệnh thành công.</li>
+<li>Bộ dữ liệu thử: lập bảng ít nhất 6 đầu vào phủ đủ 5 bẫy ở mục 3, mỗi dòng ghi kết quả mong đợi (tính tay trước khi chạy) và kết quả chạy thật của bài làm.</li>
+<li>Độ phức tạp: Big-O thời gian và bộ nhớ phụ của <code>add</code>, <code>update</code>, <code>top</code>, <code>rank_of</code> theo số shop n, kèm lý do. So với cách xếp lại cả bảng bằng Insertion sort sau mỗi lần cập nhật.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các phương thức còn trống trong <code>xep_hang_shop.py</code>. Không đổi tên, tham số, thông báo; hàm ghi "Có sẵn" giữ nguyên; được thêm thuộc tính và hàm phụ.</li>
+<li>Không dùng <code>sort()</code>, <code>sorted()</code>, <code>insert()</code> cho bảng xếp hạng.</li>
+<li>Xử lý đủ 5 bẫy ở mục 3; <code>python xep_hang_shop.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 6 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở những chỗ quyết định độ phức tạp.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex09</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-09">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-09</a> rồi chép các tệp vào kho: <code>xep_hang_shop.py</code>, <code>test_xep_hang_shop.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>xep_hang_shop.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

@@ -1,8 +1,6 @@
-# Phản biện mã do AI viết: hàng đợi bằng hai ngăn xếp
 
 ## 1. Các bộ dữ liệu thử
 
-| Bộ | Chuỗi thao tác | Kết quả đúng | Kết quả của mã AI | Đúng / Sai | Sau khi sửa (TwoStackQueue / DequeQueue) |
 |---|---|---|---|---|---|
 | 1 | | | | | |
 | 2 | | | | | |
@@ -37,7 +35,6 @@ Sau khi sửa: khấu hao ... ; xấu nhất của một lần dequeue ...
 
 ## 4. Nhật ký giữ – sửa – loại bỏ
 
-| Phần trong mã của AI | Quyết định (giữ / sửa / loại bỏ) | Lý do |
 |---|---|---|
 | Hai ngăn xếp _in, _out | | |
 | Vòng đổ trong dequeue | | |

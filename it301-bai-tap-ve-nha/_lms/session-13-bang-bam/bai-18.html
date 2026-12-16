@@ -1,0 +1,50 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Vài trăm tài khoản gửi yêu cầu liên tục đủ làm chậm cả thành phố; mỗi khách chỉ được gửi số yêu cầu giới hạn trong một khung thời gian." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-18/minh_hoa.png" /></p>
+<p><em>Vài trăm tài khoản gửi yêu cầu liên tục đủ làm chậm cả thành phố; mỗi khách chỉ được gửi số yêu cầu giới hạn trong một khung thời gian.</em></p>
+<p>Một số tài khoản trên ứng dụng Xanh SM gửi <strong>yêu cầu đặt xe dồn dập</strong>: công cụ tự động đặt rồi hủy để giữ chỗ tài xế, hoặc ứng dụng lỗi gửi lại liên tục. Mỗi yêu cầu làm hệ thống tìm tài xế và gửi thông báo, nên vài trăm tài khoản như vậy đủ làm chậm cả thành phố.</p>
+<p>Nhóm bảo mật đặt quy tắc <strong>giới hạn tần suất</strong>: trong mọi khung <code>window</code> giây liên tiếp, mỗi khách được gửi tối đa <code>limit</code> yêu cầu <strong>được nhận</strong>. Cụ thể, tại giây <code>t</code>, đếm các yêu cầu đã <strong>được nhận</strong> của khách đó ở thời điểm <code>s</code> với <code>t - s &lt; window</code>; nếu đã đủ <code>limit</code> thì từ chối. Yêu cầu bị từ chối <strong>không</strong> được tính vào lần đếm sau.</p>
+<p>Yêu cầu đến theo thứ tự thời gian (giây, số nguyên, không giảm). Mã khách được chuẩn hóa (bỏ khoảng trắng hai đầu, chữ in hoa). Các khách được tính <strong>riêng</strong> với nhau. Mã khách trong bài là mã giả định.</p>
+<p>Bạn được dùng <code>collections.deque</code> (Session 09) và <code>dict</code>, <code>set</code> (Session 13). Mỗi yêu cầu phải được xử lý trong thời gian trung bình O(1) khấu hao, không được duyệt lại toàn bộ lịch sử của khách.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>RateLimiter(limit, window)</code></strong>: tham số nhỏ hơn 1 báo <code>ValueError("Giới hạn và khung thời gian phải từ 1 trở lên")</code>.</p>
+<p><strong>2.2. <code>allow(customer, t)</code></strong>: <code>True</code> nếu nhận, <code>False</code> nếu từ chối. <code>t</code> nhỏ hơn thời điểm của lần gọi trước (của bất kỳ khách nào) báo <code>ValueError("Thời gian không tăng dần")</code>.</p>
+<p><strong>2.3. <code>blocked_report(requests, limit, window)</code></strong>: <code>requests</code> là list cặp <code>(khách, giây)</code>. Mỗi khách bị chặn một dòng, theo thứ tự lần bị chặn đầu tiên:</p>
+<pre><code>KH01: chặn 3 yêu cầu&#10;Không có khách bị chặn&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Biên khung thời gian.</strong> Với <code>limit = 1, window = 60</code>: nhận ở giây 0, từ chối ở giây 59, nhận ở giây 60.</p>
+<p><strong>Bẫy 2 — Yêu cầu bị chặn không chiếm chỗ.</strong> Với <code>limit = 2, window = 10</code> và các giây 0, 1, 2, 3, 4, 10, 11, 12: kết quả <code>True, True, False, False, False, True, True, False</code>.</p>
+<p><strong>Bẫy 3 — Khách tính riêng, viết khác kiểu.</strong> <code>kh01</code> là <code>KH01</code>; yêu cầu của <code>KH02</code> không ảnh hưởng <code>KH01</code>.</p>
+<p><strong>Bẫy 4 — Tham số và thời gian sai.</strong> <code>limit</code> hoặc <code>window</code> nhỏ hơn 1; thời gian giảm.</p>
+<p><strong>Bẫy 5 — 200.000 yêu cầu.</strong> 1.000 khách, mỗi giây 100 yêu cầu, <code>limit = 5, window = 60</code>: xong trong 2 giây.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python chong_spam.py</code> (đoạn chạy thử có sẵn ở cuối tệp) phải in ra đúng:</p>
+<pre><code>[True, True, True, True, False, False, True, True, False, True]&#10;KH01: chặn 3 yêu cầu&#10;Từ chối: Thời gian không tăng dần&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:</p>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output: với từng hàm hoặc phương thức, nêu dữ liệu đầu vào (kiểu dữ liệu) và giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế: với mỗi khách cần lưu gì? Vì sao chỉ cần giữ các thời điểm còn nằm trong khung? Vì sao mỗi thời điểm được thêm và bỏ nhiều nhất một lần (chi phí khấu hao)?</li>
+<li>Chạy tay 10 yêu cầu của kịch bản: ghi các thời điểm đang giữ của <code>KH01</code>, <code>KH02</code> và kết quả sau mỗi yêu cầu.</li>
+<li>Nếu lưu toàn bộ lịch sử của khách trong list và đếm lại mỗi lần, 200.000 yêu cầu tốn khoảng bao nhiêu phép so sánh?</li>
+<li>Bộ dữ liệu thử: lập bảng ít nhất 6 đầu vào phủ đủ 5 bẫy ở mục 3, mỗi dòng ghi kết quả mong đợi (tính tay trước khi chạy) và kết quả chạy thật của bài làm.</li>
+<li>Độ phức tạp: ghi Big-O thời gian và bộ nhớ phụ của từng hàm, phương thức theo kích thước dữ liệu, kèm lý do.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm, phương thức còn trống trong <code>chong_spam.py</code>. Không đổi tên, tham số, thông báo; hàm, lớp ghi "Có sẵn" giữ nguyên; được thêm thuộc tính và hàm phụ.</li>
+<li>Được dùng <code>collections.deque</code>, <code>dict</code>, <code>set</code>; không dùng <code>Counter</code>, <code>defaultdict</code> trong <code>chong_spam.py</code>.</li>
+<li>Xử lý đủ 5 bẫy ở mục 3; <code>python chong_spam.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 6 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở những chỗ quyết định độ phức tạp.</li>
+</ul>
+<ul>
+<li>Tìm hiểu <code>collections.Counter</code> và <code>collections.defaultdict</code> (Lesson 04 chỉ nhắc tên): cách tạo, <code>most_common</code>, giá trị mặc định khi đọc khóa chưa có.</li>
+<li>Tạo <code>nghien_cuu.py</code>: đếm 300.000 lượt bị chặn của 5.000 khách bằng ba cách (dict với <code>get</code>, <code>defaultdict(int)</code>, <code>Counter</code>), kiểm tra ba kết quả bằng nhau, đo thời gian bằng <code>timeit</code>, in ba khách bị chặn nhiều nhất.</li>
+<li>Chỉ ra một chỗ dễ sai của <code>defaultdict</code>: đọc một khóa chưa có thì điều gì xảy ra với dict? Vì sao điều này nguy hiểm khi dùng cho bảng khách bị chặn? Ghi nguồn đã đọc.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex18</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-18">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-18</a> rồi chép các tệp vào kho: <code>chong_spam.py</code>, <code>test_chong_spam.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>chong_spam.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

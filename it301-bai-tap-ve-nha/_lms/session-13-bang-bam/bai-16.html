@@ -1,0 +1,48 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Bộ phận chất lượng tính điểm trung bình của hàng chục nghìn tài xế từ hàng trăm nghìn đánh giá mỗi tuần." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-16/minh_hoa.png" /></p>
+<p><em>Bộ phận chất lượng tính điểm trung bình của hàng chục nghìn tài xế từ hàng trăm nghìn đánh giá mỗi tuần.</em></p>
+<p>Sau mỗi chuyến, khách chấm tài xế từ 1 đến 5 sao. Bộ phận chất lượng của Xanh SM tính <strong>điểm trung bình</strong> của từng tài xế trong tuần và gửi lời nhắc nhở cho tài xế có điểm thấp. Danh sách đánh giá là list cặp <code>(mã tài xế, số sao)</code> theo thời gian; danh sách tài xế cần xét là list mã do trưởng nhóm chọn (một đội xe, một ca).</p>
+<p>Dữ liệu đánh giá có lỗi do ứng dụng bản cũ: mã tài xế có chữ thường hoặc khoảng trắng (chuẩn hóa bằng <code>normalize</code>, có sẵn), và số sao có thể sai (0, 6, 4.5, hoặc chuỗi <code>"5"</code>). Đánh giá có số sao không hợp lệ theo <code>is_valid_stars</code> (có sẵn) bị <strong>bỏ qua</strong>, không tính vào trung bình và không tính vào số đánh giá.</p>
+<p>Một tuần có khoảng 200.000 đánh giá; một lần xét có thể gồm 20.000 tài xế.</p>
+<p>Lời nhắc nhở ảnh hưởng tới thu nhập của tài xế (tài xế bị nhắc ba tuần liền sẽ bị tạm ngừng nhận chuyến giờ cao điểm), nên bộ phận chất lượng yêu cầu cách tính phải đúng và giải thích được: chỉ tính đánh giá hợp lệ, không nhắc tài xế có quá ít đánh giá.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>averages_v1(ratings, drivers)</code> và <code>averages_v2(ratings, drivers)</code></strong>: mỗi hàm cài một giải pháp, trả dict <code>mã tài xế (đã chuẩn hóa) -&gt; (trung bình, số đánh giá hợp lệ)</code>, theo thứ tự của <code>drivers</code>. Trung bình làm tròn 2 chữ số bằng <code>round(x, 2)</code>; tài xế chưa có đánh giá hợp lệ là <code>(None, 0)</code>. Tài xế có đánh giá nhưng không nằm trong <code>drivers</code> không xuất hiện. Hai hàm cho cùng kết quả nhưng <strong>khác nhau về cách làm</strong>.</p>
+<p><strong>2.2. <code>warning_lines(ratings, drivers, threshold)</code></strong>: dùng giải pháp bạn chọn; mỗi tài xế có <strong>ít nhất 3</strong> đánh giá hợp lệ và trung bình <strong>nhỏ hơn</strong> <code>threshold</code> là một dòng, theo thứ tự của <code>drivers</code>:</p>
+<pre><code>TX1002: 3.33 sao (3 đánh giá) - cần nhắc nhở&#10;Không có tài xế cần nhắc nhở&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Số sao sai.</strong> 0, 6, 4.5, <code>"5"</code> bị bỏ qua.</p>
+<p><strong>Bẫy 2 — Chưa có đánh giá.</strong> Tài xế không có đánh giá hợp lệ là <code>(None, 0)</code>, không được báo lỗi chia cho 0, không bị cảnh báo.</p>
+<p><strong>Bẫy 3 — Ít đánh giá.</strong> Tài xế chỉ có 1–2 đánh giá thấp chưa bị cảnh báo.</p>
+<p><strong>Bẫy 4 — Viết khác kiểu, tài xế ngoài danh sách.</strong> <code>tx1001</code> là <code>TX1001</code>; đánh giá của tài xế không được xét không ảnh hưởng gì.</p>
+<p><strong>Bẫy 5 — Tuần lớn.</strong> 200.000 đánh giá, 20.000 tài xế: <code>warning_lines</code> xong trong 2 giây. Giải pháp chậm vẫn phải đúng với dữ liệu nhỏ, vì test so sánh hai giải pháp trên 200 bộ dữ liệu ngẫu nhiên.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python diem_danh_gia.py</code> (đoạn chạy thử có sẵn ở cuối tệp) phải in ra đúng:</p>
+<pre><code>{'TX1001': (4.67, 3), 'TX1002': (3.33, 3), 'TX1003': (3.67, 3), 'TX1004': (None, 0)}&#10;TX1002: 3.33 sao (3 đánh giá) - cần nhắc nhở&#10;TX1003: 3.67 sao (3 đánh giá) - cần nhắc nhở&#10;True&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba phần sau:</p>
+<p><strong>(1) Đề xuất và phân tích nhiều giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output của các hàm: kiểu dữ liệu đầu vào, giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Đề xuất <strong>ít nhất hai giải pháp</strong> khác nhau về cách làm cho việc tính trung bình của từng tài xế. Với mỗi giải pháp: mô tả ý tưởng trong 2–3 câu, minh họa trên ví dụ ở mục 1, viết mã giả.</li>
+<li>Đo thời gian hai giải pháp bằng <code>timeit</code> với n = 10.000, 20.000, 40.000 đánh giá và k = n / 10 tài xế. Ghi bảng số đo, phiên bản Python và máy đo. Đếm thêm số phép so sánh bằng một biến đếm.</li>
+<li>So sánh các giải pháp theo bảng 5 tiêu chí: thời gian (Big-O), bộ nhớ phụ (Big-O), kết quả đo, độ dễ đọc và dễ bảo trì, mức phù hợp với bối cảnh của bài.</li>
+<li>Chọn giải pháp dùng cho hàm hiển thị và nêu lý do dựa trên bảng so sánh. Lựa chọn không có lý do không được tính điểm.</li>
+</ul>
+<p><strong>(2) Chạy tay</strong></p>
+<ul>
+<li>Với mỗi giải pháp, chạy tay 12 đánh giá của kịch bản: ghi tổng và số đánh giá của từng tài xế sau mỗi bước (giải pháp 1: sau mỗi tài xế; giải pháp 2: sau mỗi đánh giá), và số lần duyệt qua danh sách đánh giá.</li>
+</ul>
+<p><strong>(3) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm trong <code>diem_danh_gia.py</code>. Không đổi tên hàm, tham số, thông báo; hàm ghi "Có sẵn" giữ nguyên.</li>
+<li>Hai hàm <code>_v1</code>, <code>_v2</code> cho cùng kết quả trên mọi đầu vào nhưng khác nhau về cách làm.</li>
+<li>Không dùng <code>collections</code>, không dùng thư viện thống kê.</li>
+<li>Xử lý đủ 5 bẫy ở mục 3; <code>python diem_danh_gia.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 6 test có sẵn (các test về giải pháp chạy trên cả hai hàm <code>_v1</code>, <code>_v2</code>).</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích nêu ý tưởng và độ phức tạp ở đầu mỗi hàm.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex16</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-16">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-16</a> rồi chép các tệp vào kho: <code>diem_danh_gia.py</code>, <code>test_diem_danh_gia.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>diem_danh_gia.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

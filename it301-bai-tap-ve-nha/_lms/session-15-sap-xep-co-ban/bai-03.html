@@ -1,0 +1,59 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Shop điểm thấp nhất không bao giờ lên đầu bảng, còn vài điểm biến mất; kỹ sư phải xem vòng chèn ghi đè ở đâu." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-03/minh_hoa.png" /></p>
+<p><em>Shop điểm thấp nhất không bao giờ lên đầu bảng, còn vài điểm biến mất; kỹ sư phải xem vòng chèn ghi đè ở đâu.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm quản lý người bán của Lazada.</p>
+<p>Mỗi shop có <strong>điểm uy tín</strong> từ 0 đến 100, tính từ tỉ lệ giao đúng hạn, tỉ lệ hủy đơn và đánh giá của khách. Trang "Shop cần hỗ trợ" hiện các shop theo điểm tăng dần để nhân viên gọi cho shop điểm thấp nhất trước. Shop mới được thêm vào cuối bảng <strong>đã xếp</strong>, rồi bảng được xếp lại; vì gần như lúc nào cũng chỉ có một phần tử lệch, nhóm chọn Insertion sort (Lesson 03).</p>
+<p>Hàm <code>insertion_sort(scores)</code> theo đặc tả:</p>
+<ul>
+<li>Xếp tại chỗ list <code>scores</code> tăng dần, không trả về gì; list có thể rỗng, có thể có điểm trùng.</li>
+<li>Giải thuật: B1 coi phần tử đầu là phần đã xếp; B2 phần chưa xếp hết phần tử thì dừng; B3 lấy phần tử đầu của phần chưa xếp, <strong>giữ lại</strong> làm giá trị đang chèn; B4 đi từ cuối phần đã xếp sang trái, phần tử nào lớn hơn giá trị đang chèn thì dịch sang phải một ô, gặp phần tử không lớn hơn <strong>hoặc đi hết list</strong> thì dừng; B5 đặt giá trị đang chèn vào ô trống; B6 quay lại B2.</li>
+</ul>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): xếp năm điểm 78, 92, 85, 64, 97; rồi thêm một shop mới 55 điểm vào cuối bảng đã xếp <code>[61, 70, 84, 90]</code> và xếp lại. Shop mới có điểm thấp nhất, nên phải lên <strong>đầu</strong> bảng.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Điểm uy tín tăng dần: [64, 78, 85, 92, 97]&#10;Bảng sau khi thêm shop mới 55 điểm: [55, 61, 70, 84, 90]&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Nhân viên hỗ trợ người bán phản ánh:</p>
+<ul>
+<li>Trang "Shop cần hỗ trợ" có lúc hiện cùng một điểm hai, ba lần, còn vài shop biến mất khỏi bảng.</li>
+<li>Shop mới có điểm thấp nhất không bao giờ lên đầu bảng, nên không ai gọi cho shop đó.</li>
+<li>Thử với bảng đã xếp sẵn thì kết quả đúng, nên lỗi lọt qua đợt kiểm thử.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 03):</p>
+<ul>
+<li>Lần dịch đầu tiên ghi vào chính ô đang giữ giá trị cần chèn; giá trị đó phải được lưu ra biến trước.</li>
+<li>Vòng dịch có hai lối ra: gặp phần tử không lớn hơn, hoặc đã đi qua ô 0. Điều kiện <code>j &gt;= 0</code> đứng trước để không đọc <code>scores[-1]</code>.</li>
+<li>Luôn thử một list mà phần tử nhỏ nhất <strong>không</strong> nằm ở đầu.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>diem_uy_tin.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>def insertion_sort(scores):&#10;    # Xếp tại chỗ list điểm uy tín tăng dần bằng Insertion sort.&#10;    # Mỗi lượt: chèn phần tử thứ i vào đúng chỗ trong phần đã xếp bên trái.&#10;    for i in range(1, len(scores)):&#10;        j = i - 1&#10;        while j &gt; 0 and scores[j] &gt; scores[i]:&#10;            scores[j + 1] = scores[j]&#10;            j -= 1&#10;        scores[j + 1] = scores[i]&#10;&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    scores = [78, 92, 85, 64, 97]&#10;    insertion_sort(scores)&#10;    print(&quot;Điểm uy tín tăng dần:&quot;, scores)&#10;    board = [61, 70, 84, 90]&#10;    board.append(55)&#10;    insertion_sort(board)&#10;    print(&quot;Bảng sau khi thêm shop mới 55 điểm:&quot;, board)&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Điểm uy tín tăng dần: [78, 92, 92, 92, 97]&#10;Bảng sau khi thêm shop mới 55 điểm: [61, 70, 84, 90, 90]&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: 85 và 64 mất, 92 xuất hiện ba lần; ở bảng thứ hai, shop mới 55 điểm mất hẳn và 90 xuất hiện hai lần thay vì 55 lên đầu bảng.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay mã hiện tại trên <code>[78, 92, 85, 64, 97]</code>: với mỗi lượt <code>i</code>, ghi giá trị <code>scores[i]</code> trước và sau lần dịch đầu tiên, các ô bị dịch và list sau lượt.</li>
+<li>Dòng nào làm giá trị cần chèn bị mất? Vì sao chỉ mất khi có ít nhất một lần dịch?</li>
+<li>Dòng nào làm không phần tử nào được chèn lên ô 0? Chạy tay lượt chèn 55 vào <code>[61, 70, 84, 90]</code> với điều kiện hiện tại.</li>
+<li>Mỗi lỗi ứng với bước nào (B3, B4, B5)?</li>
+<li>Sau khi sửa, lượt chèn 55 dịch bao nhiêu phần tử và vòng dịch dừng vì lối ra nào?</li>
+<li>Nếu viết điều kiện thành <code>scores[j] &gt; key and j &gt;= 0</code> (đảo thứ tự hai vế) thì chuyện gì xảy ra khi chèn 55?</li>
+<li>Bảng đã xếp có n shop, thêm một shop mới vào cuối: hàm đúng tốn nhiều nhất và ít nhất bao nhiêu phép so sánh?</li>
+<li>Ghi bốn bộ dữ liệu thử: list rỗng; một phần tử; điểm trùng; phần tử nhỏ nhất ở cuối. Kèm kết quả mong đợi, tự chạy và ghi kết quả thật.</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>insertion_sort</code> trong <code>diem_uy_tin.py</code> đúng đặc tả. Không đổi tên hàm, tham số; không dùng <code>sort()</code>, <code>sorted()</code>.</li>
+<li>Không sửa đoạn chạy thử.</li>
+<li>Chạy <code>python diem_uy_tin.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex03</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-03">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-03</a> rồi chép các tệp vào kho: <code>diem_uy_tin.py</code>, <code>test_diem_uy_tin.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>diem_uy_tin.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

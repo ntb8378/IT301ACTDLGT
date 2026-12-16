@@ -1,0 +1,62 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Tài xế nhận sai thưởng vì số chuyến bị đếm lệch, và tác vụ đếm cuối ngày chạy quá giờ chốt sổ." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-05/minh_hoa.png" /></p>
+<p><em>Tài xế nhận sai thưởng vì số chuyến bị đếm lệch, và tác vụ đếm cuối ngày chạy quá giờ chốt sổ.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm chính sách tài xế của Xanh SM.</p>
+<p>Cuối mỗi ngày, hệ thống xuất <strong>nhật ký chuyến</strong>: một list mã tài xế, mỗi chuyến hoàn thành ghi một dòng. Từ nhật ký này, nhóm tính số chuyến của từng tài xế để trả <strong>thưởng theo số chuyến</strong> (ví dụ từ 2 chuyến trở lên trong khung giờ cao điểm). Ở Hà Nội, nhật ký một ngày có hàng trăm nghìn dòng và vài chục nghìn tài xế.</p>
+<p>Đặc tả:</p>
+<ul>
+<li><code>normalize(code)</code> (có sẵn): bỏ khoảng trắng hai đầu và đổi sang chữ in hoa. Ứng dụng tài xế bản cũ ghi mã kiểu <code>tx1001</code> nên mọi mã phải được chuẩn hóa <strong>trước khi đếm</strong>.</li>
+<li><code>count_trips(log)</code>: trả dict <code>mã đã chuẩn hóa -&gt; số chuyến</code>. Thứ tự khóa là thứ tự tài xế xuất hiện lần đầu trong nhật ký (dict của Python giữ thứ tự thêm khóa).</li>
+<li><code>drivers_reaching(counts, target)</code>: list tài xế có <strong>ít nhất</strong> <code>target</code> chuyến, theo thứ tự trong <code>counts</code>.</li>
+<li>Nhật ký 200.000 dòng của 40.000 tài xế phải đếm xong trong vài phần mười giây.</li>
+</ul>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): đếm nhật ký 8 dòng có mã viết thường, có khoảng trắng; in số chuyến và danh sách đạt thưởng từ 2 chuyến; sau đó đếm nhật ký 200.000 dòng.</p>
+<p>Kết quả của hàm này được chuyển thẳng sang bộ phận tài chính để chi thưởng, nên chỉ cần lệch một chuyến là tài xế nhận sai tiền: đếm thừa thì công ty chi sai, đếm thiếu thì tài xế khiếu nại.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Số chuyến: {'TX1001': 4, 'TX1002': 2, 'TX1003': 1, 'TX1004': 1}&#10;Đạt thưởng (từ 2 chuyến): ['TX1001', 'TX1002']&#10;Nhật ký lớn: 200000 dòng, 40000 tài xế, TX00007 chạy 5 chuyến&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Nhóm tài chính và tài xế phản ánh:</p>
+<ul>
+<li>Tài xế chạy 1 chuyến được ghi là 2 chuyến và nhận thưởng dù chưa đạt.</li>
+<li>Tài xế dùng ứng dụng bản cũ bị tách thành hai "tài xế" (<code>TX1001</code> và <code>tx1001</code>), mỗi bên một phần số chuyến, nên không đạt thưởng.</li>
+<li>Tác vụ đếm cuối ngày ở Hà Nội chạy hơn một giờ và có hôm không xong trước giờ chốt sổ.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 04 và Lesson 01):</p>
+<ul>
+<li>Mẫu đếm tần suất: <code>counts[key] = counts.get(key, 0) + 1</code>. Tham số thứ hai của <code>get</code> là giá trị khi khóa <strong>chưa có</strong>.</li>
+<li><code>key in counts</code> trên dict là tra cứu bảng băm, trung bình O(1). <code>list(counts)</code> tạo một list mới chứa mọi khóa, tốn O(k) với k khóa, và <code>in</code> trên list đó lại là O(k).</li>
+<li>Muốn hai cách viết của cùng một mã được coi là một khóa thì phải đưa chúng về <strong>cùng một chuỗi</strong> trước khi dùng làm khóa.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>dem_chuyen.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>def normalize(code):&#10;    &quot;&quot;&quot;Có sẵn. Mã tài xế chuẩn: bỏ khoảng trắng hai đầu, chữ in hoa.&quot;&quot;&quot;&#10;    return code.strip().upper()&#10;&#10;&#10;def count_trips(log):&#10;    # Trả dict mã tài xế (đã chuẩn hóa) -&gt; số chuyến, theo thứ tự tài xế xuất hiện lần đầu.&#10;    counts = {}&#10;    for code in log:&#10;        if code in list(counts):&#10;            counts[code] = counts[code] + 1&#10;        else:&#10;            counts[code] = counts.get(code, 1) + 1&#10;    return counts&#10;&#10;&#10;def drivers_reaching(counts, target):&#10;    # Danh sách tài xế có ít nhất target chuyến, theo thứ tự trong counts.&#10;    return [code for code in counts if counts[code] &gt;= target]&#10;&#10;&#10;log = [&quot;TX1001&quot;, &quot;TX1002&quot;, &quot;tx1001 &quot;, &quot;TX1003&quot;, &quot;TX1001&quot;, &quot; TX1002&quot;, &quot;TX1004&quot;, &quot;TX1001&quot;]&#10;counts = count_trips(log)&#10;print(&quot;Số chuyến:&quot;, counts)&#10;print(&quot;Đạt thưởng (từ 2 chuyến):&quot;, drivers_reaching(counts, 2))&#10;big_log = [&quot;TX%05d&quot; % (i % 40000) for i in range(200000)]&#10;big = count_trips(big_log)&#10;print(&quot;Nhật ký lớn:&quot;, len(big_log), &quot;dòng,&quot;, len(big), &quot;tài xế, TX00007 chạy&quot;, big[&quot;TX00007&quot;], &quot;chuyến&quot;)&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Số chuyến: {'TX1001': 4, 'TX1002': 2, 'tx1001 ': 2, 'TX1003': 2, ' TX1002': 2, 'TX1004': 2}&#10;Đạt thưởng (từ 2 chuyến): ['TX1001', 'TX1002', 'tx1001 ', 'TX1003', ' TX1002', 'TX1004']&#10;(chương trình đứng yên, không in thêm gì; phải bấm Ctrl + C để dừng)&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: tài xế chạy 1 chuyến được đếm 2, <code>tx1001</code> và <code>TX1002</code> thành khóa riêng, và tài xế ít chuyến cũng "đạt thưởng". Dòng cuối không hiện sau vài giây: chương trình chưa treo mà vẫn đang đếm, chỉ là rất chậm (thời gian phụ thuộc máy).</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay <code>count_trips</code> của mã hiện tại trên 8 dòng nhật ký: ghi <code>counts</code> sau mỗi dòng.</li>
+<li>Vì sao lần đầu gặp một tài xế lại ghi 2? Dòng nào gây lỗi và phải sửa thế nào?</li>
+<li><code>if code in list(counts)</code> tốn bao nhiêu bước khi dict đang có k khóa? Với nhật ký n dòng và k tài xế, cả hàm tốn bao nhiêu (Big-O)? Viết lại điều kiện để mỗi lần kiểm tra là O(1) trung bình. Có cần cả câu <code>if</code> không?</li>
+<li>Đo thời gian <code>count_trips</code> của mã hiện tại với nhật ký 10.000, 20.000, 40.000 dòng (k = n / 5 tài xế). Khi n gấp đôi, thời gian tăng khoảng mấy lần? Đo lại sau khi sửa.</li>
+<li>Mã phải được chuẩn hóa ở đâu: trước khi tra dict, hay khi in kết quả? Điều gì xảy ra nếu chỉ chuẩn hóa khi in?</li>
+<li>Sau khi sửa, thứ tự khóa trong <code>counts</code> là gì với nhật ký mẫu? Vì sao <code>drivers_reaching</code> không cần sắp xếp mà vẫn cho thứ tự ổn định?</li>
+<li>Ghi năm bộ dữ liệu thử: nhật ký rỗng; một dòng; cùng một mã viết ba kiểu; ngưỡng thưởng bằng đúng số chuyến; không ai đạt thưởng. Kèm kết quả mong đợi.</li>
+<li>Bộ nhớ phụ của <code>count_trips</code> sau khi sửa là bao nhiêu theo k? Vì sao đổi bộ nhớ lấy tốc độ ở đây là đáng?</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>count_trips</code> trong <code>dem_chuyen.py</code>. Không đổi tên hàm, tham số; không sửa <code>normalize</code>.</li>
+<li>Nhật ký 200.000 dòng của 40.000 tài xế phải đếm xong trong 2 giây.</li>
+<li>Chạy <code>python dem_chuyen.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex05</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-05">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-05</a> rồi chép các tệp vào kho: <code>dem_chuyen.py</code>, <code>test_dem_chuyen.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>dem_chuyen.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

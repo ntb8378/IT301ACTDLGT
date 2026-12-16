@@ -1,0 +1,60 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Trưởng ca thấy mọi quận cùng một danh sách chuyến và điều xe dự phòng tới quận không có khách." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-07/minh_hoa.png" /></p>
+<p><em>Trưởng ca thấy mọi quận cùng một danh sách chuyến và điều xe dự phòng tới quận không có khách.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm điều phối khung giờ cao điểm của Xanh SM.</p>
+<p>Trước giờ cao điểm, bảng điều phối hiển thị các <strong>chuyến đang chờ xe theo quận</strong> để trưởng ca điều thêm xe tới quận đông. Đầu vào là list các cặp <code>(mã chuyến, quận đón khách)</code> theo thứ tự khách đặt, và list các quận mà trưởng ca đang theo dõi.</p>
+<p>Đặc tả:</p>
+<ul>
+<li><code>group_by_district(trips, districts)</code>: trả dict. Mỗi quận trong <code>districts</code> là một khóa (đúng thứ tự của <code>districts</code>, <strong>kể cả quận chưa có chuyến</strong>, để bảng luôn hiện đủ các cột); giá trị là list mã chuyến của quận đó theo thứ tự đặt. Chuyến ở quận ngoài danh sách được gom vào khóa <code>"Khác"</code>, đặt sau cùng; khóa này chỉ có khi có ít nhất một chuyến như vậy.</li>
+<li><code>busiest(groups)</code>: quận có <strong>nhiều chuyến nhất</strong>; nếu bằng nhau thì lấy quận đứng trước; <code>groups</code> rỗng thì trả <code>None</code>. Trưởng ca điều xe dự phòng tới quận này.</li>
+<li>Mỗi quận phải có <strong>list riêng</strong> của mình: thêm chuyến vào một quận không được làm đổi quận khác.</li>
+</ul>
+<p>Ví dụ: với bảy chuyến của kịch bản và danh sách theo dõi <code>Ba Đình</code>, <code>Cầu Giấy</code>, <code>Hai Bà Trưng</code>, quận <code>Ba Đình</code> có <code>CX101</code>, <code>CX103</code>, <code>CX106</code>; quận <code>Hai Bà Trưng</code> có list rỗng; <code>Long Biên</code>, <code>Gia Lâm</code> không được theo dõi nên hai chuyến đó vào <code>"Khác"</code>.</p>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): gom bảy chuyến, in từng quận và list chuyến, rồi in quận đông nhất.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Ba Đình -&gt; ['CX101', 'CX103', 'CX106']&#10;Cầu Giấy -&gt; ['CX102', 'CX105']&#10;Hai Bà Trưng -&gt; []&#10;Khác -&gt; ['CX104', 'CX107']&#10;Đông nhất: Ba Đình&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Trưởng ca phản ánh:</p>
+<ul>
+<li>Mọi quận trên bảng đều hiện <strong>cùng một danh sách</strong> gồm tất cả chuyến của các quận được theo dõi, kể cả quận chưa có ai đặt xe.</li>
+<li>Cột "Khác" chỉ hiện một chuyến, dù có nhiều khách đặt xe ở quận ngoài danh sách.</li>
+<li>Hệ thống báo quận đông nhất là <code>Hai Bà Trưng</code>, nơi không có chuyến nào; xe dự phòng bị điều tới đó.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 04):</p>
+<ul>
+<li>Gom nhóm: dict mà mỗi giá trị là <strong>một list riêng</strong>. <code>dict.fromkeys(keys, [])</code> dùng <strong>cùng một</strong> list cho mọi khóa: thêm vào list của một khóa là thêm cho tất cả.</li>
+<li><code>groups.setdefault(key, [])</code> trả list sẵn có của khóa, lần đầu thì tạo list rỗng mới rồi trả list đó; sau đó <code>append</code> vào list.</li>
+<li><code>max(groups, key=len)</code> duyệt các <strong>khóa</strong> và so <code>len(khóa)</code>, tức là độ dài tên quận, không phải số chuyến.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>gom_chuyen.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>def group_by_district(trips, districts):&#10;    # trips: list các cặp (mã chuyến, quận đón khách); districts: list quận cần hiển thị.&#10;    # Trả dict: mỗi quận trong districts (đúng thứ tự, kể cả quận chưa có chuyến) -&gt; list mã chuyến&#10;    # theo thứ tự trong trips; chuyến ở quận ngoài districts gom vào khóa &quot;Khác&quot; (chỉ có khi có ít nhất một chuyến).&#10;    groups = dict.fromkeys(districts, [])&#10;    for code, district in trips:&#10;        if district in groups:&#10;            groups[district].append(code)&#10;        else:&#10;            groups[&quot;Khác&quot;] = [code]&#10;    return groups&#10;&#10;&#10;def busiest(groups):&#10;    # Quận có nhiều chuyến nhất; bằng nhau thì lấy quận đứng trước. groups rỗng thì trả None.&#10;    if not groups:&#10;        return None&#10;    return max(groups, key=len)&#10;&#10;&#10;trips = [(&quot;CX101&quot;, &quot;Ba Đình&quot;), (&quot;CX102&quot;, &quot;Cầu Giấy&quot;), (&quot;CX103&quot;, &quot;Ba Đình&quot;), (&quot;CX104&quot;, &quot;Long Biên&quot;),&#10;         (&quot;CX105&quot;, &quot;Cầu Giấy&quot;), (&quot;CX106&quot;, &quot;Ba Đình&quot;), (&quot;CX107&quot;, &quot;Gia Lâm&quot;)]&#10;groups = group_by_district(trips, [&quot;Ba Đình&quot;, &quot;Cầu Giấy&quot;, &quot;Hai Bà Trưng&quot;])&#10;for district in groups:&#10;    print(district, &quot;-&gt;&quot;, groups[district])&#10;print(&quot;Đông nhất:&quot;, busiest(groups))&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Ba Đình -&gt; ['CX101', 'CX102', 'CX103', 'CX105', 'CX106']&#10;Cầu Giấy -&gt; ['CX101', 'CX102', 'CX103', 'CX105', 'CX106']&#10;Hai Bà Trưng -&gt; ['CX101', 'CX102', 'CX103', 'CX105', 'CX106']&#10;Khác -&gt; ['CX107']&#10;Đông nhất: Hai Bà Trưng&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: ba quận cùng hiện một list năm chuyến, <code>"Khác"</code> chỉ còn <code>CX107</code>, và quận "đông nhất" là quận có tên dài nhất.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay <code>group_by_district</code> của mã hiện tại trên bảy chuyến: ghi <code>groups</code> sau mỗi chuyến. Có bao nhiêu đối tượng list khác nhau trong <code>groups</code>? Dùng <code>id(...)</code> để kiểm chứng.</li>
+<li>Vì sao <code>dict.fromkeys(districts, [])</code> làm mọi quận dùng chung một list? Viết lại phần khởi tạo để mỗi quận có list riêng.</li>
+<li>Dòng nào làm <code>"Khác"</code> chỉ còn chuyến cuối? Sửa bằng <code>setdefault</code> hoặc bằng <code>if</code> kiểm tra khóa. Hai cách có cùng độ phức tạp không?</li>
+<li><code>max(groups, key=len)</code> so sánh cái gì? Với kịch bản, vì sao kết quả là <code>Hai Bà Trưng</code>? Viết lại <code>busiest</code> bằng một vòng lặp, đúng quy tắc "bằng nhau thì lấy quận đứng trước".</li>
+<li>Nếu đổi điều kiện trong <code>busiest</code> từ <code>&gt;</code> sang <code>&gt;=</code>, quận nào được chọn khi hai quận bằng số chuyến? Vì sao đặc tả cần quy tắc rõ ràng cho trường hợp bằng nhau?</li>
+<li>Với n chuyến và k quận theo dõi, <code>group_by_district</code> sau khi sửa tốn bao nhiêu (Big-O)? Kiểm tra <code>district in groups</code> tốn bao nhiêu và vì sao không kiểm tra <code>district in districts</code>?</li>
+<li>Ghi năm bộ dữ liệu thử: không có chuyến; mọi chuyến đều ở quận ngoài danh sách; danh sách quận rỗng; hai quận bằng số chuyến; quận có tên dài nhất nhưng ít chuyến nhất. Kèm kết quả mong đợi.</li>
+<li>Thứ tự khóa của dict trả về sau khi sửa là gì? Vì sao <code>"Khác"</code> luôn đứng cuối mà không cần sắp xếp?</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>group_by_district</code> và <code>busiest</code> trong <code>gom_chuyen.py</code>. Không đổi tên hàm, tham số, tên khóa <code>"Khác"</code>.</li>
+<li>Chạy <code>python gom_chuyen.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex07</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-07">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-07</a> rồi chép các tệp vào kho: <code>gom_chuyen.py</code>, <code>test_gom_chuyen.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>gom_chuyen.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

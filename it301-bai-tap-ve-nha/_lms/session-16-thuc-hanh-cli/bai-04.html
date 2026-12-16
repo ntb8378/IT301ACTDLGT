@@ -1,0 +1,35 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Nhân viên cửa ra máy bay Vietjet gọi khách theo nhóm và hàng ghế" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-16-thuc-hanh-cli/bai-04/minh_hoa.png" /></p>
+<p><em>Nhân viên cửa ra máy bay Vietjet gọi khách theo nhóm và hàng ghế</em></p>
+<p>Ở cửa ra máy bay của <strong>Vietjet Air</strong>, nhân viên mời khách theo thứ tự: khách <strong>Hỗ trợ đặc biệt</strong> (người cao tuổi, gia đình có trẻ nhỏ) trước, rồi <strong>SkyBoss</strong>, rồi <strong>Thường</strong>. Trong cùng nhóm, khách ngồi <strong>hàng cuối máy bay lên trước</strong> để lối đi không bị tắc; cùng hàng thì theo chữ ghế A đến F. Khách check-in liên tục nên danh sách luôn được xếp lại; vì danh sách thường <strong>gần như đã xếp</strong>, nhóm chọn <strong>Insertion sort</strong> (Session 15) trên bản chép.</p>
+<p>Bạn xây dựng module <strong>"Vietjet Boarding CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Dữ liệu mẫu <code>make_passengers()</code> có 6 khách <code>[mã vé, nhóm, ghế]</code>. Mã vé dạng <code>VJ</code> và 4 chữ số; nhóm không phân biệt hoa thường; ghế gồm hàng 1 đến 40 và chữ A đến F (<code>31F</code>), không phân biệt hoa thường.</p>
+<p><strong>Chức năng 1 — Xem thứ tự lên máy bay</strong> (<code>1. VJ1004 | Hỗ trợ đặc biệt | ghế 18B</code>; không còn ai thì <code>Không còn khách chờ</code>). <strong>Chức năng 2 — Check-in.</strong> <strong>Chức năng 3 — Mời k khách</strong> đầu danh sách lên máy bay (xóa khỏi danh sách chờ, in <code>Mời lên máy bay: &lt;mã&gt;, &lt;mã&gt;</code>). <strong>Chức năng 4 — Thoát.</strong></p>
+<p>Thông báo lỗi (in sau <code>Lỗi:</code>): <code>Mã vé phải có dạng VJ và 4 chữ số</code>, <code>Hành khách đã check-in: &lt;mã&gt;</code>, <code>Nhóm phải là một trong: Hỗ trợ đặc biệt, SkyBoss, Thường</code>, <code>Ghế phải gồm hàng 1-40 và chữ A-F, ví dụ 31F</code>, <code>Ghế &lt;ghế&gt; đã có người</code>, <code>Số khách phải từ 1 đến &lt;n&gt;</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== VIETJET AIR - THỨ TỰ LÊN MÁY BAY =====&#10;1. Xem thứ tự lên máy bay&#10;2. Check-in hành khách&#10;3. Mời khách lên máy bay&#10;4. Thoát&#10;Chọn chức năng (1-4): 1&#10;1. VJ1004 | Hỗ trợ đặc biệt | ghế 18B&#10;2. VJ1002 | SkyBoss | ghế 2A&#10;3. VJ1006 | SkyBoss | ghế 1C&#10;4. VJ1005 | Thường | ghế 31A&#10;5. VJ1003 | Thường | ghế 31F&#10;6. VJ1001 | Thường | ghế 12C&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 2&#10;Mã vé: vj1007&#10;Nhóm (Hỗ trợ đặc biệt / SkyBoss / Thường): thường&#10;Ghế: 25d&#10;Đã check-in VJ1007&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 2&#10;Mã vé: VJ1008&#10;Nhóm (Hỗ trợ đặc biệt / SkyBoss / Thường): Thường&#10;Ghế: 31f&#10;Lỗi: Ghế 31F đã có người&#10;&#10;[menu chính]&#10;Chọn chức năng (1-4): 2&#10;Mã vé: VJ1009&#10;Nhóm (Hỗ trợ đặc biệt / SkyBoss / Thường): VIP&#10;Ghế: 3A&#10;Lỗi: Nhóm phải là một trong: Hỗ trợ đặc biệt, SkyBoss, Thường&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Ba khóa xếp.</strong> Nhóm trước; trong nhóm hàng <strong>lớn</strong> trước; cùng hàng chữ ghế nhỏ trước (<code>31A</code> trước <code>31F</code>).</p>
+<p><strong>Bẫy 2 — Viết khác kiểu.</strong> <code>vj1007</code>, <code>thường</code>, <code>25d</code> là hợp lệ và được lưu dạng chuẩn.</p>
+<p><strong>Bẫy 3 — Trùng.</strong> Mã vé đã check-in; ghế đã có người (kể cả viết thường).</p>
+<p><strong>Bẫy 4 — Mời quá số khách.</strong> k = 0, k lớn hơn số khách chờ, chữ; mời hết thì danh sách trống.</p>
+<p><strong>Bẫy 5 — Không sửa danh sách check-in</strong> khi chỉ xem thứ tự; không dùng <code>sort()</code>, <code>sorted()</code>.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Thiết kế khóa so sánh hai khách theo ba tiêu chí (hàng giảm dần trong khi các tiêu chí khác tăng dần: làm thế nào?).</li>
+<li>Giải thuật Insertion sort từng bước, lưu đồ; chạy tay trên 6 khách mẫu.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>len_may_bay.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 4 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session16_TH04</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-04">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-04</a> rồi chép các tệp vào kho: <code>len_may_bay.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

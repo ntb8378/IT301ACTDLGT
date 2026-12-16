@@ -1,0 +1,72 @@
+[
+ {
+  "n": 1,
+  "t": "Bài 1: Hệ thống bảng giá rau củ trong ngày của Bách Hóa Xanh",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 5290
+ },
+ {
+  "n": 2,
+  "t": "Bài 2: Hệ thống quản lý lô thuốc theo hạn dùng của Pharmacity",
+  "l": "Dễ",
+  "h2": 5,
+  "len": 5531
+ },
+ {
+  "n": 3,
+  "t": "Bài 3: Hệ thống lịch suất chiếu của Galaxy Cinema",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 5800
+ },
+ {
+  "n": 4,
+  "t": "Bài 4: Hệ thống thứ tự lên máy bay của Vietjet Air",
+  "l": "Trung bình",
+  "h2": 5,
+  "len": 5485
+ },
+ {
+  "n": 5,
+  "t": "Bài 5: Hệ thống xếp sản phẩm theo giá của Điện Máy Xanh",
+  "l": "Khá",
+  "h2": 5,
+  "len": 5912
+ },
+ {
+  "n": 6,
+  "t": "Bài 6: Hệ thống hàng chờ pha chế của The Coffee House",
+  "l": "Khá",
+  "h2": 5,
+  "len": 5700
+ },
+ {
+  "n": 7,
+  "t": "Bài 7: Hệ thống lịch hẹn khám trong ngày của Vinmec",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 5577
+ },
+ {
+  "n": 8,
+  "t": "Bài 8: Hệ thống tìm tài xế gần nhất của Ahamove",
+  "l": "Giỏi",
+  "h2": 5,
+  "len": 5395
+ },
+ {
+  "n": 9,
+  "t": "Bài 9: Hệ thống bảng giao dịch lớn trong ngày của MB Bank",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 6144
+ },
+ {
+  "n": 10,
+  "t": "Bài 10: Hệ thống báo cáo mẫu máy bán chạy của FPT Shop",
+  "l": "Xuất sắc",
+  "h2": 5,
+  "len": 6032
+ }
+]

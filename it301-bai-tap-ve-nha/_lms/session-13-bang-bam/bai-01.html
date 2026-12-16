@@ -1,0 +1,63 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Tổng đài viên chờ vài giây cho mỗi lần tra tài xế, trong khi bảng băm lẽ ra trả lời ngay." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-01/minh_hoa.png" /></p>
+<p><em>Tổng đài viên chờ vài giây cho mỗi lần tra tài xế, trong khi bảng băm lẽ ra trả lời ngay.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm điều phối của Xanh SM, hãng taxi và xe ôm công nghệ dùng xe điện.</p>
+<p>Tổng đài viên tra <strong>tên tài xế theo mã tài xế</strong> hàng trăm lần mỗi ca: khách gọi báo để quên đồ, tài xế gọi xin hỗ trợ, bộ phận an toàn cần xác minh người đang chở khách. Mã tài xế có dạng <code>TX</code> theo sau là các chữ số, ví dụ <code>TX1001</code>. Số tài xế lên tới hàng chục nghìn ở mỗi thành phố, nên nhóm đã cài <strong>danh bạ tài xế</strong> bằng bảng băm chaining (Lesson 02) thay vì list.</p>
+<p>Lớp <code>DriverTable</code> được viết theo đặc tả sau:</p>
+<ul>
+<li><code>DriverTable(capacity)</code>: bảng có <code>capacity</code> ô; mỗi ô là list các cặp <code>[mã, tên]</code>.</li>
+<li><code>_index(code)</code>: hàm băm cố định của nhóm: <code>h</code> bắt đầu bằng 0; với từng ký tự <code>ch</code> của mã, <code>h = h * 31 + ord(ch)</code>; chỉ số ô là <code>h % số ô của bảng</code>.</li>
+<li><code>put(code, name)</code>: mã đã có thì cập nhật tên, chưa có thì thêm cặp mới vào cuối ô.</li>
+<li><code>get(code, default=None)</code>: trả tên, không có thì trả <code>default</code>.</li>
+<li><code>used_buckets()</code>, <code>longest_bucket()</code>: số ô đang có ít nhất một cặp; số cặp của ô dài nhất. Hai hàm này dùng để theo dõi sức khỏe của bảng.</li>
+</ul>
+<p>Mỗi lần tra, <code>get</code> chỉ duyệt <strong>một ô</strong>. Vì vậy tốc độ tra phụ thuộc vào việc các mã có được rải đều ra nhiều ô hay không: nếu hàng nghìn mã dồn vào vài ô, mỗi lần tra phải so sánh hàng nghìn cặp, không khác gì tìm trong list.</p>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): tạo bảng 16 ô, thêm 12 tài xế, trong đó có các mã chỉ khác nhau ở thứ tự chữ số (<code>TX1001</code>, <code>TX1010</code>, <code>TX1100</code>); in chỉ số ô của vài mã, số ô đang dùng, ô dài nhất, rồi tra hai mã.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Số tài xế: 12 | số ô: 16&#10;Ô của TX1001, TX1010, TX2100: 4 2 3&#10;Số ô đang dùng: 9 | ô dài nhất: 2 cặp&#10;TX2100 -&gt; Tài xế 12 | TX9999 -&gt; không có&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Tổng đài viên và nhóm vận hành phản ánh:</p>
+<ul>
+<li>Ở thành phố lớn, tra một tài xế mất vài giây, trong khi lúc thử với vài chục tài xế thì rất nhanh.</li>
+<li>Bảng theo dõi sức khỏe cho thấy bảng 16 ô nhưng chỉ có tối đa 8 ô từng được dùng; các ô từ 8 đến 15 luôn rỗng, kể cả khi bảng được tạo với 32.768 ô.</li>
+<li>Các mã chỉ khác nhau ở thứ tự chữ số (<code>TX1001</code>, <code>TX1010</code>, <code>TX1100</code>) luôn nằm chung một ô.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 01, 02):</p>
+<ul>
+<li>Hàm băm biến khóa thành chỉ số ô. Cùng khóa luôn cho cùng chỉ số; khóa khác nhau <strong>nên</strong> cho chỉ số khác nhau càng nhiều càng tốt.</li>
+<li>Nhân <code>h</code> với 31 trước khi cộng mã ký tự tiếp theo làm <strong>thứ tự</strong> ký tự ảnh hưởng tới kết quả. Chỉ cộng mã các ký tự thì mọi hoán vị của cùng các ký tự cho cùng <code>h</code>.</li>
+<li>Chỉ số ô phải nằm trong khoảng <code>0</code> đến <code>số ô − 1</code> của <strong>chính bảng đó</strong>.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>danh_ba_tai_xe.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>class DriverTable:&#10;    # Bảng băm chaining: mỗi ô là list các cặp [mã tài xế, tên tài xế].&#10;    # Hàm băm theo đặc tả: h bắt đầu bằng 0, với từng ký tự ch: h = h * 31 + ord(ch);&#10;    # chỉ số ô là h chia lấy dư cho số ô hiện có của bảng.&#10;    def __init__(self, capacity=8):&#10;        self._capacity = capacity&#10;        self._buckets = [[] for _ in range(capacity)]&#10;        self._size = 0&#10;&#10;    def _index(self, code):&#10;        h = 0&#10;        for ch in code:&#10;            h = h + ord(ch)&#10;        return h % 8&#10;&#10;    def put(self, code, name):&#10;        bucket = self._buckets[self._index(code)]&#10;        for pair in bucket:&#10;            if pair[0] == code:&#10;                pair[1] = name&#10;                return&#10;        bucket.append([code, name])&#10;        self._size += 1&#10;&#10;    def get(self, code, default=None):&#10;        for pair in self._buckets[self._index(code)]:&#10;            if pair[0] == code:&#10;                return pair[1]&#10;        return default&#10;&#10;    def used_buckets(self):&#10;        return sum(1 for bucket in self._buckets if bucket)&#10;&#10;    def longest_bucket(self):&#10;        return max(len(bucket) for bucket in self._buckets)&#10;&#10;&#10;table = DriverTable(16)&#10;codes = [&quot;TX1001&quot;, &quot;TX1002&quot;, &quot;TX1003&quot;, &quot;TX1004&quot;, &quot;TX1005&quot;, &quot;TX1006&quot;,&#10;         &quot;TX1010&quot;, &quot;TX1100&quot;, &quot;TX2001&quot;, &quot;TX1020&quot;, &quot;TX1200&quot;, &quot;TX2100&quot;]&#10;for number, code in enumerate(codes, 1):&#10;    table.put(code, &quot;Tài xế %d&quot; % number)&#10;print(&quot;Số tài xế:&quot;, table._size, &quot;| số ô:&quot;, table._capacity)&#10;print(&quot;Ô của TX1001, TX1010, TX2100:&quot;, table._index(&quot;TX1001&quot;), table._index(&quot;TX1010&quot;), table._index(&quot;TX2100&quot;))&#10;print(&quot;Số ô đang dùng:&quot;, table.used_buckets(), &quot;| ô dài nhất:&quot;, table.longest_bucket(), &quot;cặp&quot;)&#10;print(&quot;TX2100 -&gt;&quot;, table.get(&quot;TX2100&quot;), &quot;| TX9999 -&gt;&quot;, table.get(&quot;TX9999&quot;, &quot;không có&quot;))&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Số tài xế: 12 | số ô: 16&#10;Ô của TX1001, TX1010, TX2100: 6 6 7&#10;Số ô đang dùng: 6 | ô dài nhất: 5 cặp&#10;TX2100 -&gt; Tài xế 12 | TX9999 -&gt; không có&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: <code>TX1001</code> và <code>TX1010</code> rơi vào cùng ô 6, bảng 16 ô chỉ dùng 6 ô (đều dưới 8) và có ô chứa 5 cặp. Kết quả tra vẫn đúng tên, nên lỗi không lộ ra ở các test chức năng thông thường mà chỉ lộ ra khi dữ liệu lớn.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay <code>_index("TX1001")</code> và <code>_index("TX1010")</code> với mã hiện tại: ghi <code>h</code> sau từng ký tự. Vì sao hai mã cho cùng <code>h</code>?</li>
+<li>Với mã gồm <code>TX</code> và 5 chữ số, giá trị <code>h</code> của mã hiện tại nằm trong khoảng nào? Từ đó, dù bảng có 32.768 ô thì tối đa bao nhiêu ô có thể được dùng?</li>
+<li>Dòng nào làm các ô từ 8 trở đi luôn rỗng? Sửa thế nào để chỉ số luôn nằm trong <code>0</code> đến <code>số ô − 1</code> của bảng hiện tại?</li>
+<li>Chạy tay lại <code>_index("TX1001")</code> và <code>_index("TX1010")</code> với hàm băm đúng đặc tả trên bảng 16 ô (chỉ cần ghi <code>h % 16</code> sau mỗi ký tự để số nhỏ). Hai mã còn chung ô không?</li>
+<li>Với 20.000 tài xế, ô dài nhất của mã hiện tại là bao nhiêu cặp (chạy thử để biết)? Sau khi sửa là bao nhiêu? Một lần <code>get</code> trung bình phải so sánh bao nhiêu cặp trong mỗi trường hợp?</li>
+<li>Vì sao <code>put</code> và <code>get</code> vẫn trả đúng tên dù hàm băm kém? Lỗi hàm băm ảnh hưởng tới điều gì: tính đúng hay tốc độ?</li>
+<li>Ghi bốn bộ dữ liệu thử: hai mã hoán vị chữ số; một mã có chỉ số lớn hơn 8 trên bảng 16 ô; mã không có trong bảng; cập nhật tên của mã đã có. Kèm kết quả mong đợi.</li>
+<li>Nếu sau này nhóm tăng số ô của bảng từ 16 lên 32 nhưng quên sửa lỗi ở dòng <code>return</code>, điều gì xảy ra với 16 ô mới?</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>_index</code> trong <code>danh_ba_tai_xe.py</code> đúng đặc tả. Không đổi tên lớp, phương thức, tham số.</li>
+<li>Không sửa <code>put</code>, <code>get</code>, <code>used_buckets</code>, <code>longest_bucket</code>.</li>
+<li>Chạy <code>python danh_ba_tai_xe.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex01</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-01">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-01</a> rồi chép các tệp vào kho: <code>danh_ba_tai_xe.py</code>, <code>test_danh_ba_tai_xe.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>danh_ba_tai_xe.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

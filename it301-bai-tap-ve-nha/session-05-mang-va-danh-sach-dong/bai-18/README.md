@@ -81,12 +81,10 @@ Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:
 
 - Tìm hiểu `collections.deque` của thư viện chuẩn: thao tác nào O(1) ở cả hai đầu, truy cập theo chỉ số ở giữa thì sao.
 - Tạo `nghien_cuu.py`: đo bằng `timeit` thời gian lấy hết n phần tử với n = 25.000, 50.000, 100.000 bằng ba cách: `list.pop(0)`, `DispatchQueue` của bạn, `deque.popleft()`. Giải thích kết quả theo Big-O; khi nào bạn chọn `deque` cho hệ thống thật?
-- Được tra cứu tài liệu và hỏi AI để tìm hiểu; phải ghi nguồn và viết lại bằng lời của bạn.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session05_Ex18`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-05-mang-va-danh-sach-dong/bai-18 rồi chép các tệp vào kho: `dieu_phoi.py`, `test_dieu_phoi.py`, `PHAN_TICH.md`.
 3. Viết mã trong `dieu_phoi.py`, điền phần phân tích và phần nghiên cứu mở rộng vào `PHAN_TICH.md`. Tạo thêm `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần phân tích và mã chính (tự làm, không dùng AI); AI-1 cho phần nghiên cứu mở rộng (được hỏi AI để tìm hiểu, phải ghi nguồn và tự kiểm chứng).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

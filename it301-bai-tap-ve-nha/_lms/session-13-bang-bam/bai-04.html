@@ -1,0 +1,62 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Màn hình theo dõi báo số tài xế gấp đôi thực tế và bảng không mở rộng đúng lúc." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-04/minh_hoa.png" /></p>
+<p><em>Màn hình theo dõi báo số tài xế gấp đôi thực tế và bảng không mở rộng đúng lúc.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm nền tảng của Xanh SM.</p>
+<p>Mỗi khi mở thêm thành phố, số tài xế tăng từ vài chục lên hàng chục nghìn chỉ trong vài tháng. Nhóm không biết trước số tài xế, nên bảng tra tài xế <code>DriverIndex</code> phải <strong>tự mở rộng</strong> như Lesson 03: bắt đầu với 8 ô, và mỗi khi hệ số tải vượt ngưỡng thì tăng gấp đôi số ô.</p>
+<p>Đặc tả của <code>DriverIndex</code>:</p>
+<ul>
+<li><code>load_factor()</code>: số cặp chia số ô, là <strong>số thực</strong> (ví dụ 7 / 8 = 0,875).</li>
+<li><code>put(code, name)</code>: mã đã có thì cập nhật tên, không đổi số cặp và không mở rộng. Mã mới thì thêm cặp, tăng <code>_size</code>, rồi nếu hệ số tải <strong>lớn hơn</strong> 0,75 thì gọi <code>_resize()</code>.</li>
+<li><code>_resize()</code>: giữ lại list ô cũ, gấp đôi <code>_capacity</code>, tạo list ô mới toàn ô rỗng, rồi đặt <strong>từng cặp</strong> của các ô cũ vào ô theo <code>_index</code> mới. Số cặp <code>_size</code> không đổi.</li>
+<li>Ngưỡng 0,75 nghĩa là: bảng 8 ô mở rộng khi thêm tài xế thứ <strong>7</strong> (7 / 8 = 0,875); bảng 16 ô mở rộng khi thêm tài xế thứ <strong>13</strong>.</li>
+</ul>
+<p>Nhóm vận hành có một màn hình theo dõi bảng, in số ô, số cặp (<code>size()</code>) và hệ số tải. Các con số này được dùng để quyết định cấp thêm bộ nhớ cho máy chủ, nên phải đúng.</p>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): thêm 13 tài xế <code>TX1001</code> đến <code>TX1013</code>; in số ô, <code>size()</code> và hệ số tải sau tài xế thứ 6, 7 và 13; cuối cùng đếm số tài xế tra đúng tên.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Sau  6 tài xế:  8 ô, size  6, hệ số tải 0.75&#10;Sau  7 tài xế: 16 ô, size  7, hệ số tải 0.4375&#10;Sau 13 tài xế: 32 ô, size 13, hệ số tải 0.40625&#10;Tra đúng: 13/13&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Nhóm vận hành phản ánh:</p>
+<ul>
+<li>Màn hình theo dõi luôn hiện hệ số tải là 0.</li>
+<li>Sau tài xế thứ 6 bảng vẫn 8 ô (đúng), nhưng sau tài xế thứ 7 bảng vẫn chưa mở rộng; và sau 13 tài xế, <code>size()</code> báo <strong>29</strong>.</li>
+<li>Thử nhập 1.000 tài xế, màn hình báo <code>size()</code> là 2.024 và bảng 2.048 ô; nhóm hạ tầng suýt cấp gấp đôi bộ nhớ cho máy chủ.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 03):</p>
+<ul>
+<li>Hệ số tải = số cặp / số ô. Phép <code>//</code> là chia lấy phần nguyên: <code>7 // 8</code> là <code>0</code>.</li>
+<li>Mở rộng: tạo bảng gấp đôi và <strong>băm lại</strong> mọi khóa vì chỉ số ô phụ thuộc số ô.</li>
+<li><code>_resize</code> chỉ di chuyển các cặp đã có, không thêm khóa mới, nên không được làm đổi <code>_size</code>. Gọi <code>put</code> bên trong <code>_resize</code> làm <code>_size</code> tăng thêm mỗi cặp một lần, và có thể kích hoạt thêm một lần mở rộng ngay giữa lúc đang mở rộng.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>bang_tai_xe_mo_rong.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>class DriverIndex:&#10;    # Bảng băm chaining tự mở rộng (Lesson 03).&#10;    # load_factor(): số cặp chia số ô (số thực, ví dụ 7 / 8 = 0.875).&#10;    # put: sau khi THÊM khóa mới, nếu hệ số tải lớn hơn 0.75 thì gọi _resize().&#10;    # _resize(): gấp đôi số ô, đặt lại MỌI cặp vào ô theo _index mới; số cặp không đổi.&#10;    def __init__(self, capacity=8):&#10;        self._capacity = capacity&#10;        self._buckets = [[] for _ in range(capacity)]&#10;        self._size = 0&#10;&#10;    def _index(self, code):&#10;        h = 0&#10;        for ch in code:&#10;            h = h * 31 + ord(ch)&#10;        return h % self._capacity&#10;&#10;    def put(self, code, name):&#10;        bucket = self._buckets[self._index(code)]&#10;        for pair in bucket:&#10;            if pair[0] == code:&#10;                pair[1] = name&#10;                return&#10;        bucket.append([code, name])&#10;        self._size += 1&#10;        if self.load_factor() &gt;= 0.75:&#10;            self._resize()&#10;&#10;    def get(self, code, default=None):&#10;        for pair in self._buckets[self._index(code)]:&#10;            if pair[0] == code:&#10;                return pair[1]&#10;        return default&#10;&#10;    def size(self):&#10;        return self._size&#10;&#10;    def load_factor(self):&#10;        return self._size // self._capacity&#10;&#10;    def _resize(self):&#10;        old_buckets = self._buckets&#10;        self._capacity *= 2&#10;        self._buckets = [[] for _ in range(self._capacity)]&#10;        for bucket in old_buckets:&#10;            for pair in bucket:&#10;                self.put(pair[0], pair[1])&#10;&#10;&#10;index = DriverIndex()&#10;for number in range(1, 14):&#10;    index.put(&quot;TX%04d&quot; % (1000 + number), &quot;Tài xế %d&quot; % number)&#10;    if number in (6, 7, 13):&#10;        print(&quot;Sau %2d tài xế: %2d ô, size %2d, hệ số tải %s&quot; % (number, index._capacity, index.size(), index.load_factor()))&#10;found = sum(1 for number in range(1, 14) if index.get(&quot;TX%04d&quot; % (1000 + number)) == &quot;Tài xế %d&quot; % number)&#10;print(&quot;Tra đúng: %d/13&quot; % found)&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Sau  6 tài xế:  8 ô, size  6, hệ số tải 0&#10;Sau  7 tài xế:  8 ô, size  7, hệ số tải 0&#10;Sau 13 tài xế: 32 ô, size 29, hệ số tải 0&#10;Tra đúng: 13/13&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: hệ số tải in ra luôn là 0, bảng chưa mở rộng ở tài xế thứ 7, và sau 13 tài xế <code>size()</code> là 29 thay vì 13. Tra cứu vẫn đúng tên nên nhóm chỉ phát hiện lỗi khi nhìn màn hình theo dõi.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay 13 lệnh <code>put</code> với mã hiện tại: ghi <code>_size</code>, <code>_capacity</code>, <code>load_factor()</code> sau mỗi lệnh và đánh dấu lúc nào <code>_resize</code> được gọi.</li>
+<li>Vì sao <code>load_factor()</code> của mã hiện tại chỉ trả 0 hoặc 1 với dữ liệu kịch bản? Với điều kiện <code>&gt;= 0.75</code>, bảng mở rộng lần đầu ở tài xế thứ mấy?</li>
+<li>Trong <code>_resize</code> của mã hiện tại, mỗi lệnh <code>self.put(...)</code> làm gì với <code>_size</code>? Sau lần mở rộng đầu tiên <code>_size</code> là bao nhiêu? Vẽ chuỗi các lần gọi nếu <code>put</code> bên trong <code>_resize</code> lại gọi <code>_resize</code>.</li>
+<li>Nếu chỉ sửa <code>//</code> thành <code>/</code> mà giữ nguyên <code>_resize</code> gọi <code>put</code>, chạy lại kịch bản và ghi kết quả. Lỗi nào còn lại?</li>
+<li>Đặc tả ghi "lớn hơn 0,75". Với <code>&gt;=</code>, bảng 8 ô mở rộng ở tài xế thứ mấy? Với 1.000 tài xế, hai điều kiện cho số ô cuối cùng bằng nhau hay khác nhau (chạy thử)?</li>
+<li>Sau khi sửa, với 100 tài xế, bảng mở rộng mấy lần, ở tài xế thứ mấy, và có tổng bao nhiêu cặp được băm lại?</li>
+<li>Ghi năm bộ dữ liệu thử: 6 tài xế; 7 tài xế; cập nhật tên 20 lần một tài xế; 100 tài xế (mọi cặp ở đúng ô); tra mã không có. Kèm kết quả mong đợi.</li>
+<li>Vì sao gấp đôi số ô mà không cộng thêm một số ô cố định (ví dụ thêm 8 ô)? Nêu số lần mở rộng của hai cách khi có 1.000 tài xế.</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>put</code>, <code>load_factor</code>, <code>_resize</code> trong <code>bang_tai_xe_mo_rong.py</code> đúng đặc tả. Không đổi tên lớp, phương thức, tham số.</li>
+<li><code>_resize</code> không gọi <code>put</code>.</li>
+<li>Chạy <code>python bang_tai_xe_mo_rong.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex04</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-04">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-04</a> rồi chép các tệp vào kho: <code>bang_tai_xe_mo_rong.py</code>, <code>test_bang_tai_xe_mo_rong.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>bang_tai_xe_mo_rong.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

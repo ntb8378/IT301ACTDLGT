@@ -1,0 +1,62 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Báo cáo nói Selection sort rẻ nhất và list đã xếp không cần so lần nào; kỹ sư phải xem bộ đếm đang đếm nhầm thứ gì." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-04/minh_hoa.png" /></p>
+<p><em>Báo cáo nói Selection sort rẻ nhất và list đã xếp không cần so lần nào; kỹ sư phải xem bộ đếm đang đếm nhầm thứ gì.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm hạ tầng tìm kiếm của Lazada.</p>
+<p>Mỗi giờ hệ thống xếp lại hàng nghìn list nhỏ: giá trên trang kết quả, thời gian giao, điểm uy tín shop. Dữ liệu mỗi lúc một khác: có list <strong>đã xếp</strong>, có list <strong>gần xếp xong</strong> vì vài món đổi giá, có list <strong>xáo trộn</strong>, có list <strong>xếp ngược</strong> từ hệ thống cũ. Nhóm cần một báo cáo để chọn thuật toán cho từng loại, nên đã viết ba hàm có bộ đếm (Lesson 04): <code>selection_sort_dem</code>, <code>bubble_sort_dem</code> (có cờ dừng sớm), <code>insertion_sort_dem</code>.</p>
+<p>Đặc tả chung của ba hàm:</p>
+<ul>
+<li>Vẫn xếp list tại chỗ, tăng dần, như bản không đếm.</li>
+<li>Trả về số <strong>phép so sánh hai phần tử dữ liệu</strong> (<code>a[j] &lt; a[min_index]</code>, <code>a[j] &gt; a[j + 1]</code>, <code>a[j] &gt; key</code>). Không đếm điều kiện vòng lặp <code>j &gt;= 0</code> hay kiểm tra cờ.</li>
+<li>Mỗi lần so đếm đúng <strong>một</strong> lần, kể cả lần so mà không đổi chỗ và lần so làm vòng dịch của Insertion sort dừng lại. Quy tắc đặt bộ đếm: tăng 1 <strong>ngay trên</strong> dòng so sánh.</li>
+</ul>
+<p>Theo Lesson 04, với n phần tử: Selection luôn n(n − 1)/2; Bubble và Insertion n − 1 khi đã xếp, n(n − 1)/2 khi xếp ngược.</p>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): bốn list 5 giá (nghìn đồng) thuộc bốn loại dữ liệu; in bảng số phép so sánh của ba hàm.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>Dữ liệu        Selection Bubble Insertion&#10;đã xếp                10      4         4&#10;gần xếp xong          10      7         5&#10;xáo trộn              10      9         8&#10;xếp ngược             10     10        10&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Nhóm hạ tầng phản ánh khi đọc báo cáo:</p>
+<ul>
+<li>Báo cáo cho thấy Selection sort chỉ tốn 4 phép so sánh với mọi list 5 phần tử, ít hơn cả hai thuật toán kia; điều này trái với Lesson 04.</li>
+<li>Bubble sort và Insertion sort trên list đã xếp đều báo 0 phép so sánh, như thể máy không cần so gì mà vẫn biết list đã xếp.</li>
+<li>Với list xếp ngược, ba con số lại khớp với nhau, nên đợt kiểm thử trước chỉ thử list xếp ngược đã không thấy lỗi.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 04):</p>
+<ul>
+<li>Đếm phép so sánh vì đó là việc lặp nhiều nhất và không phụ thuộc máy.</li>
+<li>Bộ đếm đặt ngay trước phép toán muốn đếm. Đặt trong khối <code>if</code> là đếm số lần đổi chỗ, không phải số phép so sánh.</li>
+<li>Danh sách đã xếp mà đếm ra 0 là dấu hiệu đếm sai chỗ.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>dem_so_sanh.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>def selection_sort_dem(a):&#10;    # Selection sort tại chỗ; trả về số phép so sánh hai phần tử.&#10;    dem = 0&#10;    n = len(a)&#10;    for i in range(n - 1):&#10;        min_index = i&#10;        for j in range(i + 1, n):&#10;            if a[j] &lt; a[min_index]:&#10;                min_index = j&#10;        dem += 1&#10;        a[i], a[min_index] = a[min_index], a[i]&#10;    return dem&#10;&#10;&#10;def bubble_sort_dem(a):&#10;    # Bubble sort có cờ, tại chỗ; trả về số phép so sánh hai phần tử.&#10;    dem = 0&#10;    n = len(a)&#10;    for i in range(n - 1):&#10;        swapped = False&#10;        for j in range(n - 1 - i):&#10;            if a[j] &gt; a[j + 1]:&#10;                dem += 1&#10;                a[j], a[j + 1] = a[j + 1], a[j]&#10;                swapped = True&#10;        if not swapped:&#10;            break&#10;    return dem&#10;&#10;&#10;def insertion_sort_dem(a):&#10;    # Insertion sort tại chỗ; trả về số phép so sánh hai phần tử.&#10;    dem = 0&#10;    for i in range(1, len(a)):&#10;        key = a[i]&#10;        j = i - 1&#10;        while j &gt;= 0 and a[j] &gt; key:&#10;            dem += 1&#10;            a[j + 1] = a[j]&#10;            j -= 1&#10;        a[j + 1] = key&#10;    return dem&#10;&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    cases = [(&quot;đã xếp&quot;, [12, 18, 25, 31, 40]), (&quot;gần xếp xong&quot;, [12, 25, 18, 31, 40]),&#10;             (&quot;xáo trộn&quot;, [31, 12, 40, 18, 25]), (&quot;xếp ngược&quot;, [40, 31, 25, 18, 12])]&#10;    print(&quot;Dữ liệu        Selection Bubble Insertion&quot;)&#10;    for name, data in cases:&#10;        print(&quot;%-14s %9d %6d %9d&quot; % (name, selection_sort_dem(data[:]), bubble_sort_dem(data[:]),&#10;                                       insertion_sort_dem(data[:])))&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>Dữ liệu        Selection Bubble Insertion&#10;đã xếp                 4      0         0&#10;gần xếp xong           4      1         1&#10;xáo trộn               4      5         5&#10;xếp ngược              4     10        10&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: cột Selection luôn 4 (đúng là 10); cột Bubble và Insertion bằng 0 khi đã xếp (đúng là 4) và thấp hơn thật ở các dòng khác. Chỉ dòng xếp ngược của Bubble và Insertion trùng số đúng.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Với mỗi hàm, chỉ ra dòng <code>dem += 1</code> đang đếm cái gì (số lượt, số lần đổi chỗ, số lần dịch...).</li>
+<li>Chạy tay <code>selection_sort_dem</code> trên list đã xếp: vòng trong chạy bao nhiêu lần ở mỗi lượt? Tổng số phép so sánh thật là bao nhiêu?</li>
+<li>Chạy tay <code>bubble_sort_dem</code> trên <code>[12, 25, 18, 31, 40]</code>: ghi từng cặp được so ở mỗi lượt và cặp nào đổi chỗ. Số phép so sánh thật và số mã hiện tại báo là bao nhiêu?</li>
+<li>Chạy tay <code>insertion_sort_dem</code> trên <code>[12, 25, 18, 31, 40]</code>: ở mỗi lượt, vòng dịch dừng vì lối ra nào? Lần so làm vòng dừng có được đếm không?</li>
+<li>Vì sao dòng xếp ngược của Bubble và Insertion trùng với số đúng dù bộ đếm đặt sai?</li>
+<li>Sau khi sửa, điền bảng bốn loại dữ liệu × ba thuật toán. Với từng loại dữ liệu, thuật toán nào nên dùng?</li>
+<li>Muốn đếm cả điều kiện <code>j &gt;= 0</code>, số đếm đổi thế nào? Kết luận "gấp đôi n thì số đếm gấp bao nhiêu lần" có đổi không?</li>
+<li>Ghi bốn bộ dữ liệu thử: list rỗng; một phần tử; 100 phần tử đã xếp; 100 phần tử xếp ngược. Kèm số đếm mong đợi của từng hàm.</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa bộ đếm trong cả ba hàm của <code>dem_so_sanh.py</code> đúng đặc tả. Không đổi tên hàm, tham số; hàm vẫn xếp đúng.</li>
+<li>Insertion sort được tách điều kiện vòng dịch để đếm cả lần so làm vòng dừng.</li>
+<li>Không sửa đoạn chạy thử.</li>
+<li>Chạy <code>python dem_so_sanh.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex04</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-04">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-04</a> rồi chép các tệp vào kho: <code>dem_so_sanh.py</code>, <code>test_dem_so_sanh.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>dem_so_sanh.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

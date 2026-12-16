@@ -94,7 +94,6 @@ n | bản cũ (ms) | bản mới (ms)
 - Bảng các đoạn của `report_slow`: việc làm, thao tác list, số bước theo n (số đơn) và d (số món), Big-O. Đoạn nào làm bản cũ chậm nhất khi n lớn?
 - Thiết kế `report_fast`: mỗi đoạn thay bằng gì; Big-O hai bản; bảng số đo chức năng 4 trên máy bạn.
 
-**(3) Nghiên cứu mở rộng (mục cuối `PHAN_TICH.md`, được hỏi AI, phải ghi nguồn)**
 
 - Tìm hiểu cách đo thời gian đáng tin trong Python: `time.perf_counter`, `timeit.repeat`, vì sao lấy giá trị nhỏ nhất hoặc trung vị thay vì một lần đo.
 - Tạo `nghien_cuu.py`: đo `report_fast` trên 50.000 đơn bằng 20 lần `perf_counter` riêng lẻ (in nhỏ nhất, lớn nhất, trung vị) và bằng `timeit.repeat(repeat=5, number=10)`; giải thích vì sao các lần đo chênh nhau.
@@ -108,5 +107,4 @@ n | bản cũ (ms) | bản mới (ms)
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session02_TH09`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-02-thuc-hanh-cli/bai-09 rồi chép các tệp vào kho: `bao_cao_ca.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`, `nghien_cuu.py (tự tạo)`.
-2. Mức AI: AI-0 cho phân tích và mã; AI-1 cho nghiên cứu mở rộng (ghi nguồn, tự kiểm chứng).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

@@ -1,0 +1,45 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Mỗi đề xuất đổi thuật toán phải đi kèm số đo trên đủ bốn loại dữ liệu; kỹ sư dựng công cụ đo dùng chung cho cả nhóm." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-15-sap-xep-co-ban/bai-12/minh_hoa.png" /></p>
+<p><em>Mỗi đề xuất đổi thuật toán phải đi kèm số đo trên đủ bốn loại dữ liệu; kỹ sư dựng công cụ đo dùng chung cho cả nhóm.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm hạ tầng tìm kiếm của Lazada.</p>
+<p>Mỗi lần có đề xuất đổi thuật toán sắp xếp ở một màn hình, nhóm phải trả lời bằng <strong>số đo</strong>, không bằng cảm giác. Theo Lesson 04, thước đo là <strong>số phép so sánh hai phần tử</strong> (không phụ thuộc máy), đo trên <strong>đủ bốn loại dữ liệu</strong> và kiểm tra tỉ lệ khi <strong>gấp đôi n</strong>. Bạn viết một công cụ nhỏ <code>phong_do.py</code> để cả nhóm dùng chung, thay cho việc mỗi người tự chép ba hàm đếm.</p>
+<p>Yêu cầu chung: kết quả phải <strong>lặp lại được</strong> (cùng tham số thì cùng dữ liệu, cùng số đếm), và công cụ <strong>không bao giờ sửa</strong> list người dùng đưa vào, vì list đó thường là dữ liệu thật của một trang.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>make_data(kind, n, seed=15)</code></strong>: tạo n giá khác nhau. <code>base = random.Random(seed).sample(range(max(1000, 10 * n)), n)</code> là dữ liệu <strong>xáo trộn</strong>; <strong>đã xếp</strong> là <code>base</code> xếp tăng dần; <strong>xếp ngược</strong> là list đã xếp đảo ngược; <strong>gần xếp xong</strong> là list đã xếp rồi đổi chỗ 5 cặp kề nhau, mỗi lần chọn <code>k = rng.randrange(n - 1)</code> với <code>rng = random.Random(seed + 1)</code> (n &lt; 2 thì không đổi). Loại khác bốn loại trên: <code>ValueError</code> với thông báo <code>Loại dữ liệu không hợp lệ: &lt;loại&gt;</code>. Không dùng <code>sort()</code>, <code>sorted()</code> để tạo dữ liệu.</p>
+<p><strong>2.2. <code>count(algorithm, data)</code></strong>: <code>algorithm</code> là <code>"selection"</code>, <code>"bubble"</code> (có cờ dừng sớm) hoặc <code>"insertion"</code>. Trả về số phép so sánh hai phần tử khi xếp một <strong>bản chép</strong> của <code>data</code> (đếm cả lần so không đổi chỗ và lần so làm vòng dịch dừng). Tên khác: <code>ValueError</code>, thông báo <code>Thuật toán không hợp lệ: &lt;tên&gt;</code>.</p>
+<p><strong>2.3. <code>growth(algorithm, kind, n)</code></strong>: dòng <code>4950 -&gt; 19900 (×4.02)</code>: số đếm với n, với 2n, và tỉ lệ (hai chữ số thập phân). <code>n &lt; 2</code> trả về <code>Không đủ dữ liệu</code>.</p>
+<p><strong>2.4. <code>recommend(n)</code></strong>: bốn dòng, theo thứ tự xáo trộn, gần xếp xong, đã xếp, xếp ngược; mỗi dòng dạng <code>xáo trộn: 4950 / 4830 / 2388 -&gt; Insertion</code> (số đếm của Selection / Bubble / Insertion, rồi thuật toán ít phép so sánh nhất). Nhiều thuật toán cùng ít nhất thì nối bằng <code>hoặc</code> theo thứ tự Selection, Bubble, Insertion; cả ba bằng nhau thì ghi <code>như nhau</code>.</p>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Lặp lại được.</strong> Gọi <code>make_data</code> hai lần cùng tham số phải ra cùng list; <code>recommend(100)</code> phải ra đúng các số trong kịch bản chạy thử (đó cũng là các số của bài đọc Lesson 04).</p>
+<p><strong>Bẫy 2 — Không sửa dữ liệu.</strong> Sau <code>count(..., data)</code>, <code>data</code> giữ nguyên thứ tự; ba lần gọi liên tiếp trên cùng <code>data</code> phải đếm trên cùng một đầu vào.</p>
+<p><strong>Bẫy 3 — Tên sai.</strong> <code>heap</code>, <code>ngẫu nhiên</code> báo <code>ValueError</code> đúng thông báo.</p>
+<p><strong>Bẫy 4 — Hòa.</strong> Dữ liệu đã xếp: Bubble và Insertion cùng 99; dữ liệu xếp ngược: cả ba 4950.</p>
+<p><strong>Bẫy 5 — Dữ liệu quá nhỏ.</strong> List rỗng, một phần tử: 0 phép so sánh; <code>growth</code> với <code>n = 1</code> không được chia cho 0.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python phong_do.py</code> phải in ra đúng:</p>
+<pre><code>xáo trộn: 4950 / 4830 / 2388 -&gt; Insertion&#10;gần xếp xong: 4950 / 294 / 104 -&gt; Insertion&#10;đã xếp: 4950 / 99 / 99 -&gt; Bubble hoặc Insertion&#10;xếp ngược: 4950 / 4950 / 4950 -&gt; như nhau&#10;Insertion, gần xếp xong: 104 -&gt; 204 (×1.96)&#10;Selection, đã xếp: 4950 -&gt; 19900 (×4.02)&#10;n = 1: Không đủ dữ liệu&#10;[988, 213, 11, 533, 753] 9 [988, 213, 11, 533, 753]&#10;Thuật toán không hợp lệ: heap&#10;Loại dữ liệu không hợp lệ: ngẫu nhiên&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ hai phần sau:</p>
+<p><strong>(1) Phân tích và thiết kế giải pháp (bắt buộc, viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output của bốn hàm, trong trường hợp thường và trong từng bẫy.</li>
+<li>Viết quy trình đo từng bước (B1 chọn phép toán đếm … B6 kết luận) như Lesson 04, và chỉ ra hàm nào của công cụ làm bước nào.</li>
+<li>Vì sao <code>make_data</code> phải dùng <code>random.Random(seed)</code> riêng thay vì <code>random.sample</code> trực tiếp? Vì sao <code>count</code> phải xếp bản chép?</li>
+<li>Chạy tay <code>count</code> của ba thuật toán trên <code>[13, 10, 14]</code>: ghi từng phép so sánh.</li>
+<li>Đọc kết quả <code>recommend(100)</code> và hai dòng <code>growth</code>: nêu kết luận gửi nhóm (thuật toán nào cho loại dữ liệu nào, dấu hiệu O(n²) và O(n)).</li>
+<li>Bộ dữ liệu thử: bảng ít nhất 6 đầu vào phủ đủ 5 bẫy, mỗi dòng ghi kết quả mong đợi và kết quả chạy thật.</li>
+<li>Độ phức tạp: Big-O thời gian của <code>count</code> với từng thuật toán (tốt nhất, xấu nhất) và của <code>recommend(n)</code>.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm trong <code>phong_do.py</code>. Không đổi tên, tham số, thông báo; được thêm hàm phụ.</li>
+<li>Không dùng <code>sort()</code>, <code>sorted()</code> (trừ trong test có sẵn).</li>
+<li>Xử lý đủ 5 bẫy; <code>python phong_do.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 5 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, mỗi bộ đếm đặt ngay trên dòng so sánh.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session15_Ex12</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-12">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-15-sap-xep-co-ban/bai-12</a> rồi chép các tệp vào kho: <code>phong_do.py</code>, <code>test_phong_do.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>phong_do.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

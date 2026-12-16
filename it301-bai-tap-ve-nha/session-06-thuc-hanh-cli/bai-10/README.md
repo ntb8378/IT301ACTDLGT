@@ -83,7 +83,6 @@ n | bản cũ (ms) | bản mới (ms)
 - Phân tích `close_slow`: số lần so sánh mã theo số mặt hàng n và số giao dịch m; Big-O; vì sao danh mục 10.000 hàng và 200.000 giao dịch không xong.
 - Thiết kế `close_fast`: dựa vào điều gì của mã hàng; Big-O thời gian và bộ nhớ phụ; bảng số đo chức năng 4 trên máy bạn.
 
-**(3) Nghiên cứu mở rộng (mục cuối `PHAN_TICH.md`, được hỏi AI, phải ghi nguồn)**
 
 - Tìm hiểu "địa chỉ trực tiếp" (direct addressing): khi nào dùng được; nếu mã hàng là mã vạch 13 chữ số thì cách của bạn cần bao nhiêu bộ nhớ; bảng băm (Session 13) giải quyết điều đó thế nào (chỉ nêu ý tưởng).
 - Tạo `nghien_cuu.py`: in `sys.getsizeof` của list `[-1] * 10**4` và `[-1] * 10**6`, ước lượng (không tạo) cho `10**13` ô; với 6 mã vạch tự chọn, in phần dư khi chia cho 10.007 và chỉ ra nếu có hai mã cùng phần dư.
@@ -97,5 +96,4 @@ n | bản cũ (ms) | bản mới (ms)
 ### 5. Quy định nộp bài
 
 1. Tạo kho GitHub riêng, đặt tên `[Tên Lớp]_IT301_Session06_TH10`. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-06-thuc-hanh-cli/bai-10 rồi chép các tệp vào kho: `chot_ca.py`, `main.py`, `kiem_tra.py`, `PHAN_TICH.md`, `nghien_cuu.py (tự tạo)`.
-2. Mức AI: AI-0 cho phân tích và mã; AI-1 cho nghiên cứu mở rộng (ghi nguồn, tự kiểm chứng).
 3. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

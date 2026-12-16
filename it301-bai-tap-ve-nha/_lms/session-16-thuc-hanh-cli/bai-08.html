@@ -1,0 +1,38 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Điều phối viên Ahamove tìm vài tài xế gần điểm lấy hàng nhất" src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-16-thuc-hanh-cli/bai-08/minh_hoa.png" /></p>
+<p><em>Điều phối viên Ahamove tìm vài tài xế gần điểm lấy hàng nhất</em></p>
+<p>Khi có đơn giao hàng mới, hệ thống <strong>Ahamove</strong> gửi đơn cho <strong>k tài xế gần điểm lấy hàng nhất</strong> (k từ 1 đến 10), ai nhận trước thì được giao. Trong một quận có hàng chục nghìn tài xế đang rảnh và mỗi phút có hàng trăm đơn, nên việc tìm k tài xế gần nhất phải rất nhanh.</p>
+<p>Bản đầu tiên xếp cả danh sách tài xế theo khoảng cách rồi lấy k người đầu: đúng nhưng chậm khi danh sách dài. Đội kỹ thuật cần <strong>hai giải pháp cùng kết quả</strong> <code>nearest_v1</code>, <code>nearest_v2</code> để so sánh bằng số đo; giải pháp 2 không được xếp cả danh sách.</p>
+<p>Bạn xây dựng module <strong>"Ahamove Nearest Drivers CLI"</strong>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p>Dữ liệu mẫu <code>make_drivers()</code> có 6 tài xế <code>[mã, khoảng cách (m)]</code>; <code>check_k</code> có sẵn. Kết quả: gần trước; cùng khoảng cách thì mã nhỏ hơn trước. Mã dạng <code>AH</code> và 3 chữ số; khoảng cách nguyên từ 0 đến 20.000.</p>
+<p><strong>Chức năng 1 — Tìm k tài xế gần nhất</strong> (<code>Giải pháp 2: AH205 (120 m), AH202 (650 m)</code>). <strong>Chức năng 2 — Thêm tài xế đang rảnh.</strong> <strong>Chức năng 3 — Chọn giải pháp</strong> (menu phụ). <strong>Chức năng 4 — Đo</strong> với n = 1.000, 2.000, 4.000 tài xế, k = 5. <strong>Chức năng 5 — Thoát.</strong></p>
+<p>Thông báo lỗi (in sau <code>Lỗi:</code>): <code>Mã tài xế phải có dạng AH và 3 chữ số</code>, <code>Tài xế đã có: &lt;mã&gt;</code>, <code>Khoảng cách phải là số nguyên từ 0 đến 20000</code>, <code>Số tài xế phải từ 1 đến &lt;m&gt;</code> (m = min(10, số tài xế)), <code>Giải pháp phải là 1 hoặc 2</code>.</p>
+<p>Màn hình mẫu (đoạn đầu; phím gõ vào hiện sau dấu hai chấm, <code>[menu chính]</code> là menu được in lại):</p>
+<pre><code>===== AHAMOVE - TÀI XẾ GẦN NHẤT =====&#10;1. Tìm k tài xế gần nhất&#10;2. Thêm tài xế đang rảnh&#10;3. Chọn giải pháp&#10;4. Đo so sánh hai giải pháp&#10;5. Thoát&#10;Chọn chức năng (1-5): 1&#10;Số tài xế cần tìm: 3&#10;Giải pháp 2: AH205 (120 m), AH202 (650 m), AH204 (650 m)&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 1&#10;Số tài xế cần tìm: 7&#10;Lỗi: Số tài xế phải từ 1 đến 6&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã tài xế: ah207&#10;Khoảng cách (m): 0&#10;Đã thêm AH207&#10;&#10;[menu chính]&#10;Chọn chức năng (1-5): 2&#10;Mã tài xế: AH201&#10;Khoảng cách (m): 500&#10;Lỗi: Tài xế đã có: AH201&#10;&#10;[... các lượt sau: thêm dữ liệu sai, nhập menu sai, thoát ...]&#10;</code></pre>
+<p>Chức năng 4 in dạng sau (máy soạn đề, Python 3.13.18):</p>
+<pre><code>n | giải pháp 1 (ms) | giải pháp 2 (ms)&#10;1000 | 31.9 | 0.4&#10;2000 | 122.3 | 0.9&#10;4000 | 465.4 | 1.5&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Cùng khoảng cách.</strong> <code>AH202</code> và <code>AH204</code> cùng 650 m: <code>AH202</code> trước, ở cả hai giải pháp.</p>
+<p><strong>Bẫy 2 — k ngoài khoảng.</strong> k = 0, k lớn hơn số tài xế hoặc hơn 10, chữ.</p>
+<p><strong>Bẫy 3 — Không sửa danh sách tài xế</strong> sau khi tìm (danh sách còn dùng cho đơn khác).</p>
+<p><strong>Bẫy 4 — Dữ liệu lớn.</strong> Giải pháp 2 với 50.000 tài xế, k = 5 trong 1 giây; không dùng <code>sort()</code>, <code>sorted()</code>.</p>
+<p><strong>Bẫy 5 — Nhập sai.</strong> Mã sai dạng hoặc trùng, khoảng cách sai, menu phụ và menu chính sai.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Input/Output của từng chức năng, trong trường hợp thường và trong từng bẫy; luồng chương trình (mã giả hoặc các bước).</li>
+<li>Đề xuất hai giải pháp (ý tưởng, hình danh sách làm việc sau mỗi bước với 6 tài xế mẫu và k = 3, mã giả); số phép so sánh của mỗi giải pháp theo n và k.</li>
+<li>Bảng so sánh 5 tiêu chí kèm số đo chức năng 4 trên máy bạn; chọn giải pháp; khi nào giải pháp kia lại hợp hơn (gợi ý: k gần n).</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết các hàm trong <code>tai_xe_gan.py</code> (giữ tên, tham số; hàm "Có sẵn" giữ nguyên) và chương trình menu trong <code>main.py</code>. Hàm nghiệp vụ không gọi <code>input()</code>, <code>print()</code>.</li>
+<li>Thông báo đúng từng chữ như đề; không dừng vì lỗi ở bất kỳ thao tác nào; tên biến snake_case, có chú thích.</li>
+<li><code>python kiem_tra.py</code> đạt cả 5 mục (mục cuối tự chạy <code>main.py</code>, gõ một loạt lựa chọn có cả dữ liệu sai, và kiểm tra các thông báo của đề).</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo kho GitHub riêng, đặt tên <code>[Tên Lớp]_IT301_Session16_TH08</code>. Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-08">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-16-thuc-hanh-cli/bai-08</a> rồi chép các tệp vào kho: <code>tai_xe_gan.py</code>, <code>main.py</code>, <code>kiem_tra.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

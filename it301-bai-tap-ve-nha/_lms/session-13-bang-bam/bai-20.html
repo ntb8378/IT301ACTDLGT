@@ -1,0 +1,52 @@
+<h2><strong>1. Bối cảnh &amp; Vấn đề</strong></h2>
+<p><img alt="Camera cổng bãi đọc nhầm một ký tự khi trời mưa; hệ thống phải gợi ý biển đúng trong vài mili giây để không gây ùn xe." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-20/minh_hoa.png" /></p>
+<p><em>Camera cổng bãi đọc nhầm một ký tự khi trời mưa; hệ thống phải gợi ý biển đúng trong vài mili giây để không gây ùn xe.</em></p>
+<p>Camera ở cổng các bãi xe Xanh SM đọc <strong>biển số</strong> xe ra vào rồi tra mã xe để mở cổng tự động. Camera đọc được nhiều kiểu viết (<code>30A-123.45</code>, <code>30a12345</code>, <code>30A 123 45</code>), và trời mưa hoặc biển bẩn thì hay <strong>đọc nhầm một ký tự</strong> giữa các cặp dễ lẫn: <code>0</code> và <code>D</code>, <code>8</code> và <code>B</code>, <code>1</code> và <code>I</code>, <code>5</code> và <code>S</code>, <code>2</code> và <code>Z</code> (bảng <code>LOOK_ALIKE</code> có sẵn). Khi đọc nhầm, nhân viên bảo vệ phải kiểm tra bằng mắt; hệ thống nên gợi ý biển số <strong>có thể là</strong> để nhân viên xác nhận nhanh.</p>
+<p>Mỗi bãi lớn có hàng chục nghìn xe đăng ký; cổng phải phản hồi trong vài mili giây để không gây ùn xe giờ cao điểm. Mã xe trong bài là mã giả định.</p>
+<p><code>normalize_plate</code> (có sẵn) bỏ dấu gạch, dấu chấm, khoảng trắng và đổi in hoa. Biển hợp lệ sau chuẩn hóa: <strong>2 chữ số, 1 chữ cái (A–Z), rồi 4 hoặc 5 chữ số</strong>, ví dụ <code>30A12345</code>, <code>30A1234</code>.</p>
+<h2><strong>2. Yêu cầu nghiệp vụ</strong></h2>
+<p><strong>2.1. <code>is_valid_plate(plate)</code></strong>: <code>True</code> nếu biển đã chuẩn hóa đúng dạng.</p>
+<p><strong>2.2. <code>add(raw, vehicle)</code></strong>:</p>
+<pre><code>Đã ghi 30A12345 -&gt; XE1001&#10;Biển số đã có: 30A12345 (XE1001)&#10;Biển số không hợp lệ: 3OA-111.11&#10;</code></pre>
+<p><strong>2.3. <code>find(raw)</code></strong>: mã xe hoặc <code>None</code>.</p>
+<p><strong>2.4. <code>find_similar(raw)</code></strong>: list biển <strong>đã ghi</strong> khác biển đọc được (đã chuẩn hóa) <strong>đúng một ký tự</strong>, và hai ký tự khác nhau đó là một cặp trong <code>LOOK_ALIKE</code>; theo thứ tự vị trí ký tự khác nhau, từ trái sang phải. Biển đọc được có thể sai dạng (ví dụ <code>30AI2345</code>), vì chính ký tự đọc nhầm làm nó sai dạng.</p>
+<p><strong>2.5. <code>gate_message(raw)</code></strong>: có xe thì mở cổng; không có thì gợi ý (nhiều gợi ý thì cách nhau bằng dấu phẩy); không gợi ý được thì báo không có:</p>
+<pre><code>Mở cổng: 30A12345 (XE1001)&#10;Kiểm tra lại: 30AI2345 có thể là 30A12345 (XE1001)&#10;Không có xe: 30A12347&#10;</code></pre>
+<h2><strong>3. Edge Cases (Bẫy dữ liệu)</strong></h2>
+<p><strong>Bẫy 1 — Nhiều kiểu viết.</strong> <code>30a12345</code>, <code>30A-123.45</code>, <code>30A 12345</code> là một biển.</p>
+<p><strong>Bẫy 2 — Biển sai dạng.</strong> Chữ <code>O</code> thay số <code>0</code> ở mã tỉnh, thiếu số, hai chữ cái sê-ri, quá dài, chuỗi rỗng đều bị từ chối; biển 4 số cuối hợp lệ.</p>
+<p><strong>Bẫy 3 — Nhầm hai ký tự.</strong> <code>51F-BB8.12</code> khác <code>51F88812</code> ở <strong>hai</strong> vị trí: không gợi ý.</p>
+<p><strong>Bẫy 4 — Nhầm ở chữ cái sê-ri, ký tự không thuộc cặp dễ nhầm.</strong> <code>290-555.10</code> gợi ý <code>29D55510</code> (camera đọc <code>D</code> thành <code>0</code>); <code>30A-123.47</code> khác <code>30A12345</code> ở một ký tự nhưng <code>7</code> và <code>5</code> không phải cặp dễ nhầm: không gợi ý.</p>
+<p><strong>Bẫy 5 — 100.000 biển.</strong> Ghi 100.000 biển, tra cổng 50.000 lần và tìm gần đúng 50.000 lần: xong trong 3 giây; không được duyệt toàn bộ sổ để tìm gần đúng.</p>
+<p><strong>Kịch bản chạy thử.</strong> Chạy <code>python tra_bien_so.py</code> (đoạn chạy thử có sẵn ở cuối tệp) phải in ra đúng:</p>
+<pre><code>Đã ghi 30A12345 -&gt; XE1001&#10;Đã ghi 51F88812 -&gt; XE1002&#10;Đã ghi 30A12346 -&gt; XE1003&#10;Biển số đã có: 30A12345 (XE1001)&#10;Biển số không hợp lệ: 3OA-111.11&#10;Đã ghi 29D55510 -&gt; XE1005&#10;Mở cổng: 30A12345 (XE1001)&#10;Không có xe: 51FBB812&#10;Kiểm tra lại: 30AI2345 có thể là 30A12345 (XE1001)&#10;Kiểm tra lại: 29055510 có thể là 29D55510 (XE1005)&#10;Kiểm tra lại: 30A1234S có thể là 30A12345 (XE1001)&#10;Không có xe: 30A12347&#10;</code></pre>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Bạn phụ trách trọn tính năng và phải thực hiện đủ ba phần:</p>
+<p><strong>(1) Phân tích và thiết kế (viết vào <code>PHAN_TICH.md</code>)</strong></p>
+<ul>
+<li>Phân tích Input/Output: với từng hàm hoặc phương thức, nêu dữ liệu đầu vào (kiểu dữ liệu) và giá trị trả về trong trường hợp thường và trong từng bẫy.</li>
+<li>Thiết kế <code>find_similar</code>: thay vì so biển đọc được với mọi biển đã ghi, ta có thể sinh ra những biển nào để tra? Có bao nhiêu biển như vậy với biển 8 ký tự? Chi phí mỗi lần là bao nhiêu (Big-O theo độ dài biển và theo số xe)?</li>
+<li>Chạy tay <code>find_similar("30A-123.4S")</code> và <code>find_similar("51F-BB8.12")</code>: liệt kê từng vị trí, ký tự thay thế, biển sinh ra và kết quả tra. Vì sao biển thứ hai không có gợi ý?</li>
+<li>So sánh với cách duyệt mọi biển đã ghi và đếm số vị trí khác nhau: với 100.000 xe và 50.000 lần tra, mỗi cách tốn khoảng bao nhiêu phép so sánh?</li>
+<li>Bộ dữ liệu thử: lập bảng ít nhất 6 đầu vào phủ đủ 5 bẫy ở mục 3, mỗi dòng ghi kết quả mong đợi (tính tay trước khi chạy) và kết quả chạy thật của bài làm.</li>
+<li>Độ phức tạp: ghi Big-O thời gian và bộ nhớ phụ của từng hàm, phương thức theo kích thước dữ liệu, kèm lý do.</li>
+</ul>
+<p><strong>(2) Triển khai code</strong></p>
+<ul>
+<li>Viết thân các hàm, phương thức còn trống trong <code>tra_bien_so.py</code>. Không đổi tên, tham số, thông báo; hàm, lớp ghi "Có sẵn" giữ nguyên; được thêm thuộc tính và hàm phụ.</li>
+<li>Không dùng <code>collections</code>; được dùng <code>dict</code>, <code>set</code>.</li>
+<li>Xử lý đủ 5 bẫy ở mục 3; <code>python tra_bien_so.py</code> in đúng kịch bản chạy thử; <code>pytest -q</code> xanh cả 6 test có sẵn.</li>
+<li>Mã sạch, dễ đọc, tên biến theo snake_case, có chú thích ở những chỗ quyết định độ phức tạp.</li>
+</ul>
+<ul>
+<li>Tìm hiểu kỹ thuật <strong>địa chỉ mở</strong> (open addressing) với dò tuyến tính (linear probing), sẽ học ở IT-401: khi va chạm thì đặt khóa vào ô trống kế tiếp thay vì nối vào list của ô.</li>
+<li>Tạo <code>nghien_cuu.py</code>: cài một hàm đưa khóa vào bảng địa chỉ mở dò tuyến tính và đếm số lần dò trung bình khi tra lại mọi khóa; so với chaining (số so sánh trung bình như bài 19) ở hệ số tải 0,5; 0,75; 0,9; 0,99 trên bảng 10.007 ô với biển số ngẫu nhiên.</li>
+<li>Kết luận: vì sao bảng địa chỉ mở phải giữ hệ số tải thấp hơn chaining? Hệ số tải nào thì dò tuyến tính bắt đầu tệ rõ rệt? Ghi nguồn đã đọc.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex20</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-20">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-20</a> rồi chép các tệp vào kho: <code>tra_bien_so.py</code>, <code>test_tra_bien_so.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, viết mã trong <code>tra_bien_so.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

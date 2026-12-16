@@ -1,0 +1,62 @@
+<h2><strong>1. Bối cảnh nghiệp vụ</strong></h2>
+<p><img alt="Màn hình điều phối hiện trạng thái cũ và đếm một xe thành nhiều xe." src="https://raw.githubusercontent.com/cuongtm191221/it301-bai-tap-ve-nha/main/session-13-bang-bam/bai-02/minh_hoa.png" /></p>
+<p><em>Màn hình điều phối hiện trạng thái cũ và đếm một xe thành nhiều xe.</em></p>
+<p>Bạn là kỹ sư phần mềm trong nhóm điều phối của Xanh SM.</p>
+<p>Màn hình điều phối hiển thị <strong>trạng thái hiện tại</strong> của từng xe điện: <code>Sẵn sàng</code>, <code>Đang chở khách</code>, <code>Đang sạc</code>. Mỗi xe gửi trạng thái mới về máy chủ mỗi khi có thay đổi, nên trong một ca, cùng một mã xe có thể được cập nhật hàng trăm lần. Ứng dụng của khách dựa vào màn hình này để chọn xe gần nhất đang <code>Sẵn sàng</code>; báo sai trạng thái nghĩa là gửi khách cho một xe đang chở người khác.</p>
+<p>Lớp <code>VehicleBoard</code> dùng bảng băm chaining (Lesson 02), viết theo đặc tả:</p>
+<ul>
+<li>Mỗi ô là list các cặp <code>[mã xe, trạng thái]</code>. Cặp phải là <strong>list</strong> (không phải tuple) để sửa được trạng thái tại chỗ.</li>
+<li><code>put(code, status)</code>: duyệt ô của mã xe; gặp cặp có cùng mã thì <strong>cập nhật</strong> trạng thái rồi dừng (không tăng số xe); duyệt hết mà không gặp thì thêm cặp mới vào cuối ô và tăng <code>_size</code>.</li>
+<li><code>get(code, default=None)</code>: trạng thái hiện tại của xe; không có thì trả <code>default</code>.</li>
+<li><code>size()</code>: số xe khác nhau; <code>count_status(status)</code>: số xe đang có trạng thái đó (dùng cho ô số liệu trên màn hình).</li>
+</ul>
+<p>Mã xe có dạng <code>XE</code> và 4 chữ số. Với bảng 8 ô, <code>XE1001</code> và <code>XE1009</code> cùng rơi vào ô 5: đây là cặp khóa dùng để thử trường hợp hai xe chung một ô.</p>
+<p>Kịch bản kiểm tra (đoạn cuối tệp): thêm ba xe; cập nhật <code>XE1001</code> hai lần và <code>XE1009</code> một lần; in trạng thái hai xe, số xe, số xe theo từng trạng thái, và nội dung ô của <code>XE1001</code>.</p>
+<p>Kết quả đúng cần hiển thị:</p>
+<pre><code>XE1001: Sẵn sàng | XE1009: Đang chở khách&#10;Số xe: 3 | sẵn sàng: 1 | đang chở khách: 1&#10;Ô của XE1001: [['XE1001', 'Sẵn sàng'], ['XE1009', 'Đang chở khách']]&#10;</code></pre>
+<h2><strong>2. Vấn đề hiện tại</strong></h2>
+<p>Nhân viên điều phối phản ánh:</p>
+<ul>
+<li>Xe <code>XE1009</code> đã nhận khách nhưng màn hình vẫn hiện <code>Sẵn sàng</code>, nên hệ thống gửi thêm khách tới một xe đang chở người khác.</li>
+<li>Ô "Số xe đang hoạt động" tăng mỗi lần có xe đổi trạng thái: đầu ca 3 xe, giữa ca đã thành 6.</li>
+<li>Ô số liệu "sẵn sàng" và "đang chở khách" cộng lại lớn hơn số xe thật.</li>
+</ul>
+<p>Nhắc lại kiến thức (Lesson 02):</p>
+<ul>
+<li><code>put</code> có <strong>hai nhánh</strong>: khóa đã có thì cập nhật giá trị rồi kết thúc; khóa chưa có thì thêm cặp mới và tăng <code>_size</code>.</li>
+<li>Trong vòng <code>for pair in bucket</code>, <code>pair</code> là tên gọi tạm cho phần tử của list. Gán <code>pair = ...</code> chỉ đổi tên gọi đó trỏ sang đối tượng khác, phần tử trong ô không đổi. Muốn sửa cặp trong ô phải sửa <strong>bên trong</strong> đối tượng: <code>pair[1] = ...</code>.</li>
+<li>Tuple không sửa được sau khi tạo, nên cặp <code>[key, value]</code> dùng list.</li>
+</ul>
+<h2><strong>3. Mã nguồn hiện tại (Legacy Code)</strong></h2>
+<p>Toàn bộ tệp <code>trang_thai_xe.py</code> trong thư mục khởi đầu (đoạn cuối tệp là kịch bản chạy thử):</p>
+<pre><code>class VehicleBoard:&#10;    # Bảng băm chaining: mỗi ô là list các cặp [mã xe, trạng thái].&#10;    # put(code, status): xe đã có thì cập nhật trạng thái (không tăng số xe), chưa có thì thêm cặp mới.&#10;    # get(code, default=None): trạng thái hiện tại của xe; không có thì trả default.&#10;    def __init__(self, capacity=8):&#10;        self._capacity = capacity&#10;        self._buckets = [[] for _ in range(capacity)]&#10;        self._size = 0&#10;&#10;    def _index(self, code):&#10;        h = 0&#10;        for ch in code:&#10;            h = h * 31 + ord(ch)&#10;        return h % self._capacity&#10;&#10;    def put(self, code, status):&#10;        bucket = self._buckets[self._index(code)]&#10;        for pair in bucket:&#10;            if pair[0] == code:&#10;                pair = [code, status]&#10;        bucket.append((code, status))&#10;        self._size += 1&#10;&#10;    def get(self, code, default=None):&#10;        for pair in self._buckets[self._index(code)]:&#10;            if pair[0] == code:&#10;                return pair[1]&#10;        return default&#10;&#10;    def size(self):&#10;        return self._size&#10;&#10;    def count_status(self, status):&#10;        total = 0&#10;        for bucket in self._buckets:&#10;            for pair in bucket:&#10;                if pair[1] == status:&#10;                    total += 1&#10;        return total&#10;&#10;&#10;board = VehicleBoard()&#10;board.put(&quot;XE1001&quot;, &quot;Sẵn sàng&quot;)&#10;board.put(&quot;XE1009&quot;, &quot;Sẵn sàng&quot;)&#10;board.put(&quot;XE1002&quot;, &quot;Đang sạc&quot;)&#10;board.put(&quot;XE1001&quot;, &quot;Đang chở khách&quot;)&#10;board.put(&quot;XE1001&quot;, &quot;Sẵn sàng&quot;)&#10;board.put(&quot;XE1009&quot;, &quot;Đang chở khách&quot;)&#10;print(&quot;XE1001:&quot;, board.get(&quot;XE1001&quot;), &quot;| XE1009:&quot;, board.get(&quot;XE1009&quot;))&#10;print(&quot;Số xe:&quot;, board.size(), &quot;| sẵn sàng:&quot;, board.count_status(&quot;Sẵn sàng&quot;),&#10;      &quot;| đang chở khách:&quot;, board.count_status(&quot;Đang chở khách&quot;))&#10;print(&quot;Ô của XE1001:&quot;, board._buckets[board._index(&quot;XE1001&quot;)])&#10;</code></pre>
+<p>Kết quả hiển thị trên Console:</p>
+<pre><code>XE1001: Sẵn sàng | XE1009: Sẵn sàng&#10;Số xe: 6 | sẵn sàng: 3 | đang chở khách: 2&#10;Ô của XE1001: [('XE1001', 'Sẵn sàng'), ('XE1009', 'Sẵn sàng'), ('XE1001', 'Đang chở khách'), ('XE1001', 'Sẵn sàng'), ('XE1009', 'Đang chở khách')]&#10;</code></pre>
+<p>Đối chiếu với kết quả đúng: <code>get</code> trả trạng thái <strong>đầu tiên</strong> được thêm của mỗi xe (<code>XE1009</code> vẫn <code>Sẵn sàng</code>; <code>XE1001</code> hiện đúng chỉ vì trạng thái đầu và cuối trùng nhau), số xe là 6 thay vì 3, số liệu theo trạng thái cộng lại thành 5, và ô của <code>XE1001</code> chứa năm cặp dạng tuple.</p>
+<h2><strong>4. Yêu cầu</strong></h2>
+<p>Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:</p>
+<p><strong>(1) Phân tích lỗi</strong> (trả lời vào <code>PHAN_TICH.md</code>)</p>
+<ul>
+<li>Chạy tay sáu lệnh <code>put</code> của kịch bản với mã hiện tại: ghi nội dung ô 5 và <code>_size</code> sau mỗi lệnh.</li>
+<li>Vì sao gán <code>pair = [code, status]</code> không làm đổi cặp trong ô? Vẽ hình hai tên gọi <code>pair</code> và phần tử của ô trước và sau phép gán.</li>
+<li>Sau dòng gán, hàm làm gì tiếp? Vì sao mỗi lần cập nhật lại thêm một cặp mới và tăng <code>_size</code>?</li>
+<li>Vì sao <code>get</code> trả trạng thái cũ chứ không phải trạng thái mới? Nếu đổi <code>get</code> sang trả cặp <strong>cuối cùng</strong> khớp mã thì lỗi có hết không? Vì sao đó không phải cách sửa đúng?</li>
+<li>Nếu chỉ sửa <code>pair = [code, status]</code> thành <code>pair[1] = status</code> mà vẫn giữ cách thêm cặp hiện tại, điều gì xảy ra ở lần cập nhật đầu tiên? Ghi đúng thông báo lỗi Python in ra.</li>
+<li>Sau khi sửa, mỗi xe chiếm đúng bao nhiêu cặp trong bảng? Với 100 xe cập nhật 100 lần mỗi xe, ô dài nhất của mã hiện tại và của mã đã sửa dài bao nhiêu?</li>
+<li>Ghi bốn bộ dữ liệu thử: cập nhật một xe ba lần; hai xe chung ô, cập nhật xe thứ hai; tra xe không có với <code>default</code>; đếm trạng thái sau nhiều lần cập nhật. Kèm kết quả mong đợi.</li>
+<li>Màn hình điều phối gọi <code>count_status</code> mỗi giây. Hàm này duyệt bao nhiêu cặp? Vì sao số cặp thừa do lỗi làm hàm này chậm dần trong ca?</li>
+</ul>
+<p><strong>(2) Sửa lỗi</strong></p>
+<ul>
+<li>Sửa <code>put</code> trong <code>trang_thai_xe.py</code> đúng đặc tả hai nhánh. Không đổi tên lớp, phương thức, tham số.</li>
+<li>Không sửa <code>get</code>, <code>size</code>, <code>count_status</code>.</li>
+<li>Chạy <code>python trang_thai_xe.py</code> phải in đúng phần "Kết quả đúng cần hiển thị" ở mục 1.</li>
+<li>Chạy <code>pytest -q</code> phải xanh cả 5 test.</li>
+</ul>
+<h2><strong>5. Quy định nộp bài</strong></h2>
+<ol>
+<li>Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu <code>[Tên Lớp]_IT301_Session13_Ex02</code>.</li>
+<li>Tải thư mục khởi đầu tại <a href="https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-02">https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-13-bang-bam/bai-02</a> rồi chép các tệp vào kho: <code>trang_thai_xe.py</code>, <code>test_trang_thai_xe.py</code>, <code>PHAN_TICH.md</code>.</li>
+<li>Điền phần phân tích vào <code>PHAN_TICH.md</code>, sửa mã trong <code>trang_thai_xe.py</code>.</li>
+<li>Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.</li>
+</ol>

@@ -2,7 +2,6 @@
 
 
 class TwoStackQueue:
-    # Hàng đợi phiếu trả hàng của Tiki, AI đề xuất cài bằng hai ngăn xếp (list):
     # _in nhận phiếu mới, _out để lấy phiếu ra.
     def __init__(self):
         self._in = []
