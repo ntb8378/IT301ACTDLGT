@@ -24,9 +24,11 @@ def check_code(code):
 
 def add_order(store, other, code, time_text):
     """Thêm đơn vào cuối kho store (other là kho còn lại, để kiểm tra trùng mã); trả mã đã chuẩn hóa.
-
     Kho phải luôn đã xếp theo giờ: giờ mới không được sớm hơn đơn cuối của kho.
     """
+    code = check_code(code)
+    time = check_time(time_text)
+    
     raise NotImplementedError
 
 
