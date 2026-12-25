@@ -24,7 +24,58 @@ def show_pair(budget, pair):
 
 def main():
     """Vòng lặp menu; bắt đầu với giải pháp 2; lỗi dữ liệu in "Lỗi: <thông báo>"."""
-    raise NotImplementedError
+    outs, rets = make_flights()
+    find = choose("2")
+
+    while True:
+        show_menu()
+        choice = input("Chọn chức năng (1-6): ").strip()
+
+        if choice == "1":
+            print("Chiều đi:")
+            for code, price in outs:
+                print(f"{code} | {money(price)}")
+            print("Chiều về:")
+            for code, price in rets:
+                print(f"{code} | {money(price)}")
+
+        elif choice == "2":
+            print("1. Thử mọi cặp")
+            print("2. Xếp chiều về + tìm nhị phân")
+            which = input("Chọn giải pháp (1-2): ").strip()
+            try:
+                find = choose(which)
+                print(f"Đang dùng giải pháp {which}")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "3":
+            budget_text = input("Ngân sách: ")
+            try:
+                budget = check_budget(budget_text)
+                show_pair(budget, find(outs, rets, budget))
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "4":
+            text = input("Các ngân sách (cách nhau bởi ;): ")
+            try:
+                for budget, pair in many_budgets(find, outs, rets, text):
+                    show_pair(budget, pair)
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "5":
+            print("n | giải pháp 1 (ms) | giải pháp 2 (ms)")
+            for n, ms_v1, ms_v2 in benchmark():
+                print(f"{n} | {ms_v1:.1f} | {ms_v2:.1f}")
+
+        elif choice == "6":
+            print("Tạm biệt!")
+            break
+
+        else:
+            print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 6.")
 
 
 if __name__ == "__main__":

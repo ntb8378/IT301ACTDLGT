@@ -21,7 +21,47 @@ def show_rows(rows):
 
 def main():
     """Vòng lặp menu: đọc lựa chọn 1-5; lỗi dữ liệu in "Lỗi: <thông báo>"."""
-    raise NotImplementedError
+    statement = Statement(make_rows())
+
+    while True:
+        show_menu()
+        choice = input("Chọn chức năng (1-5): ").strip()
+
+        if choice == "1":
+            show_rows(statement.rows)
+
+        elif choice == "2":
+            date_text = input("Ngày (YYYY-MM-DD): ")
+            amount_text = input("Số tiền (âm là tiền ra): ")
+            note = input("Nội dung: ")
+            try:
+                code, pos = statement.add(date_text, amount_text, note)
+                print(f"Đã thêm {code} ở vị trí {pos}")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "3":
+            start_text = input("Từ ngày (YYYY-MM-DD): ")
+            end_text = input("Đến ngày (YYYY-MM-DD): ")
+            try:
+                rows = statement.period(start_text, end_text)
+                count, income, expense = statement.summary(start_text, end_text)
+                show_rows(rows)
+                print(f"Có {count} giao dịch | tiền vào {money(income)} | tiền ra {money(expense)}")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "4":
+            print("n | duyệt cả sổ (ms) | bisect (ms)")
+            for n, ms_scan, ms_bisect in benchmark():
+                print(f"{n} | {ms_scan:.1f} | {ms_bisect:.2f}")
+
+        elif choice == "5":
+            print(f"Sổ có {len(statement.rows)} giao dịch. Tạm biệt!")
+            break
+
+        else:
+            print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 5.")
 
 
 if __name__ == "__main__":

@@ -33,7 +33,17 @@ def better(candidate, best):
 
 def best_pair_v1(outs, rets, budget):
     """Giải pháp 1: thử mọi cặp (chuyến đi, chuyến về); trả (mã đi, mã về, tổng) tốt nhất có tổng <= budget, hoặc None."""
-    raise NotImplementedError
+    if not outs or not rets:
+        return None
+    best = None
+    for out_code, out_price in outs:
+        for ret_code, ret_price in rets:
+            total = out_price + ret_price
+            if total <= budget:
+                cand = (out_code, ret_code, total)
+                if better(cand, best):
+                    best = cand
+    return best
 
 
 def best_pair_v2(outs, rets, budget):
@@ -41,17 +51,54 @@ def best_pair_v2(outs, rets, budget):
 
     Không sửa outs, rets; không thử mọi cặp.
     """
-    raise NotImplementedError
+    if not outs or not rets:
+        return None
+
+    # Xếp bản sao chiều về theo (giá tăng dần, mã tăng dần) để giữ nguyên outs/rets gốc.
+    sorted_rets = sorted(rets, key=lambda item: (item[1], item[0]))
+    ret_prices = [price for _, price in sorted_rets]
+
+    best = None
+    for out_code, out_price in outs:
+        remain = budget - out_price
+        # bisect_right - 1 cho giá vé về lớn nhất <= remain.
+        pos = bisect_right(ret_prices, remain) - 1
+        if pos < 0:
+            continue
+        max_ret_price = ret_prices[pos]
+        # Cùng giá về lớn nhất thì lấy chuyến đầu tiên (tức mã chuyến về nhỏ nhất).
+        first_idx = bisect_left(ret_prices, max_ret_price)
+        ret_code, ret_price = sorted_rets[first_idx]
+        cand = (out_code, ret_code, out_price + ret_price)
+        if better(cand, best):
+            best = cand
+    return best
 
 
 def choose(which):
     """Trả hàm của giải pháp which ("1" hoặc "2")."""
-    raise NotImplementedError
+    w = which.strip()
+    if w == "1":
+        return best_pair_v1
+    if w == "2":
+        return best_pair_v2
+    raise ValueError("Giải pháp phải là 1 hoặc 2")
 
 
 def many_budgets(find, outs, rets, text):
     """Đọc "3000000; 1.880.000" (bỏ phần rỗng); trả list (ngân sách, kết quả). Sai một ngân sách thì báo "Ngân sách thứ <k>: <lỗi>"."""
-    raise NotImplementedError
+    parts = [part.strip() for part in text.split(";") if part.strip()]
+    if not parts:
+        raise ValueError("Chưa nhập ngân sách nào")
+
+    results = []
+    for idx, part in enumerate(parts, 1):
+        try:
+            budget = check_budget(part)
+        except ValueError as error:
+            raise ValueError(f"Ngân sách thứ {idx}: {error}")
+        results.append((budget, find(outs, rets, budget)))
+    return results
 
 
 def fake_flights(rng, count, prefix):
@@ -61,4 +108,12 @@ def fake_flights(rng, count, prefix):
 
 def benchmark(sizes=(300, 600, 1200)):
     """Mỗi n một dòng (n, ms giải pháp 1, ms giải pháp 2): n chuyến mỗi chiều, ngân sách 4.000.000; hạt giống 20."""
-    raise NotImplementedError
+    results = []
+    for n in sizes:
+        rng = random.Random(20)
+        outs = fake_flights(rng, n, "D")
+        rets = fake_flights(rng, n, "V")
+        ms_v1 = timeit.timeit(lambda: best_pair_v1(outs, rets, 4000000), number=1) * 1000
+        ms_v2 = timeit.timeit(lambda: best_pair_v2(outs, rets, 4000000), number=1) * 1000
+        results.append((n, ms_v1, ms_v2))
+    return results

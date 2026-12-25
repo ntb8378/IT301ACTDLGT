@@ -23,12 +23,22 @@ def check_hours(text):
 
 def check_feasible(ships, hours):
     """Báo lỗi khi không có tàu, hoặc khi số giờ ít hơn số tàu (mỗi tàu cần ít nhất 1 giờ)."""
-    raise NotImplementedError
+    if not ships:
+        raise ValueError("Chưa có tàu nào")
+    if hours < len(ships):
+        raise ValueError(f"Không thể xong {len(ships)} tàu trong {hours} giờ")
 
 
 def min_speed_v1(ships, hours):
     """Giải pháp 1: thử speed = 1, 2, 3, ... đến khi kịp; trả (speed nhỏ nhất, số lần gọi hours_needed)."""
-    raise NotImplementedError
+    check_feasible(ships, hours)
+    speed = 1
+    checks = 0
+    while True:
+        checks += 1
+        if hours_needed(ships, speed) <= hours:
+            return speed, checks
+        speed += 1
 
 
 def min_speed_v2(ships, hours):
@@ -36,17 +46,50 @@ def min_speed_v2(ships, hours):
 
     Tốc độ càng lớn thì số giờ càng ít (đơn điệu), nên tìm vị trí đầu tiên "kịp". Trả (speed, số lần gọi hours_needed).
     """
-    raise NotImplementedError
+    check_feasible(ships, hours)
+    lo = 1
+    hi = max(count for _, count in ships)
+    best = hi                   # Bất biến: best luôn là tốc độ hợp lệ nhỏ nhất đã biết kịp trong <= hours giờ
+    checks = 0
+
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        checks += 1
+        if hours_needed(ships, mid) <= hours:
+            best = mid
+            hi = mid - 1
+        else:
+            lo = mid + 1
+    return best, checks
 
 
 def choose(which):
     """Trả hàm của giải pháp which ("1" hoặc "2")."""
-    raise NotImplementedError
+    w = which.strip()
+    if w == "1":
+        return min_speed_v1
+    if w == "2":
+        return min_speed_v2
+    raise ValueError("Giải pháp phải là 1 hoặc 2")
 
 
 def add_ship(ships, code, count_text):
     """Thêm tàu vào cuối hàng chờ: mã GMD + 2 chữ số không trùng, số container nguyên 1 đến 5000; trả mã."""
-    raise NotImplementedError
+    norm_code = code.strip().upper()
+    if len(norm_code) != 5 or norm_code[:3] != "GMD" or not (norm_code[3:].isascii() and norm_code[3:].isdigit()):
+        raise ValueError("Mã tàu phải có dạng GMD và 2 chữ số")
+    if any(existing == norm_code for existing, _ in ships):
+        raise ValueError(f"Mã tàu đã có: {norm_code}")
+
+    raw_count = count_text.strip()
+    if not (raw_count.isascii() and raw_count.isdigit()):
+        raise ValueError("Số container phải là số nguyên từ 1 đến 5000")
+    count = int(raw_count)
+    if not (1 <= count <= 5000):
+        raise ValueError("Số container phải là số nguyên từ 1 đến 5000")
+
+    ships.append((norm_code, count))
+    return norm_code
 
 
 def fake_ships(rng, count):
@@ -56,4 +99,14 @@ def fake_ships(rng, count):
 
 def benchmark(sizes=(100, 200, 400)):
     """Mỗi n một dòng (n, ms giải pháp 1, ms giải pháp 2, lần kiểm tra 1, lần kiểm tra 2); số giờ = 3n; hạt giống 20."""
-    raise NotImplementedError
+    results = []
+    for n in sizes:
+        rng = random.Random(20)
+        ships = fake_ships(rng, n)
+        hours = 3 * n
+        _, checks1 = min_speed_v1(ships, hours)
+        _, checks2 = min_speed_v2(ships, hours)
+        ms_v1 = timeit.timeit(lambda: min_speed_v1(ships, hours), number=1) * 1000
+        ms_v2 = timeit.timeit(lambda: min_speed_v2(ships, hours), number=1) * 1000
+        results.append((n, ms_v1, ms_v2, checks1, checks2))
+    return results

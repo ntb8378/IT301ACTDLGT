@@ -13,7 +13,10 @@ def make_codes():
 
 def check_code(text):
     """Số hiệu dạng EE + 9 chữ số + VN (không phân biệt hoa thường); trả chuỗi viết hoa."""
-    raise NotImplementedError
+    code = text.strip().upper()
+    if len(code) != 13 or code[:2] != "EE" or code[-2:] != "VN" or not (code[2:11].isascii() and code[2:11].isdigit()):
+        raise ValueError("Số hiệu phải có dạng EE, 9 chữ số, VN")
+    return code
 
 
 class Tracker:
@@ -25,25 +28,62 @@ class Tracker:
 
     def has_list(self, code):
         """Có số hiệu trong list không: tìm vị trí bằng bisect rồi so một phần tử; không dùng in trên list."""
-        raise NotImplementedError
+        idx = bisect_left(self.codes, code)
+        return idx < len(self.codes) and self.codes[idx] == code
 
     def has_set(self, code):
         """Có số hiệu trong set không."""
-        raise NotImplementedError
+        return code in self.code_set
 
     def add(self, text):
         """Nhận bưu gửi vào kho; trả (số hiệu, vị trí trong list)."""
-        raise NotImplementedError
+        code = check_code(text)
+        if code in self.code_set:
+            raise ValueError(f"Số hiệu đã có: {code}")
+        idx = bisect_left(self.codes, code)
+        self.codes.insert(idx, code)
+        self.code_set.add(code)
+        return code, idx
 
     def deliver(self, text):
         """Phát xong: bỏ số hiệu khỏi cả list và set; trả số hiệu."""
-        raise NotImplementedError
+        code = check_code(text)
+        if code not in self.code_set:
+            raise ValueError(f"Không có số hiệu: {code}")
+        idx = bisect_left(self.codes, code)
+        self.codes.pop(idx)
+        self.code_set.remove(code)
+        return code
 
     def batch(self, text):
         """Kiểm tra nhiều số hiệu (cách nhau bởi khoảng trắng hoặc dấu phẩy); trả (list có, list không có) theo thứ tự nhập."""
-        raise NotImplementedError
+        tokens = text.replace(",", " ").split()
+        if not tokens:
+            raise ValueError("Chưa nhập số hiệu nào")
+        # Chuẩn hóa và kiểm tra toàn bộ trước để một mã sai làm cả lượt báo lỗi.
+        normalized = [check_code(tok) for tok in tokens]
+        found = []
+        missing = []
+        for code in normalized:
+            if self.has_list(code):
+                found.append(code)
+            else:
+                missing.append(code)
+        return found, missing
 
 
 def benchmark(sizes=(100000, 200000, 400000), queries=20000):
     """Mỗi n một dòng (n, ms list nhị phân, ms set, KB list, KB set) cho cùng queries số hiệu ngẫu nhiên; hạt giống 20."""
-    raise NotImplementedError
+    results = []
+    for n in sizes:
+        rng = random.Random(20)
+        codes = [f"EE{k:09d}VN" for k in rng.sample(range(10 ** 9), n)]
+        tracker = Tracker(codes)
+        qs = [f"EE{rng.randrange(10 ** 9):09d}VN" for _ in range(queries)]
+
+        ms_list = timeit.timeit(lambda: [tracker.has_list(q) for q in qs], number=1) * 1000
+        ms_set = timeit.timeit(lambda: [tracker.has_set(q) for q in qs], number=1) * 1000
+        kb_list = sys.getsizeof(tracker.codes) // 1024
+        kb_set = sys.getsizeof(tracker.code_set) // 1024
+        results.append((n, ms_list, ms_set, kb_list, kb_set))
+    return results
