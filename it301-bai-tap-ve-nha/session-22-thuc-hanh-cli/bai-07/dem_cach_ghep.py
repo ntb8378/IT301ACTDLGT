@@ -18,22 +18,50 @@ def check_voucher(text):
 
 def count_pairs_v1(prices, voucher):
     """Giải pháp 1: thử mọi cặp vị trí i < j, đếm số cặp có tổng đúng bằng voucher."""
-    raise NotImplementedError
+    n = len(prices)
+    total = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if prices[i] + prices[j] == voucher:
+                total += 1
+    return total
 
 
 def count_pairs_v2(prices, voucher):
     """Giải pháp 2: duyệt một lượt, từ điển ghi số lần mỗi giá đã xuất hiện; kết quả phải bằng giải pháp 1."""
-    raise NotImplementedError
+    seen_counts = {}
+    total = 0
+    for price in prices:
+        # Tra số lượng giá bù đã gặp trước đó (i < j), rồi mới cập nhật giá hiện tại.
+        total += seen_counts.get(voucher - price, 0)
+        seen_counts[price] = seen_counts.get(price, 0) + 1
+    return total
 
 
 def choose(which):
     """Trả hàm đếm theo lựa chọn "1" hoặc "2" (cho phép khoảng trắng); khác thì báo lỗi."""
-    raise NotImplementedError
+    w = which.strip()
+    if w == "1":
+        return count_pairs_v1
+    if w == "2":
+        return count_pairs_v2
+    raise ValueError("Giải pháp phải là 1 hoặc 2")
 
 
 def count_many(count, prices, text):
     """text dạng "200; 240": trả list (voucher, số cách ghép) theo thứ tự nhập, dùng hàm count được truyền vào. Rỗng thì báo lỗi; mã thứ k sai thì báo kèm số thứ tự."""
-    raise NotImplementedError
+    parts = [part.strip() for part in text.split(";") if part.strip()]
+    if not parts:
+        raise ValueError("Chưa nhập mã giảm giá nào")
+
+    vouchers = []
+    for idx, part in enumerate(parts, 1):
+        try:
+            vouchers.append(check_voucher(part))
+        except ValueError as error:
+            raise ValueError(f"Mã thứ {idx}: {error}")
+
+    return [(voucher, count(prices, voucher)) for voucher in vouchers]
 
 
 def benchmark(sizes=(500, 1000, 2000)):

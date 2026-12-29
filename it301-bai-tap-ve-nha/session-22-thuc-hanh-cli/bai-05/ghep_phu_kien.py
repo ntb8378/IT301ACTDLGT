@@ -24,14 +24,62 @@ def check_amount(text):
 
 def exact_pair(catalog, budget):
     """Hai phụ kiện KHÁC NHAU có tổng giá đúng bằng budget, tìm bằng hai con trỏ: trả ((món rẻ hơn, món đắt hơn), số bước) hoặc (None, số bước). Số bước là số lần tính tổng."""
-    raise NotImplementedError
+    lo = 0
+    hi = len(catalog) - 1
+    steps = 0
+
+    while lo < hi:
+        steps += 1
+        total = catalog[lo][0] + catalog[hi][0]
+        if total == budget:
+            return (catalog[lo], catalog[hi]), steps
+        if total < budget:
+            # Món rẻ nhất còn lại ghép với món đắt nhất vẫn thiếu -> loại món ở lo.
+            lo += 1
+        else:
+            # Món đắt nhất còn lại ghép với món rẻ nhất đã vượt -> loại món ở hi.
+            hi -= 1
+
+    return None, steps
 
 
 def closest_pair(catalog, budget):
     """Hai phụ kiện khác nhau có tổng giá LỚN NHẤT mà không vượt budget, bằng hai con trỏ: trả (món rẻ hơn, món đắt hơn) hoặc None. Nhiều cặp cùng tổng thì giữ cặp gặp trước."""
-    raise NotImplementedError
+    lo = 0
+    hi = len(catalog) - 1
+    best_total = -1
+    best_pair = None
+
+    while lo < hi:
+        total = catalog[lo][0] + catalog[hi][0]
+        if total <= budget:
+            if total > best_total:
+                best_total = total
+                best_pair = (catalog[lo], catalog[hi])
+            if total == budget:
+                return best_pair
+            lo += 1
+        else:
+            hi -= 1
+
+    return best_pair
 
 
 def add_item(catalog, codes, price_text, code, name):
     """Thêm phụ kiện vào ĐÚNG CHỖ để danh mục vẫn xếp theo (giá, mã); codes là tập mã đang có (cập nhật luôn). Trả (bộ đã thêm, vị trí từ 0)."""
-    raise NotImplementedError
+    price = check_amount(price_text)
+    norm_code = code.strip().upper()
+    if len(norm_code) != 5 or norm_code[:2] != "FS" or not (norm_code[2:].isascii() and norm_code[2:].isdigit()):
+        raise ValueError("Mã phụ kiện phải có dạng FS và 3 chữ số")
+    if norm_code in codes:
+        raise ValueError(f"Mã phụ kiện đã có: {norm_code}")
+
+    clean_name = name.strip()
+    if not (1 <= len(clean_name) <= 40):
+        raise ValueError("Tên phụ kiện phải có từ 1 đến 40 ký tự")
+
+    entry = (price, norm_code, clean_name)
+    pos = bisect_left(catalog, entry)
+    catalog.insert(pos, entry)
+    codes.add(norm_code)
+    return entry, pos

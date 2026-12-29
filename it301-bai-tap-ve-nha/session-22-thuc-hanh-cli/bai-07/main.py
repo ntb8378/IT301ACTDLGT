@@ -16,7 +16,55 @@ def show_menu():
 
 def main():
     """Vòng lặp menu; bắt đầu với giải pháp 2; lỗi dữ liệu in "Lỗi: <thông báo>"."""
-    raise NotImplementedError
+    prices = make_prices()
+    count_fn = choose("2")
+
+    while True:
+        show_menu()
+        choice = input("Chọn chức năng (1-6): ").strip()
+
+        if choice == "1":
+            print("Giá (nghìn đồng):", ", ".join(str(p) for p in prices))
+            print(f"Có {len(prices)} sản phẩm")
+
+        elif choice == "2":
+            print("1. Thử mọi cặp")
+            print("2. Bảng băm duyệt một lượt")
+            w = input("Chọn giải pháp (1-2): ").strip()
+            try:
+                count_fn = choose(w)
+                print(f"Đang dùng giải pháp {w}")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "3":
+            text = input("Mã giảm giá (nghìn đồng): ")
+            try:
+                voucher = check_voucher(text)
+                ways = count_fn(prices, voucher)
+                print(f"Mã {voucher}: {ways} cách ghép")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "4":
+            text = input("Các mã giảm giá (cách nhau bởi ;): ")
+            try:
+                for voucher, ways in count_many(count_fn, prices, text):
+                    print(f"Mã {voucher}: {ways} cách ghép")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "5":
+            print("n | giải pháp 1 (ms) | giải pháp 2 (ms)")
+            for n, ms_v1, ms_v2 in benchmark():
+                print(f"n={n} | {ms_v1:.1f} | {ms_v2:.2f}")
+
+        elif choice == "6":
+            print("Tạm biệt!")
+            break
+
+        else:
+            print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 6.")
 
 
 if __name__ == "__main__":

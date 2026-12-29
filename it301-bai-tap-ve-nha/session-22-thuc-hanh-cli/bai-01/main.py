@@ -23,7 +23,51 @@ def show_pair(voucher, pair):
 
 def main():
     """Vòng lặp menu: đọc lựa chọn 1-5; lỗi dữ liệu in "Lỗi: <thông báo>"."""
-    raise NotImplementedError
+    books = make_books()
+    codes = {book[0] for book in books}
+
+    while True:
+        show_menu()
+        choice = input("Chọn chức năng (1-5): ").strip()
+
+        match choice:
+            case "1":
+                for idx, (code, name, price) in enumerate(books, 1):
+                    print(f"{idx}. {code} | {name} | {money(price)}")
+                print(f"Có {len(books)} cuốn")
+
+            case "2":
+                text = input("Giá trị phiếu: ")
+                try:
+                    voucher = check_amount(text)
+                    show_pair(voucher, find_pair(books, voucher))
+                except ValueError as error:
+                    print(f"Lỗi: {error}")
+
+            case "3":
+                text = input("Các phiếu (cách nhau bởi ;): ")
+                try:
+                    for voucher, pair in find_many(books, text):
+                        show_pair(voucher, pair)
+                except ValueError as error:
+                    print(f"Lỗi: {error}")
+
+            case "4":
+                code = input("Mã sách: ")
+                name = input("Tên sách: ")
+                price_text = input("Giá (đồng): ")
+                try:
+                    c, n, p = add_book(books, codes, code, name, price_text)
+                    print(f"Đã thêm {c} | {n} | {money(p)}")
+                except ValueError as error:
+                    print(f"Lỗi: {error}")
+
+            case "5":
+                print(f"Kho có {len(books)} cuốn. Tạm biệt!")
+                break
+
+            case _:
+                print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 5.")
 
 
 if __name__ == "__main__":
