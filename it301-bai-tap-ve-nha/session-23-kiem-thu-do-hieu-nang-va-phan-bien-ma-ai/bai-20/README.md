@@ -60,7 +60,7 @@ Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba
 - Viết thân bốn hàm còn trống trong `ngan_sach_hieu_nang.py`. Không đổi tên, tham số, lời báo; không sửa các phần ghi "Có sẵn".
 - Xử lý đủ 5 bẫy; `python ngan_sach_hieu_nang.py` in đúng kịch bản; `pytest -q` xanh cả 14 test có sẵn.
 
-**(3) Nghiên cứu mở rộng (viết vào mục cuối của `PHAN_TICH.md`, mức AI-1)**
+**(3) Nghiên cứu mở rộng (viết vào mục cuối của `PHAN_TICH.md`, mở rộng)**
 
 - Tạo `nghien_cuu.py`: dùng `measure` với **đồng hồ thật** cho một hàm O(n) tự viết (ví dụ cộng dồn một list) ở bốn kích thước gấp đôi dần. Lặp phép đo 30 lần cho mỗi `repeat` = 1, 3, 7 và ghi tỉ lệ lớn nhất của từng lần. Ghi phiên bản Python và máy đo.
 - Lập bảng: với mỗi `repeat`, tỉ lệ lớn nhất nhỏ nhất, ở giữa, lớn nhất; bao nhiêu lần trong 30 lần vượt 2.5 và vượt 3.0.
@@ -71,5 +71,4 @@ Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session23_Ex20`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-23-kiem-thu-do-hieu-nang-va-phan-bien-ma-ai/bai-20 rồi chép các tệp vào kho: `ngan_sach_hieu_nang.py`, `test_ngan_sach_hieu_nang.py`, `PHAN_TICH.md`.
 3. Điền phần phân tích vào `PHAN_TICH.md`, viết mã trong `ngan_sach_hieu_nang.py`, tạo `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần (1), (2); AI-1 cho phần nghiên cứu (được hỏi AI để tìm tài liệu, mọi số đo phải tự chạy).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

@@ -68,7 +68,7 @@ Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba
 - Viết thân các hàm còn trống trong `tinh_chat_sap_xep.py`. Không đổi tên, tham số, chuỗi thông báo; không sửa các hàm ghi "Có sẵn"; không gọi `sorted` hay `.sort` trong `is_sorted`, `same_items`, `is_stable`.
 - Xử lý đủ 5 bẫy; `python tinh_chat_sap_xep.py` in đúng kịch bản; `pytest -q` xanh cả 11 test có sẵn.
 
-**(3) Nghiên cứu mở rộng (viết vào mục cuối của `PHAN_TICH.md`, mức AI-1)**
+**(3) Nghiên cứu mở rộng (viết vào mục cuối của `PHAN_TICH.md`, mở rộng)**
 
 - Tạo `nghien_cuu.py`: trên 200 bộ (hạt giống 23), với mỗi hàm trong năm hàm, đếm số bộ bị **bộ tính chất** bắt và số bộ bị **đối chiếu với `sorted(orders, key=...)`** bắt. Lặp lại với giá trị đơn từ 1 đến 1.000 thay cho 1 đến 3. Ghi phiên bản Python.
 - Lỗi nào chỉ bộ tính chất bắt được, lỗi nào cả hai cách đều bắt? Khi giá trị lấy từ 1 đến 1.000, bản lỗi nào gần như "biến mất" khỏi cả hai cách, vì sao?
@@ -79,5 +79,4 @@ Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session23_Ex19`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-23-kiem-thu-do-hieu-nang-va-phan-bien-ma-ai/bai-19 rồi chép các tệp vào kho: `tinh_chat_sap_xep.py`, `test_tinh_chat_sap_xep.py`, `PHAN_TICH.md`.
 3. Điền phần phân tích vào `PHAN_TICH.md`, viết mã trong `tinh_chat_sap_xep.py`, tạo `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần (1), (2); AI-1 cho phần nghiên cứu (được hỏi AI để tìm tài liệu, mọi số liệu phải tự chạy).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

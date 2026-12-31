@@ -1,4 +1,4 @@
-"""Phiếu phản biện tự động cho hàm "k mặt hàng bán chạy nhất" do trợ lý AI viết trên KiotViet."""
+"""Phiếu phản biện tự động cho hàm "k mặt hàng bán chạy nhất" do công cụ hỗ trợ viết trên KiotViet."""
 import random
 
 
@@ -8,13 +8,13 @@ def best_brute(sales, k):
 
 
 def ai_best_a(sales, k):
-    """Có sẵn. Mã do trợ lý AI viết, bản A."""
+    """Có sẵn. Mã do công cụ hỗ trợ viết, bản A."""
     sales.sort(reverse=True)
     return sales[:k]
 
 
 def ai_best_b(sales, k):
-    """Có sẵn. Mã do trợ lý AI viết, bản B."""
+    """Có sẵn. Mã do công cụ hỗ trợ viết, bản B."""
     rest = list(sales)
     result = []
     for _ in range(k):
@@ -25,12 +25,12 @@ def ai_best_b(sales, k):
 
 
 def ai_best_c(sales, k):
-    """Có sẵn. Mã do trợ lý AI viết, bản C."""
+    """Có sẵn. Mã do công cụ hỗ trợ viết, bản C."""
     return sorted(sales)[-k:]
 
 
 def ai_best_d(sales, k):
-    """Có sẵn. Mã do trợ lý AI viết, bản D."""
+    """Có sẵn. Mã do công cụ hỗ trợ viết, bản D."""
     return sorted(sales, reverse=True)[:k]
 
 

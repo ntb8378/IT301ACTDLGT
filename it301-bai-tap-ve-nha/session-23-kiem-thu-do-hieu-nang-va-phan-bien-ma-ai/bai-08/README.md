@@ -8,13 +8,13 @@
 
 Bạn là kỹ sư phần mềm trong nhóm kiểm thử của KiotViet, phần mềm quản lý bán hàng cho cửa hàng bán lẻ.
 
-Nhóm bắt đầu dùng trợ lý AI để viết các hàm nhỏ. Theo quy trình phản biện năm bước (Lesson 03), ở bước test biên phải trả lời câu hỏi: hàm có **sửa dữ liệu được truyền vào** không. Một hàm trả kết quả đúng nhưng lặng lẽ xếp lại danh sách đơn của người gọi là có **tác dụng phụ**. Nhóm viết công cụ `check_input(func, args)`, đặc tả:
+Nhóm bắt đầu dùng công cụ hỗ trợ để viết các hàm nhỏ. Theo quy trình phản biện năm bước (Lesson 03), ở bước test biên phải trả lời câu hỏi: hàm có **sửa dữ liệu được truyền vào** không. Một hàm trả kết quả đúng nhưng lặng lẽ xếp lại danh sách đơn của người gọi là có **tác dụng phụ**. Nhóm viết công cụ `check_input(func, args)`, đặc tả:
 
 - Chụp lại các tham số **trước** lời gọi: tham số là `list` hoặc `dict` thì chụp bằng **bản sao** (`list(...)`, `dict(...)`), kiểu khác giữ nguyên.
 - Gọi `func(*args)`. Nếu hàm **báo lỗi**, vẫn kiểm tra dữ liệu, và thêm ` (hàm báo <tên loại lỗi>)` vào cuối chuỗi trả về.
 - So từng tham số sau lời gọi với bản chụp, theo thứ tự. Trả `sửa tham số thứ k: <trước> → <sau>` cho tham số **đầu tiên** bị sửa, `k` **đếm từ 1**. Xét **hết mọi tham số** rồi mới được trả `giữ nguyên dữ liệu`.
 
-Kịch bản kiểm tra (đoạn cuối tệp) chạy công cụ trên năm hàm có sẵn: `total` (không sửa gì), bốn hàm do AI viết `ai_cheapest`, `ai_merge`, `ai_restock`, `ai_first`.
+Kịch bản kiểm tra (đoạn cuối tệp) chạy công cụ trên năm hàm có sẵn: `total` (không sửa gì), bốn hàm được viết `ai_cheapest`, `ai_merge`, `ai_restock`, `ai_first`.
 
 Kết quả đúng cần hiển thị:
 
@@ -52,26 +52,26 @@ def total(prices):
 
 
 def ai_cheapest(prices, k):
-    # Có sẵn. Mã do trợ lý AI viết: k giá thấp nhất. KHÔNG sửa hàm này.
+    # Có sẵn. Mã do công cụ hỗ trợ viết: k giá thấp nhất. KHÔNG sửa hàm này.
     prices.sort()
     return prices[:k]
 
 
 def ai_merge(day_orders, night_orders):
-    # Có sẵn. Mã do trợ lý AI viết: gộp đơn ca ngày và ca đêm. KHÔNG sửa hàm này.
+    # Có sẵn. Mã do công cụ hỗ trợ viết: gộp đơn ca ngày và ca đêm. KHÔNG sửa hàm này.
     for order in night_orders:
         day_orders.append(order)
     return day_orders
 
 
 def ai_restock(stock, code, quantity):
-    # Có sẵn. Mã do trợ lý AI viết: tồn kho mới sau khi nhập thêm. KHÔNG sửa hàm này.
+    # Có sẵn. Mã do công cụ hỗ trợ viết: tồn kho mới sau khi nhập thêm. KHÔNG sửa hàm này.
     stock[code] = stock.get(code, 0) + quantity
     return stock
 
 
 def ai_first(prices):
-    # Có sẵn. Mã do trợ lý AI viết: giá đầu tiên của danh sách. KHÔNG sửa hàm này.
+    # Có sẵn. Mã do công cụ hỗ trợ viết: giá đầu tiên của danh sách. KHÔNG sửa hàm này.
     return prices[0]
 
 
@@ -121,7 +121,7 @@ Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:
 - Lệnh `return "giữ nguyên dữ liệu"` đang thụt lề ở mức nào? Hậu quả với hàm có hai tham số? Đặt lại ở đâu?
 - Số thứ tự tham số đang đếm từ mấy? Sửa ở đâu?
 - Vì sao `ai_first([])` làm công cụ dừng? Sau khi sửa, công cụ trả gì? Nêu một hàm vừa sửa dữ liệu vừa báo lỗi và kết quả mong đợi của công cụ.
-- Trong bốn hàm do AI viết, hàm nào có tác dụng phụ? Với mỗi hàm, viết lại một dòng để hàm trả kết quả đúng mà không sửa dữ liệu của người gọi (ghi vào `PHAN_TICH.md`, không sửa trong tệp).
+- Trong bốn hàm được viết, hàm nào có tác dụng phụ? Với mỗi hàm, viết lại một dòng để hàm trả kết quả đúng mà không sửa dữ liệu của người gọi (ghi vào `PHAN_TICH.md`, không sửa trong tệp).
 - Vì sao `ai_merge([101, 102], [])` được báo "giữ nguyên dữ liệu" dù hàm có tác dụng phụ? Điều này nói gì về việc chọn dữ liệu thử?
 - Ghi năm bộ thử cho `check_input`: hàm sửa tham số thứ hai; hàm sửa cả hai tham số; tham số không phải list; hàm không có tham số; hàm sửa rồi trả lại như cũ. Kèm kết quả mong đợi, tự chạy và ghi kết quả thật.
 
@@ -137,5 +137,4 @@ Với vai trò kỹ sư phần mềm của nhóm, hãy thực hiện:
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session23_Ex08`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-23-kiem-thu-do-hieu-nang-va-phan-bien-ma-ai/bai-08 rồi chép các tệp vào kho: `kiem_tra_tac_dung_phu.py`, `test_kiem_tra_tac_dung_phu.py`, `PHAN_TICH.md`.
 3. Điền phần phân tích vào `PHAN_TICH.md`, sửa mã trong `kiem_tra_tac_dung_phu.py`.
-4. Mức AI của bài: AI-0 (tự làm, không dùng AI).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

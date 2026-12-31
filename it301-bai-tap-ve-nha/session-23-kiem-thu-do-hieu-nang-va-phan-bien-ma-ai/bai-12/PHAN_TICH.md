@@ -10,7 +10,6 @@
 | `decide` | `failed_rows`: `list[int]`; `wrong`: `int`; `total`: `int`; `changed_rows`: `list[int]` | `"giữ"`, `"sửa"` hoặc `"loại bỏ"` | Bẫy 3: kết quả đúng nhưng `changed_rows` khác rỗng → `"sửa"`; Bẫy 4: `wrong == 100, total == 200` → `"sửa"`, `wrong == 101, total == 200` → `"loại bỏ"` (`wrong * 2 > total`), `total == 0` và sạch → `"giữ"` |
 | `review` | `name`: `str`; `func`, `brute`, `table`, `cases` | `list[str]` gồm đúng 5 dòng phiếu theo mẫu | Tự động phản ánh đúng mọi kết quả của B2, B3, tác dụng phụ và quyết định mà không làm hỏng `table` hay `cases` |
 
-## 2. Bước 1: đọc hiểu bốn bản AI
 
 | Bản | Từng dòng làm gì | Dự đoán vấp ở bước nào | Kết quả phiếu |
 |---|---|---|---|

@@ -1,10 +1,10 @@
-# Phản biện mã do AI viết: gợi ý mặt hàng cần nhập trước trên KiotViet
+# Phản biện mã được viết: gợi ý mặt hàng cần nhập trước trên KiotViet
 
 ### 1. Bối cảnh & Vấn đề
 
-![Hàm gợi ý nhập hàng do AI viết qua cả ba test; sáng hôm sau danh sách tồn kho của cửa hàng thiếu mất hai dòng.](minh_hoa.png)
+![Hàm gợi ý nhập hàng được viết qua cả ba test; sáng hôm sau danh sách tồn kho của cửa hàng thiếu mất hai dòng.](minh_hoa.png)
 
-*Hàm gợi ý nhập hàng do AI viết qua cả ba test; sáng hôm sau danh sách tồn kho của cửa hàng thiếu mất hai dòng.*
+*Hàm gợi ý nhập hàng được viết qua cả ba test; sáng hôm sau danh sách tồn kho của cửa hàng thiếu mất hai dòng.*
 
 Bạn là kỹ sư phần mềm trong nhóm kho hàng của KiotViet, phần mềm quản lý bán hàng cho cửa hàng bán lẻ.
 
@@ -16,9 +16,9 @@ Màn hình "Gợi ý nhập hàng" hiện `k` mặt hàng cần nhập trước.
 - **Không sửa** `stock`: các màn hình khác đang dùng chính danh sách đó.
 - Cửa hàng lớn có 20.000 mặt hàng và xem 10.000 dòng gợi ý; hàm phải xong trong 2 giây.
 
-Một bạn trong nhóm nhờ trợ lý AI viết hàm bằng một câu: "viết hàm lấy k mặt hàng tồn ít nhất". Đây là bài **phản biện mã do AI sinh** (mức AI-2) theo quy trình năm bước của Lesson 03: mã chạy được, ba test đi kèm đều xanh, nhưng bạn phải tự tìm dữ liệu làm lộ lỗi, sửa, và chứng minh bằng test và số đo.
+Một bạn trong nhóm nhờ công cụ hỗ trợ viết hàm bằng một câu: "viết hàm lấy k mặt hàng tồn ít nhất". Đây là bài **phản biện mã được tạo** (mức nâng cao) theo quy trình năm bước của Lesson 03: mã chạy được, ba test đi kèm đều xanh, nhưng bạn phải tự tìm dữ liệu làm lộ lỗi, sửa, và chứng minh bằng test và số đo.
 
-### 2. Mã do AI sinh
+### 2. Mã được tạo
 
 Tệp `nhap_hang_ai.py` trong thư mục khởi đầu:
 
@@ -44,7 +44,6 @@ if __name__ == "__main__":
     print(restock_line(stock, 3))
 ```
 
-Lời giải thích AI gửi kèm: "Hàm `min` của Python được tối ưu sẵn nên rất nhanh. Vòng lặp chỉ chạy k lần, vì vậy độ phức tạp là O(k). Hàm chỉ đọc dữ liệu nên an toàn khi dùng chung danh sách."
 
 Ba test trong `test_nhap_hang_ai.py`: hai mã tồn ít nhất; dòng gợi ý; `k = 0`. Kết quả `pytest -q`: `3 passed in 0.01s`. Chạy đoạn cuối tệp:
 
@@ -74,15 +73,10 @@ Với vai trò người duyệt mã, bạn phải thực hiện đầy đủ b�
 
 **(1) Tìm dữ liệu làm lộ lỗi**
 
-- Theo các hướng ở mục 3, tự nghĩ ra **ít nhất 6 bộ dữ liệu thử**. Với mỗi bộ: dự đoán kết quả đúng trước, rồi chạy mã của AI và ghi kết quả.
-- Ghi vào bảng trong `PHAN_TICH.md`. Các bộ dữ liệu và số đo phải làm lộ **cả 4 lỗi** của mã AI (ba lỗi kết quả hoặc tác dụng phụ, một lỗi hiệu năng).
 
 **(2) Phân tích (viết vào `PHAN_TICH.md`)**
 
 - Với mỗi lỗi: dòng lệnh gây lỗi, nguyên nhân, bước nào trong năm bước bắt được, và dữ liệu ngắn nhất làm lộ lỗi.
-- Bảng số đo `timeit` của mã AI ở n = 2.000, 4.000, 8.000 với `k = n / 2` (ghi phiên bản Python và máy đo) và tỉ lệ khi n gấp đôi.
-- Đánh giá từng câu trong lời giải thích của AI: câu nào đúng, câu nào sai, vì sao. Vì sao cả ba test đều xanh?
-- Viết lại **yêu cầu đủ năm phần** lẽ ra phải gửi cho AI, và điền bảng **"Nhật ký giữ – sửa – loại bỏ"** kèm bằng chứng.
 
 **(3) Sửa mã (trong `nhap_hang_ai.py`)**
 
@@ -93,12 +87,10 @@ Với vai trò người duyệt mã, bạn phải thực hiện đầy đủ b�
 
 - Chạy lại toàn bộ bộ dữ liệu thử ở phần (1), ghi vào cột "Sau khi sửa". Mọi dòng phải đúng.
 - Đo lại bằng `timeit` ở ba cỡ dữ liệu như trên và với 20.000 mặt hàng, `k = 10.000`; ghi vào bảng số đo.
-- `pytest -q` vẫn xanh cả 3 test của AI.
 
 ### 5. Quy định nộp bài
 
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session23_Ex15`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-23-kiem-thu-do-hieu-nang-va-phan-bien-ma-ai/bai-15 rồi chép các tệp vào kho: `nhap_hang_ai.py`, `test_nhap_hang_ai.py`, `PHAN_TICH.md`.
 3. Điền phần phân tích vào `PHAN_TICH.md`, sửa mã trong `nhap_hang_ai.py`.
-4. Mức AI của bài: AI-2 (được dùng AI để hỏi, giải thích; mọi kết luận phải tự kiểm chứng bằng chạy thật).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

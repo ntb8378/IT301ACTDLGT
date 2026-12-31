@@ -63,7 +63,7 @@ Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba
 - Viết lớp `StockFast` và các hàm còn trống trong `doi_chieu_kho.py`. Không đổi tên, tham số, chuỗi thông báo; không sửa `StockBrute`, `StockV1`.
 - Xử lý đủ 5 bẫy; `python doi_chieu_kho.py` in đúng kịch bản; `pytest -q` xanh cả 12 test có sẵn.
 
-**(3) Nghiên cứu mở rộng (viết vào mục cuối của `PHAN_TICH.md`, mức AI-1)**
+**(3) Nghiên cứu mở rộng (viết vào mục cuối của `PHAN_TICH.md`, mở rộng)**
 
 - Tạo `nghien_cuu.py`: với 500 chuỗi (hạt giống cố định), đếm số chuỗi bắt được lỗi của `StockV1` khi đổi **số mã** (3, 50, 1.000), **khoảng số lượng** (1 đến 4, 1 đến 1.000) và **độ dài chuỗi** (6, 12, 24). Ghi phiên bản Python.
 - Lập bảng kết quả và giải thích: vì sao ít mã và số lượng nhỏ lại bắt lỗi tốt hơn; liên hệ với quy tắc "dữ liệu ngắn và hẹp" của Lesson 02.
@@ -74,5 +74,4 @@ Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session23_Ex18`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-23-kiem-thu-do-hieu-nang-va-phan-bien-ma-ai/bai-18 rồi chép các tệp vào kho: `doi_chieu_kho.py`, `test_doi_chieu_kho.py`, `PHAN_TICH.md`.
 3. Điền phần phân tích vào `PHAN_TICH.md`, viết mã trong `doi_chieu_kho.py`, tạo `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần (1), (2); AI-1 cho phần nghiên cứu (được hỏi AI để tìm tài liệu, mọi số liệu phải tự chạy).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

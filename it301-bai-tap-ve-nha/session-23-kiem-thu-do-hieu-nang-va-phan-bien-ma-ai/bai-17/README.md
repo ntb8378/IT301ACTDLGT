@@ -69,7 +69,7 @@ Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba
 - Viết thân các hàm còn trống trong `dem_buoc.py`. Không đổi tên, tham số, chuỗi thông báo; không dùng `collections`.
 - Xử lý đủ 5 bẫy; `python dem_buoc.py` in đúng kịch bản; `pytest -q` xanh cả 27 test có sẵn.
 
-**(3) Nghiên cứu mở rộng (viết vào mục cuối của `PHAN_TICH.md`, mức AI-1)**
+**(3) Nghiên cứu mở rộng (viết vào mục cuối của `PHAN_TICH.md`, mở rộng)**
 
 - Tạo `nghien_cuu.py`: đo thời gian thật của ba hàm bằng `timeit` ở n = 1.000, 2.000, 4.000, 8.000 trên `list(range(n))` (tạo dữ liệu ngoài phần bấm giờ, giữ lần nhỏ nhất). Ghi phiên bản Python và máy đo.
 - Lập bảng: với mỗi hàm, tỉ lệ **số bước** và tỉ lệ **thời gian** khi n gấp đôi. Hai tỉ lệ khớp nhau ở hàm nào?
@@ -81,5 +81,4 @@ Với vai trò kỹ sư phần mềm, bạn phải thực hiện đầy đủ ba
 1. Tạo một kho GitHub riêng cho bài này, đặt tên theo mẫu `[Tên Lớp]_IT301_Session23_Ex17`.
 2. Tải thư mục khởi đầu tại https://github.com/cuongtm191221/it301-bai-tap-ve-nha/tree/main/session-23-kiem-thu-do-hieu-nang-va-phan-bien-ma-ai/bai-17 rồi chép các tệp vào kho: `dem_buoc.py`, `test_dem_buoc.py`, `PHAN_TICH.md`.
 3. Điền phần phân tích vào `PHAN_TICH.md`, viết mã trong `dem_buoc.py`, tạo `nghien_cuu.py` cho phần nghiên cứu.
-4. Mức AI của bài: AI-0 cho phần (1), (2); AI-1 cho phần nghiên cứu (được hỏi AI để tìm tài liệu, mọi số đo phải tự chạy).
 5. Đưa bài làm lên kho và nộp đường dẫn kho lên hệ thống.

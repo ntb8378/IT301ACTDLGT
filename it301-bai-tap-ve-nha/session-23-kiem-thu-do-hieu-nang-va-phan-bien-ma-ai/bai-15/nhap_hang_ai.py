@@ -1,4 +1,4 @@
-"""Gợi ý k mặt hàng cần nhập trước trên KiotViet (mã do trợ lý AI viết)."""
+"""Gợi ý k mặt hàng cần nhập trước trên KiotViet (mã do công cụ hỗ trợ viết)."""
 
 
 def restock_list(stock, k):
